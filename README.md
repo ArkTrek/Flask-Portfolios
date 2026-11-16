@@ -1,25 +1,27 @@
-# 🌐 Flask Portfolios Evolution (V0.1 — V5.0)
+# Flask Portfolios Evolution (V0.1 — V5.0)
 
-A comprehensive archive and chronological retrospective of Arpit Ramesan's portfolio web applications, built and iterated with **Flask**, **Tailwind CSS**, dynamic templating, intelligent AI assistants, and high-performance server architectures.
+A comprehensive archive and chronological retrospective of Arpit Ramesan's portfolio web applications developed using Flask, Jinja2 dynamic templating, Tailwind CSS, AI assistants, and backend CMS architectures.
+
+This repository specifically documents the **Flask ecosystem** progression. Other implementations across different technology stacks (such as Next.js, Gappus, and standalone Llama.cpp inference suites) are maintained in their respective project repositories.
 
 ---
 
-## 📑 Table of Contents
-1. [Overview](#-overview)
-2. [Evolutionary Timeline & Roadmap](#-evolutionary-timeline--roadmap)
-3. [Portfolio Versions Detailed](#-portfolio-versions-detailed)
+## Table of Contents
+1. [Overview](#overview)
+2. [Ecosystem Context & Other Stacks](#ecosystem-context--other-stacks)
+3. [Flask Portfolio Versions Detailed](#flask-portfolio-versions-detailed)
    - [Version 0.1 — Genesis Prototype](#version-01--genesis-prototype)
    - [Version 1.0 — LLM Integration & GAPPU AI](#version-10--llm-integration--gappu-ai)
    - [Version 2.0 to 2.3 — Caching, CMS, Dynamic Uploads & Tailwind](#version-20-to-23--caching-cms-dynamic-uploads--tailwind)
    - [Version 3.0 — UI Redesign & Vendor Optimizations](#version-30--ui-redesign--vendor-optimizations)
    - [Version 4.0 — Modular Partials, Interactive Timeline & Dynamic Content](#version-40--modular-partials-interactive-timeline--dynamic-content)
    - [Version 5.0 (Current) — Full-Stack AI Ecosystem, Telemetry & Multi-Model Orchestration](#version-50-current--full-stack-ai-ecosystem-telemetry--multi-model-orchestration)
-4. [Machine Learning Model Reference](#-machine-learning-model-reference)
-5. [Running Any Version Locally](#-running-any-version-locally)
+4. [Machine Learning Model Reference](#machine-learning-model-reference)
+5. [Running Any Version Locally](#running-any-version-locally)
 
 ---
 
-## 🔭 Overview
+## Overview
 
 This repository captures the complete journey of personal portfolio engineering from a lightweight static Flask showcase to a production-grade, multi-agent AI orchestrated platform featuring real-time telemetry, automated backups, and WhatsApp bridge integrations.
 
@@ -35,7 +37,17 @@ This repository captures the complete journey of personal portfolio engineering 
 
 ---
 
-## 📸 Portfolio Versions Detailed
+## Ecosystem Context & Other Stacks
+
+While this repository is dedicated solely to the **Flask** iteration lineage, the broader portfolio ecosystem encompasses multiple technology stacks developed in parallel:
+
+- **Flask Stack (This Repository):** Serves as the primary Python-based full-stack evolution (V0.1 through V5.0), blending server-side rendering, CMS management, custom AI agents, and telemetry.
+- **Next.js Stack:** Modern React/TypeScript implementations optimized for edge routing, static generation, and SSR.
+- **Gappus & Local Inference Engines:** Dedicated micro-frameworks and local AI deployments leveraging quantization engines (including llama.cpp/GGUF) for on-device and edge conversational agents.
+
+---
+
+## Flask Portfolio Versions Detailed
 
 ### Version 0.1 — Genesis Prototype
 - **Path:** `./V0.1/`
@@ -113,7 +125,7 @@ This repository captures the complete journey of personal portfolio engineering 
 
 ---
 
-## 🤖 Machine Learning Model Reference
+## Machine Learning Model Reference
 
 The conversational agent used in Version 1.0 is hosted on Hugging Face:
 
@@ -130,7 +142,7 @@ The conversational agent used in Version 1.0 is hosted on Hugging Face:
 
 ---
 
-## 🚀 Running Any Version Locally
+## Running Any Version Locally
 
 Each version is self-contained. To run any version:
 
@@ -165,7 +177,7 @@ Each version is self-contained. To run any version:
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Arpit Ramesan**
 - GitHub: [@ArkTrek](https://github.com/ArkTrek)

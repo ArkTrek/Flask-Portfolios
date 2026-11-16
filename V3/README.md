@@ -2,7 +2,7 @@
 
 A high-performance, SEO-optimized portfolio and service offering platform built for Arpit Ramesan. The application features a compiled Tailwind v4 design system, a glassmorphic cinematic UI, and a secure backend terminal ("ARMINX") for administrative workflows.
 
-## 🚀 Tech Stack
+## Tech Stack
 
 - **Backend:** Python, Flask, Firebase Realtime Database
 - **Frontend:** HTML5, Tailwind CSS v4 (CLI compiled — `input.css` → `static/output.css`), Vanilla JS
@@ -10,7 +10,7 @@ A high-performance, SEO-optimized portfolio and service offering platform built 
 - **Deployment Strategy:** WSGI configured for PythonAnywhere
 - **Security:** CSP **without** `unsafe-eval`/`unsafe-inline` for scripts, route-based access control, analytics obfuscation
 
-## 📁 Repository Architecture
+## Repository Architecture
 
 - `/templates`: Flask Jinja2 HTML templates (`macros.html` holds shared card components)
 - `/static`: Compiled `output.css`, design tokens live in `/input.css`
@@ -20,7 +20,7 @@ A high-performance, SEO-optimized portfolio and service offering platform built 
 - `app.py`: Core Flask routing, backend logic, ARMINX API, security headers, error pages
 - `package.json` / `input.css`: Tailwind v4 build pipeline (CSS-first `@theme` tokens)
 
-## 🛠️ Local Development Setup
+## Local Development Setup
 
 ### 1. Python Environment
 

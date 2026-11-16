@@ -60,7 +60,9 @@ package-lock.json
 htmlcov/
 *.log
 
-# OS & Editor specific
+# Local virtual environments & buffers
+pluto/
+.freebuff/
 .DS_Store
 Thumbs.db
 desktop.ini

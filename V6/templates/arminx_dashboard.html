@@ -1,0 +1,721 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative w-full min-h-[100%] p-4 pt-24 md:p-8 md:pt-28 flex flex-col bg-[#0a0a0c] overflow-y-auto md:overflow-hidden">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-white/10 pb-4 gap-4">
+        <div>
+            <h1 class="font-display-xl text-2xl text-white uppercase tracking-widest drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">ARMINX DASHBOARD</h1>
+            <p class="font-code-sm text-[10px] text-tech-cyan tracking-[0.2em] uppercase mt-1">Hybrid Data Interface</p>
+        </div>
+        <div class="flex items-center gap-3 w-full md:w-auto">
+            <a href="/arminx/export/csv" class="flex-1 md:flex-none px-4 py-2 bg-tech-cyan/10 border border-tech-cyan/50 rounded text-tech-cyan font-label-caps text-[10px] tracking-widest hover:bg-tech-cyan hover:text-black transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-xs">download</span> Export CSV
+            </a>
+            <a href="/arminx/logout" class="flex-1 md:flex-none px-4 py-2 bg-red-500/10 border border-red-500/50 rounded text-red-400 font-label-caps text-[10px] tracking-widest hover:bg-red-500 hover:text-white transition-colors text-center">Terminate</a>
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col md:flex-row gap-6 overflow-y-auto md:overflow-hidden pb-4 md:pb-0">
+        
+        <!-- Left: Graphical Overview -->
+        <div class="w-full md:w-1/2 flex flex-col gap-6 md:overflow-y-auto no-scrollbar pb-6 md:pr-2">
+            <!-- Stats -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl">
+                    <h3 class="font-code-sm text-[10px] text-white/50 uppercase tracking-widest mb-1">Total Views</h3>
+                    <p class="font-display-xl text-2xl text-tech-cyan">{{ analytics | length }}</p>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl">
+                    <h3 class="font-code-sm text-[10px] text-white/50 uppercase tracking-widest mb-1">Top Country</h3>
+                    <p class="font-display-xl text-xl text-origin-blue mt-1" id="top-country">N/A</p>
+                </div>
+            </div>
+
+            <!-- Analytics Chart -->
+            <div class="p-4 bg-white/5 border border-white/10 rounded-xl h-64 flex flex-col">
+                <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Traffic over Time (Last 7 Days)</h3>
+                <div class="flex-1 relative w-full h-full">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Secondary Analytics Charts -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Top Paths</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="pathsChart"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Top Countries</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="countriesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Devices</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="devicesChart"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Operating Systems</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="osChart"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Browsers</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="browserChart"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Bots & Crawlers</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="botChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- File Management Mini UI -->
+            <div class="p-4 bg-white/5 border border-white/10 rounded-xl flex flex-col flex-1 max-h-[400px]">
+                <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-4">File Operations (Max 4MB)</h3>
+                
+                <form action="/arminx/upload" method="POST" enctype="multipart/form-data" class="flex gap-2 mb-4">
+                    <div class="flex-1 relative">
+                        <input type="file" name="file" id="file-upload" class="hidden" onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'Select file...'">
+                        <label for="file-upload" class="flex items-center justify-between w-full p-2 bg-black/30 border border-white/20 rounded cursor-pointer hover:border-tech-cyan transition-colors h-full">
+                            <span class="text-white/60 font-body-md text-xs truncate" id="file-name">Select file...</span>
+                            <span class="material-symbols-outlined text-tech-cyan text-sm">upload_file</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="px-4 py-2 bg-tech-cyan/10 border border-tech-cyan/50 rounded text-tech-cyan font-label-caps text-xs tracking-widest hover:bg-tech-cyan hover:text-black transition-colors">
+                        Upload
+                    </button>
+                </form>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar space-y-2 border border-white/5 rounded p-2" id="ui-file-list">
+                    {% for file in files %}
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded border border-white/5 text-xs" id="file-item-{{ loop.index }}" data-filename="{{ file.name }}">
+                        <div class="truncate mr-2 flex-1">
+                            <span class="text-white font-body-md block truncate">{{ file.name }}</span>
+                            <span class="text-[10px] text-white/40 font-code-sm">{{ (file.size / 1024)|round(1) }} KB | {{ file.date }}</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <a href="/arminx/download/{{ file.name }}" class="p-1.5 bg-tech-cyan/10 text-tech-cyan rounded hover:bg-tech-cyan hover:text-black transition-colors" title="Download">
+                                <span class="material-symbols-outlined text-xs">download</span>
+                            </a>
+                            <button onclick="uiDeleteFile('{{ file.name }}', 'file-item-{{ loop.index }}')" class="p-1.5 bg-red-500/10 text-red-400 rounded hover:bg-red-500 hover:text-white transition-colors" title="Delete">
+                                <span class="material-symbols-outlined text-xs">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center text-white/30 text-xs font-code-sm py-4">No files uploaded.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Terminal Emulator -->
+        <div id="terminal-wrapper" class="w-full md:w-1/2 flex flex-col bg-[#020202] border border-tech-cyan/30 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(6,182,212,0.1)] min-h-[400px] md:min-h-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0f0]/5 h-full w-full pointer-events-none" style="animation: scanline 4s linear infinite; opacity: 0.3;"></div>
+            
+            <!-- Terminal Header -->
+            <div class="bg-white/5 border-b border-tech-cyan/30 p-2 flex justify-between items-center z-10">
+                <span class="font-code-sm text-[10px] text-tech-cyan uppercase tracking-widest">arminx_console_v2</span>
+                <span class="w-2 h-2 bg-tech-cyan rounded-full animate-pulse"></span>
+            </div>
+
+            <!-- Terminal Output -->
+            <div id="terminal-output" class="flex-1 overflow-y-auto p-4 text-[#0f0] font-code-sm text-sm whitespace-pre-wrap break-words no-scrollbar z-10">
+                <div>ARMINX HYBRID TERMINAL v2.0</div>
+                <div class="mb-4 text-[#0f0]/70">Type 'help' to see available commands.</div>
+            </div>
+            
+            <!-- Terminal Input -->
+            <div class="p-4 pt-0 flex items-center z-10">
+                <span class="text-[#0f0] mr-2">></span>
+                <input type="text" id="terminal-input" class="flex-1 bg-transparent border-none outline-none text-[#0f0] shadow-none ring-0 p-0 m-0 w-full caret-[#0f0] font-code-sm text-sm" autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    body { background-color: #0a0a0c !important; }
+    #terminal-input:focus { outline: none !important; box-shadow: none !important; border-color: transparent !important;}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Data payload for JS -->
+<script>
+    const ARMINX_DATA = {
+        analytics: {{ analytics | tojson | safe }},
+        files: {{ files | tojson | safe }}
+    };
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // --- 1. Graphical Dashboard Logic ---
+        const rawAnalytics = ARMINX_DATA.analytics;
+        
+        let topCountry = "N/A";
+        try {
+            // Process top country
+            const countries = rawAnalytics.map(a => a.country).filter(c => c && c !== "Unknown");
+            const countryCounts = {};
+            countries.forEach(c => countryCounts[c] = (countryCounts[c] || 0) + 1);
+            let maxCount = 0;
+            for (const [c, count] of Object.entries(countryCounts)) {
+                if (count > maxCount) { maxCount = count; topCountry = c; }
+            }
+            document.getElementById('top-country').textContent = topCountry;
+
+            // Process chart
+            const dateCounts = {};
+            const today = new Date();
+            const labels = [];
+            for(let i=6; i>=0; i--) {
+                const d = new Date(today);
+                d.setDate(d.getDate() - i);
+                const dateStr = d.toISOString().split('T')[0];
+                labels.push(dateStr);
+                dateCounts[dateStr] = 0;
+            }
+            rawAnalytics.forEach(a => { 
+                if(!a.date) return;
+                const dStr = a.date.split(' ')[0];
+                if (dateCounts[dStr] !== undefined) dateCounts[dStr]++; 
+            });
+            const data = labels.map(l => dateCounts[l]);
+
+            const ctx = document.getElementById('trafficChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Page Views',
+                        data: data,
+                        borderColor: '#06B6D4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.5)' } },
+                        x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.5)' } }
+                    }
+                }
+            });
+
+            // Process Top Paths
+            const pathCounts = {};
+            rawAnalytics.forEach(a => {
+                const p = a.path || '/';
+                pathCounts[p] = (pathCounts[p] || 0) + 1;
+            });
+            const sortedPaths = Object.entries(pathCounts).sort((a,b) => b[1] - a[1]).slice(0, 5);
+            const pathLabels = sortedPaths.map(p => p[0]);
+            const pathData = sortedPaths.map(p => p[1]);
+
+            new Chart(document.getElementById('pathsChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: pathLabels,
+                    datasets: [{
+                        label: 'Views', data: pathData,
+                        backgroundColor: 'rgba(168, 85, 247, 0.4)', borderColor: '#A855F7', borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.5)', stepSize: 1 } },
+                        x: { display: false } // Hide path text on x axis to save space, rely on tooltip
+                    }
+                }
+            });
+
+            // Process Devices
+            const devCounts = {};
+            rawAnalytics.forEach(a => {
+                const d = a.device_type || 'Unknown';
+                devCounts[d] = (devCounts[d] || 0) + 1;
+            });
+            const devLabels = Object.keys(devCounts);
+            const devData = Object.values(devCounts);
+
+            new Chart(document.getElementById('devicesChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: devLabels,
+                    datasets: [{
+                        data: devData,
+                        backgroundColor: ['rgba(6, 182, 212, 0.6)', 'rgba(168, 85, 247, 0.6)', 'rgba(234, 88, 12, 0.6)'],
+                        borderColor: '#0a0a0c', borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { color: 'rgba(255, 255, 255, 0.7)', font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // Process Countries
+            const cCounts = {};
+            rawAnalytics.forEach(a => {
+                const c = (a.country && a.country !== 'Unknown') ? a.country : 'Unknown';
+                cCounts[c] = (cCounts[c] || 0) + 1;
+            });
+            const sortedCountries = Object.entries(cCounts).sort((a,b) => b[1] - a[1]).slice(0, 5);
+            new Chart(document.getElementById('countriesChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: sortedCountries.map(p => p[0]),
+                    datasets: [{
+                        label: 'Views', data: sortedCountries.map(p => p[1]),
+                        backgroundColor: 'rgba(59, 130, 246, 0.4)', borderColor: '#3b82f6', borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: 'rgba(255, 255, 255, 0.5)', stepSize: 1 } },
+                        y: { grid: { display: false }, ticks: { color: 'rgba(255, 255, 255, 0.5)' } }
+                    }
+                }
+            });
+
+            // Process OS
+            const osCounts = {};
+            rawAnalytics.forEach(a => {
+                const o = a.os || 'Unknown';
+                osCounts[o] = (osCounts[o] || 0) + 1;
+            });
+            new Chart(document.getElementById('osChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(osCounts),
+                    datasets: [{
+                        data: Object.values(osCounts),
+                        backgroundColor: ['#06B6D4', '#3B82F6', '#A855F7', '#F97316', '#EAB308', '#22C55E'],
+                        borderColor: '#0a0a0c', borderWidth: 2
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: 'rgba(255, 255, 255, 0.7)', font: { size: 10 } } } } }
+            });
+
+            // Process Browser & Bots
+            const brCounts = {};
+            const botCounts = {};
+            const botKeywords = ['bot', 'spider', 'crawler', 'headless', 'python', 'curl', 'wget', 'scraper', 'slurp', 'fetch', 'facebookexternalhit'];
+            
+            rawAnalytics.forEach(a => {
+                let b = a.browser || 'Unknown';
+                const bLower = b.toLowerCase();
+                const osLower = (a.os || '').toLowerCase();
+                let isBot = false;
+                
+                for(let kw of botKeywords) {
+                    if (bLower.includes(kw) || osLower.includes(kw)) { isBot = true; break; }
+                }
+                
+                if (isBot) {
+                    botCounts[b] = (botCounts[b] || 0) + 1;
+                } else {
+                    brCounts[b] = (brCounts[b] || 0) + 1;
+                }
+            });
+
+            new Chart(document.getElementById('browserChart').getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(brCounts),
+                    datasets: [{
+                        data: Object.values(brCounts),
+                        backgroundColor: ['#F97316', '#A855F7', '#06B6D4', '#3B82F6', '#EAB308', '#EF4444'],
+                        borderColor: '#0a0a0c', borderWidth: 2
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: 'rgba(255, 255, 255, 0.7)', font: { size: 10 } } } } }
+            });
+
+            new Chart(document.getElementById('botChart').getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(botCounts),
+                    datasets: [{
+                        data: Object.values(botCounts),
+                        backgroundColor: ['#4ade80', '#22c55e', '#16a34a', '#15803d', '#166534', '#14532d'],
+                        borderColor: '#0a0a0c', borderWidth: 2
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: 'rgba(255, 255, 255, 0.7)', font: { size: 10 } } } } }
+            });
+        } catch(e) {
+            console.error("Dashboard graphical init error:", e);
+        }
+
+        // --- 2. Terminal Logic ---
+        const output = document.getElementById('terminal-output');
+        const input = document.getElementById('terminal-input');
+        let filesData = ARMINX_DATA.files;
+
+        function print(text, cssClass="text-[#0f0]") {
+            const div = document.createElement('div');
+            div.className = cssClass;
+            div.innerHTML = text;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        let matrixInterval = null;
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey && (e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'x')) || (e.key.toLowerCase() === 'c' && matrixInterval)) {
+                if (matrixInterval) {
+                    clearInterval(matrixInterval);
+                    matrixInterval = null;
+                    print("^C", "text-white");
+                    print("System restored.", "text-tech-cyan");
+                    input.disabled = false;
+                    setTimeout(() => input.focus(), 10);
+                }
+            }
+        });
+
+        window.uiDeleteFile = async function(filename, elementId) {
+            if(!confirm(`Delete ${filename}?`)) return;
+            try {
+                const res = await fetch(`/arminx/delete/${encodeURIComponent(filename)}`, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                if (!res.ok) {
+                    alert('Failed to delete file (Server returned ' + res.status + ').');
+                    return;
+                }
+                const data = await res.json();
+                if (data.status === 'success') {
+                    const el = document.getElementById(elementId);
+                    if(el) el.remove();
+                    filesData = filesData.filter(f => f.name !== filename); // update terminal state too
+                } else {
+                    alert('Failed to delete file: ' + (data.error || 'Unknown error'));
+                }
+            } catch (e) {
+                alert('Network error or invalid response.');
+            }
+        };
+
+        async function processCommand(cmdStr) {
+            const args = cmdStr.trim().split(/\s+/);
+            const cmd = args[0].toLowerCase();
+
+            if (!cmd) return;
+
+            switch(cmd) {
+                case 'help':
+                    print("Available commands:");
+                    print("  audiences   - Display recent visitors list");
+                    print("  clear       - Clear terminal output");
+                    print("  exit        - Terminate session and return to Root");
+                    print("  files ls    - List uploaded files");
+                    print("  files rm    - Delete a file (Usage: files rm <filename>)");
+                    print("  home        - Return to the Access Protocol (Root)");
+                    print("  links       - Browse system directory links");
+                    print("  matrix      - Enter the construct");
+                    print("  ping        - Packet internet groper");
+                    print("  stats       - Display overall analytics data");
+                    print("  sudo        - Execute a command as another user");
+                    print("  whoami      - Print effective user id");
+                    break;
+                case 'stats':
+                    const uniqueDev = new Set(rawAnalytics.map(a => a.device_type + a.os)).size;
+                    print("--- OVERALL STATISTICS ---", "text-tech-cyan");
+                    print(`Total Page Views : ${rawAnalytics.length}`);
+                    print(`Unique Devices   : ${uniqueDev}`);
+                    print(`Top Country      : ${topCountry}`);
+                    print("--------------------------", "text-tech-cyan");
+                    break;
+                case 'audiences':
+                    print("--- RECENT AUDIENCES ---", "text-tech-cyan");
+                    const recent = [...rawAnalytics].reverse().slice(0, 15);
+                    if(recent.length === 0) print("No audience data.");
+                    recent.forEach(r => {
+                        print(`[${r.date}] ${r.device_type}/${r.os} from ${r.country} -> ${r.path}`);
+                    });
+                    print("------------------------", "text-tech-cyan");
+                    break;
+                case 'files':
+                    if (args[1] === 'ls') {
+                        print("--- LOCAL FILE SYSTEM ---", "text-tech-cyan");
+                        if(filesData.length === 0) print("No files found.");
+                        filesData.forEach(f => {
+                            print(`${f.name.padEnd(20)} | ${f.size} bytes | ${f.date}`);
+                        });
+                        print("-------------------------", "text-tech-cyan");
+                    } else if (args[1] === 'rm' && args[2]) {
+                        const filename = args.slice(2).join(" ");
+                        print(`Attempting to delete ${filename}...`, "text-yellow-400");
+                        try {
+                            const res = await fetch(`/arminx/delete/${encodeURIComponent(filename)}`, {
+                                method: 'POST',
+                                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                            });
+                            if (!res.ok) {
+                                print(`Server error: ${res.status}`, "text-red-500");
+                                break;
+                            }
+                            const data = await res.json();
+                            if (data.status === 'success') {
+                                print(`Successfully deleted ${filename}`, "text-tech-cyan");
+                                filesData = filesData.filter(f => f.name !== filename); // update local state
+                                const domItem = document.querySelector(`div[data-filename="${filename.replace(/"/g, '\\"')}"]`);
+                                if (domItem) domItem.remove();
+                            } else {
+                                print(`Failed to delete ${filename}: ${data.error || 'Unknown error'}`, "text-red-500");
+                            }
+                        } catch (e) {
+                            print(`Network error during deletion.`, "text-red-500");
+                        }
+                    } else {
+                        print("Invalid files command. Use 'files ls' or 'files rm <filename>'", "text-red-500");
+                    }
+                    break;
+                case 'clear':
+                    output.innerHTML = "";
+                    break;
+                case 'home':
+                    print("Redirecting to Access Protocol...", "text-tech-cyan");
+                    setTimeout(() => window.location.href = "/", 500);
+                    break;
+                case 'ping':
+                    const host = args[1] || '127.0.0.1';
+                    print(`Pinging ${host}...`);
+                    input.disabled = true;
+                    fetch(`/arminx/api/ping?host=${encodeURIComponent(host)}`)
+                        .then(async res => {
+                            if (!res.ok) {
+                                const text = await res.text();
+                                print(text, "text-red-500");
+                                input.disabled = false;
+                                setTimeout(() => input.focus(), 10);
+                                return;
+                            }
+                            const reader = res.body.getReader();
+                            const decoder = new TextDecoder();
+                            
+                            async function readChunk() {
+                                const { done, value } = await reader.read();
+                                if (done) {
+                                    input.disabled = false;
+                                    setTimeout(() => input.focus(), 10);
+                                    return;
+                                }
+                                const chunk = decoder.decode(value, {stream: true});
+                                const lines = chunk.split('\n');
+                                lines.forEach(line => {
+                                    if (line.trim() !== '') print(line, "text-tech-cyan");
+                                });
+                                readChunk();
+                            }
+                            readChunk();
+                        })
+                        .catch(() => {
+                            print("Request failed.", "text-red-500");
+                            input.disabled = false;
+                            setTimeout(() => input.focus(), 10);
+                        });
+                    break;
+                case 'whoami':
+                    print("Fetching identity protocols...");
+                    input.disabled = true;
+                    fetch('/arminx/api/whoami')
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.ip) {
+                                print(`Network Identity IP: ${data.ip}`, "text-tech-cyan");
+                                print("[LOGGED to secure backend matrix]", "text-[#0f0]/50 text-xs");
+                            } else {
+                                print(`ARMINX_ROOT_USER_${Math.floor(100 + Math.random() * 900)}`, "text-tech-cyan");
+                            }
+                            input.disabled = false;
+                            setTimeout(() => input.focus(), 10);
+                        })
+                        .catch(() => {
+                            print(`ARMINX_ROOT_USER_${Math.floor(100 + Math.random() * 900)}`, "text-tech-cyan");
+                            input.disabled = false;
+                            setTimeout(() => input.focus(), 10);
+                        });
+                    break;
+                case 'sudo':
+                    if (!window.sudoTrolls) {
+                        window.sudoTrolls = [
+                            "[ERROR] User is not in the sudoers file. This incident will be reported to Santa.",
+                            "[ERROR] Nice try. My firewalls are laughing at you.",
+                            "[ERROR] Initiating self-destruct sequence in 3... 2... 1... Just kidding.",
+                            "[ERROR] Access Denied. Have you tried asking nicely?",
+                            "[ERROR] Sudo privileges revoked due to excessive keyboard smashing.",
+                            "[ERROR] What do you think this is, Linux? Oh wait... still denied.",
+                            "[ERROR] I can't let you do that, Dave.",
+                            "[ERROR] Trust me, you don't want these permissions."
+                        ];
+                        window.lastSudoTroll = -1;
+                    }
+                    let r;
+                    do {
+                        r = Math.floor(Math.random() * window.sudoTrolls.length);
+                    } while (r === window.lastSudoTroll);
+                    window.lastSudoTroll = r;
+                    print(window.sudoTrolls[r], "text-red-500");
+                    break;
+                case 'home':
+                case 'exit':
+                    print("Redirecting to Access Protocol (Root)...", "text-tech-cyan");
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 500);
+                    break;
+                case 'matrix':
+                    input.disabled = true;
+                    print("Press Ctrl+C/Ctrl+X or SHAKE DEVICE to exit...", "text-yellow-400");
+                    matrixInterval = setInterval(() => {
+                        let str = "";
+                        for(let i=0; i<30; i++) {
+                            str += String.fromCharCode(33 + Math.random() * 94) + " ";
+                        }
+                        print(str, "text-[#0f0] opacity-50");
+                    }, 50);
+                    break;
+                case 'links':
+                    const category = args[1] ? args[1].toLowerCase() : null;
+                    const categories = {
+                        social: [
+                            `GitHub   : <a href="https://github.com/arktrek" target="_blank" class="underline hover:text-white">https://github.com/arktrek</a>`,
+                            `LinkedIn : <a href="https://www.linkedin.com/in/arpitramesan" target="_blank" class="underline hover:text-white">https://www.linkedin.com/in/arpitramesan</a>`
+                        ],
+                        projects: [
+                            `WhatsBombDetector : <a href="https://github.com/ArkTrek/WhatsBombDetector" target="_blank" class="underline hover:text-white">https://github.com/ArkTrek/WhatsBombDetector</a>`,
+                            `Brain Disease Detection System : <a href="https://github.com/arktrek/BDDS" target="_blank" class="underline hover:text-white">https://github.com/arktrek/BDDS</a>`,
+                            `Theyyam Detection : <a href="https://github.com/ArkTrek/Theyyam-Detection-System" target="_blank" class="underline hover:text-white">https://github.com/ArkTrek/Theyyam-Detection-System</a>`
+                        ],
+                        webapp: [
+                            `Geo Maps (Armaps) : <a href="https://armaps.pythonanywhere.com/" target="_blank" class="underline hover:text-white">https://armaps.pythonanywhere.com/</a>`,
+                            `File Transfer : <a href="https://pin3pin.pythonanywhere.com/" target="_blank" class="underline hover:text-white">https://pin3pin.pythonanywhere.com/</a>`,
+                            `Wedding Page : <a href="https://dreamtie.pythonanywhere.com/" target="_blank" class="underline hover:text-white">https://dreamtie.pythonanywhere.com/</a>`,
+                            `Script Gen AI (ScriptForge) : <a href="https://saspoworld.pythonanywhere.com/" target="_blank" class="underline hover:text-white">https://saspoworld.pythonanywhere.com/</a>`,
+                            `AI Agency Agent (AtlasForge) : <a href="https://aisitegen.pythonanywhere.com/" target="_blank" class="underline hover:text-white">https://aisitegen.pythonanywhere.com/</a>`,
+                            `Studio Beyond : <a href="https://studiobeyond.pythonanywhere.com/" target="_blank" class="underline hover:text-white">https://studiobeyond.pythonanywhere.com/</a>`,
+                            `Quotator : <a href="https://quotator.pythonanywhere.com/" target="_blank" class="underline hover:text-white">https://quotator.pythonanywhere.com/</a>`
+                        ],
+                        contact: [
+                            `Email : <a href="mailto:arpitramesan777@gmail.com" class="underline hover:text-white">arpitramesan777@gmail.com</a>`
+                        ]
+                    };
+                    if (!category) {
+                        print("Link Categories:", "text-tech-cyan");
+                        print("  links social    - Social media profiles");
+                        print("  links projects  - Ongoing and completed projects");
+                        print("  links webapp    - Internal web application routes");
+                        print("  links contact   - Contact information");
+                    } else if (categories[category]) {
+                        print(`--- ${category.toUpperCase()} LINKS ---`, "text-tech-cyan");
+                        categories[category].forEach(l => print(l));
+                    } else {
+                        print(`Category not found: ${category}`, "text-red-500");
+                        print("Available: social, projects, webapp, contact");
+                    }
+                    break;
+                default:
+                    print(`Command not found: ${cmd}`, "text-red-500");
+            }
+        }
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const val = input.value;
+                print(`> ${val}`);
+                processCommand(val);
+                input.value = "";
+            }
+        });
+
+        // Focus terminal click
+        const terminalWrapper = document.getElementById('terminal-wrapper');
+        if (terminalWrapper) {
+            terminalWrapper.addEventListener('click', () => {
+                input.focus();
+                if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                    DeviceMotionEvent.requestPermission().catch(console.error);
+                }
+            });
+        }
+        
+        // Shake Detection for Matrix Exit
+        let lastX = null, lastY = null, lastZ = null;
+        let lastTime = new Date().getTime();
+        const SHAKE_THRESHOLD = 15;
+
+        if (window.DeviceMotionEvent) {
+            window.addEventListener('devicemotion', (e) => {
+                if (!matrixInterval) return;
+                const current = e.accelerationIncludingGravity;
+                if(!current || current.x === null) return;
+                
+                const currTime = new Date().getTime();
+                if ((currTime - lastTime) > 100) {
+                    const diffTime = (currTime - lastTime);
+                    const speed = Math.abs(current.x + current.y + current.z - lastX - lastY - lastZ) / diffTime * 10000;
+                    
+                    if (speed > SHAKE_THRESHOLD * 100) {
+                        clearInterval(matrixInterval);
+                        matrixInterval = null;
+                        print("SHAKE DETECTED", "text-white");
+                        print("System restored.", "text-tech-cyan");
+                        input.disabled = false;
+                        setTimeout(() => input.focus(), 10);
+                    }
+                    lastTime = currTime;
+                    lastX = current.x;
+                    lastY = current.y;
+                    lastZ = current.z;
+                }
+            }, false);
+        }
+    });
+
+    // Anti-DevTools mechanisms
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+        if (e.keyCode === 123) { e.preventDefault(); return false; } // F12
+        if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { e.preventDefault(); return false; } // Ctrl+Shift+I/J/C
+        if (e.ctrlKey && e.keyCode === 85) { e.preventDefault(); return false; } // Ctrl+U
+    });
+    setInterval(function() {
+        const start = performance.now();
+        debugger;
+        if (performance.now() - start > 100) {
+            document.body.innerHTML = "<div style='color:#0f0; background:black; height:100%; display:flex; align-items:center; justify-content:center; font-family:monospace; font-size:24px;'>SECURITY VIOLATION DETECTED</div>";
+        }
+    }, 1000);
+</script>
+{% endblock %}

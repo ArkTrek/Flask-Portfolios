@@ -1,0 +1,546 @@
+{% extends "base.html" %}
+
+{% block loader %}
+<div id="loader-wrapper"
+    class="fixed inset-0 z-[99999] bg-background flex flex-col items-center justify-center transition-opacity duration-1000">
+    <div class="relative w-32 h-32">
+        <div
+            class="absolute inset-0 rounded-full border-[6px] border-transparent border-t-red-500 border-r-yellow-500 border-b-green-500 border-l-blue-500 animate-[spin_1s_linear_infinite] shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+        </div>
+        <div
+            class="absolute inset-4 rounded-full border-[4px] border-transparent border-t-purple-500 border-r-pink-500 border-b-red-500 border-l-yellow-500 animate-[spin_1.5s_linear_infinite_reverse]">
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <span
+                class="material-symbols-outlined text-white text-3xl animate-pulse drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">palette</span>
+        </div>
+    </div>
+    <div class="mt-8 text-white/70 font-code-sm tracking-[0.3em] uppercase text-xs animate-pulse">Loading Creativity...
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="relative min-h-screen pt-24 pb-12 px-4 md:px-8">
+
+    <!-- Background Creative Vibe -->
+    <div class="fixed inset-0 pointer-events-none z-[0] overflow-hidden">
+        <img id="bg-frame-anim" src="/static/frames/0001.jpg" alt=""
+            class="absolute inset-0 w-full h-full object-cover opacity-100 blur-lg transform scale-110">
+    </div>
+
+    <div class="max-w-6xl mx-auto w-full relative z-10">
+
+        <!-- Header Section -->
+        <div class="mb-12 border-l-4 border-creative-magenta pl-6">
+            <p class="text-creative-magenta font-code-sm text-xs tracking-[0.3em] uppercase mb-4 opacity-80">// Creative
+                Storytelling</p>
+            <h1
+                class="font-display-xl text-4xl md:text-5xl font-black text-white tracking-tighter drop-shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+                The Narrative</h1>
+        </div>
+
+        <!-- CATEGORY HUB (Master View) -->
+        <div id="category-hub" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 transition-all duration-500">
+
+            <button onclick="openCategory('hero')"
+                class="glass-panel p-8 text-left hover:border-creative-magenta group transition-all hover:-translate-y-1">
+                <span
+                    class="material-symbols-outlined text-4xl text-creative-magenta mb-4 group-hover:animate-pulse">person_book</span>
+                <h2 class="text-xl text-white font-bold mb-2">The Narrative</h2>
+                <p class="text-xs text-white/50 font-code-sm">Personal Origin</p>
+            </button>
+
+            <button onclick="openCategory('books')"
+                class="glass-panel p-8 text-left hover:border-orange-500 group transition-all hover:-translate-y-1">
+                <span
+                    class="material-symbols-outlined text-4xl text-orange-500 mb-4 group-hover:animate-pulse">menu_book</span>
+                <h2 class="text-xl text-white font-bold mb-2">Literary Works</h2>
+                <p class="text-xs text-white/50 font-code-sm">Published Books</p>
+            </button>
+
+            <button onclick="openCategory('blogs')"
+                class="glass-panel p-8 text-left hover:border-pink-500 group transition-all hover:-translate-y-1">
+                <span
+                    class="material-symbols-outlined text-4xl text-pink-500 mb-4 group-hover:animate-pulse">article</span>
+                <h2 class="text-xl text-white font-bold mb-2">Blogspots</h2>
+                <p class="text-xs text-white/50 font-code-sm">Technical & Creative Journals</p>
+            </button>
+
+            <button onclick="openCategory('links')"
+                class="glass-panel p-8 text-left hover:border-purple-500 group transition-all hover:-translate-y-1">
+                <span
+                    class="material-symbols-outlined text-4xl text-purple-500 mb-4 group-hover:animate-pulse">hub</span>
+                <h2 class="text-xl text-white font-bold mb-2">Creative Outlets</h2>
+                <p class="text-xs text-white/50 font-code-sm">Channels & Podcasts</p>
+            </button>
+
+            <button onclick="openCategory('visual')"
+                class="glass-panel p-8 text-left hover:border-creative-magenta group transition-all hover:-translate-y-1 sm:col-span-2 md:col-span-1">
+                <span
+                    class="material-symbols-outlined text-4xl text-creative-magenta mb-4 group-hover:animate-pulse">movie_creation</span>
+                <h2 class="text-xl text-white font-bold mb-2">Visual Narratives</h2>
+                <p class="text-xs text-white/50 font-code-sm">Media Galleries</p>
+            </button>
+
+        </div>
+
+        <!-- DETAIL VIEWS -->
+        <div id="detail-container" class="hidden">
+            <button onclick="returnToHub()"
+                class="mb-8 inline-flex items-center gap-3 text-creative-magenta hover:text-white font-label-caps text-xs uppercase tracking-widest transition-colors group glass-panel px-6 py-2 rounded-full hover:border-creative-magenta">
+                <span class="group-hover:-translate-x-1 transition-transform duration-300">←</span> Return to Hub
+            </button>
+
+            <!-- 1. The Narrative (Hero) -->
+            <div id="cat-hero"
+                class="detail-section hidden glass-panel p-8 md:p-16 rounded-3xl relative overflow-hidden group">
+                <div
+                    class="absolute inset-0 bg-gradient-to-br from-creative-magenta/20 via-pink-500/10 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700">
+                </div>
+                <div class="relative z-10">
+                    <h2 class="font-display-xl text-3xl md:text-5xl text-white mb-6 drop-shadow-md">The Narrative</h2>
+                    <div class="w-16 h-1 bg-creative-magenta mb-8 rounded-full"></div>
+                    <p class="font-body-md text-white/90 leading-relaxed mb-10 text-base md:text-lg">{{ info.bio | safe
+                        }}</p>
+                    <div class="flex gap-4">
+                        <a href="{{ info.instagram }}" target="_blank"
+                            class="px-8 py-3 rounded-full bg-gradient-to-r from-creative-magenta to-pink-500 text-white font-bold hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] transition-all text-sm tracking-wider">Instagram</a>
+                        <a href="mailto:{{ info.email }}"
+                            class="px-8 py-3 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all font-bold text-sm text-white tracking-wider backdrop-blur-md">Email
+                            Me</a>
+                    </div>
+                </div>
+                <div
+                    class="absolute -right-10 -bottom-10 w-64 h-64 border border-white/10 rounded-full border-dashed animate-spin-slow opacity-20">
+                </div>
+                <div
+                    class="absolute -right-5 -bottom-5 w-48 h-48 border border-creative-magenta/30 rounded-full border-dotted animate-[spin_20s_linear_reverse_infinite] opacity-40">
+                </div>
+            </div>
+
+            <!-- 2. Literary Works -->
+            <div id="cat-books"
+                class="detail-section hidden glass-panel p-8 md:p-12 rounded-3xl border-t-4 border-t-orange-500 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl"></div>
+                <h3 class="font-display-xl text-2xl md:text-3xl text-white mb-8 flex items-center gap-4 relative z-10">
+                    <span
+                        class="material-symbols-outlined text-orange-500 bg-orange-500/10 p-3 rounded-xl text-3xl">menu_book</span>
+                    Literary Works
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                    {% for book in books %}
+                    <a href="{{ book.url }}" target="_blank"
+                        class="block p-6 rounded-2xl bg-[#111] hover:bg-[#1a1a1a] transition-all border border-transparent hover:border-orange-500/50 shadow-lg group/book">
+                        <h4
+                            class="font-bold text-white group-hover/book:text-orange-400 transition-colors text-lg mb-2">
+                            {{ book.title }}</h4>
+                        <p class="text-sm text-white/60 leading-relaxed">{{ book.desc }}</p>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 3. Blogspots -->
+            <div id="cat-blogs"
+                class="detail-section hidden glass-panel p-8 md:p-12 rounded-3xl border-t-4 border-t-pink-500 relative overflow-hidden">
+                <div class="absolute left-0 bottom-0 w-48 h-48 bg-pink-500/10 rounded-full blur-2xl"></div>
+                <h3 class="font-display-xl text-2xl md:text-3xl text-white mb-8 flex items-center gap-4 relative z-10">
+                    <span
+                        class="material-symbols-outlined text-pink-500 bg-pink-500/10 p-3 rounded-xl text-3xl">article</span>
+                    Blogspots
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+                    {% for blog in blogs %}
+                    <a href="{{ blog.url }}" target="_blank"
+                        class="block p-6 rounded-2xl bg-[#111] border border-white/5 hover:border-pink-500/50 hover:bg-[#1a1a1a] transition-all shadow-lg group/blog">
+                        <h4 class="font-bold text-white mb-2 group-hover/blog:text-pink-400 transition-colors text-lg">
+                            {{ blog.title }}</h4>
+                        <p
+                            class="text-[10px] font-bold text-pink-400 uppercase tracking-widest mb-4 bg-pink-500/10 inline-block px-2 py-1 rounded">
+                            {{ blog.category }}</p>
+                        <p class="text-sm text-white/60 leading-relaxed">{{ blog.desc }}</p>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 4. Creative Links -->
+            <div id="cat-links"
+                class="detail-section hidden glass-panel p-8 md:p-12 rounded-3xl relative overflow-hidden">
+                <div
+                    class="absolute right-1/4 top-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <h3 class="font-display-xl text-2xl md:text-3xl text-white mb-8">Creative Outlets</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+                    {% for link in creative_links %}
+                    <a href="{{ link.url }}" target="_blank"
+                        class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-purple-500/50 hover:bg-white/10 transition-all shadow-lg group hover:-translate-y-1 flex flex-col justify-between h-full">
+                        <div>
+                            <h4 class="font-bold text-white group-hover:text-purple-400 transition-colors text-lg mb-3">
+                                {{ link.platform }}</h4>
+                            <p class="text-sm text-white/60 leading-relaxed">{{ link.desc }}</p>
+                        </div>
+                        <div class="mt-6 text-purple-400/0 group-hover:text-purple-400 transition-colors text-right">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 5. Visual Narratives -->
+            <div id="cat-visual"
+                class="detail-section hidden glass-panel p-8 md:p-12 rounded-3xl border-t-4 border-t-creative-magenta relative overflow-hidden">
+                <div
+                    class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-48 bg-gradient-to-b from-creative-magenta/10 to-transparent pointer-events-none">
+                </div>
+                <h3 class="font-display-xl text-2xl md:text-3xl text-white mb-10 flex items-center gap-4 relative z-10">
+                    <span
+                        class="material-symbols-outlined text-creative-magenta bg-creative-magenta/10 p-3 rounded-xl text-3xl">movie_creation</span>
+                    Visual Narratives
+                </h3>
+
+                <!-- Story Driven Ad -->
+                <div class="mb-16 relative z-10 group/slider">
+                    <h4 class="text-sm text-creative-magenta uppercase tracking-widest mb-6 font-bold font-code-sm">
+                        Featured Works</h4>
+                    <div class="relative max-w-5xl mx-auto">
+                        <!-- Navigation Buttons -->
+                        <button onclick="scrollCarousel(-1)"
+                            class="absolute -left-4 md:-left-6 top-[40%] -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-black/50 backdrop-blur-md hover:bg-creative-magenta flex items-center justify-center transition-all opacity-0 group-hover/slider:opacity-100 border border-white/20 hover:scale-110 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+                            <span class="material-symbols-outlined text-white text-2xl">chevron_left</span>
+                        </button>
+                        <button onclick="scrollCarousel(1)"
+                            class="absolute -right-4 md:-right-6 top-[40%] -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-black/50 backdrop-blur-md hover:bg-creative-magenta flex items-center justify-center transition-all opacity-0 group-hover/slider:opacity-100 border border-white/20 hover:scale-110 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+                            <span class="material-symbols-outlined text-white text-2xl">chevron_right</span>
+                        </button>
+
+                        <!-- Scroll Container -->
+                        <div id="featured-works-scroll"
+                            class="flex overflow-x-auto gap-8 pb-4 snap-x snap-mandatory custom-scrollbar scroll-smooth">
+                            <!-- Video 1 -->
+                            <div
+                                class="w-full shrink-0 snap-center p-6 md:p-8 rounded-3xl bg-white/5 border border-white/10 shadow-2xl hover:border-creative-magenta/50 transition-all duration-500 flex flex-col">
+                                <div class="w-full aspect-video rounded-2xl overflow-hidden bg-black mb-6 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative group cursor-pointer" onclick="loadYouTubeVideo(this, 'a9G5emqiZNg')">
+                                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                                         style="background-image: url('https://img.youtube.com/vi/a9G5emqiZNg/maxresdefault.jpg'), url('https://img.youtube.com/vi/a9G5emqiZNg/hqdefault.jpg');">
+                                    </div>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all duration-300">
+                                        <div class="w-16 h-16 md:w-20 md:h-20 bg-creative-magenta/90 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.6)] group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+                                            <span class="material-symbols-outlined text-white text-4xl md:text-5xl ml-2">play_arrow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="text-white font-display-xl text-2xl lg:text-3xl mb-4">SolarPanelAd.mp4</h4>
+                                    <p class="text-white/70 text-base lg:text-lg font-body-md leading-relaxed">A story driven AI ad
+                                        for solar panels.</p>
+                                </div>
+                            </div>
+
+                            <!-- Video 2 -->
+                            <div
+                                class="w-full shrink-0 snap-center p-6 md:p-8 rounded-3xl bg-white/5 border border-white/10 shadow-2xl hover:border-creative-magenta/50 transition-all duration-500 flex flex-col">
+                                <div class="w-full aspect-video rounded-2xl overflow-hidden bg-black mb-6 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative group cursor-pointer" onclick="loadYouTubeVideo(this, 'W5I6H3Uk-cg')">
+                                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                                         style="background-image: url('https://img.youtube.com/vi/W5I6H3Uk-cg/maxresdefault.jpg'), url('https://img.youtube.com/vi/W5I6H3Uk-cg/hqdefault.jpg');">
+                                    </div>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all duration-300">
+                                        <div class="w-16 h-16 md:w-20 md:h-20 bg-creative-magenta/90 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.6)] group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+                                            <span class="material-symbols-outlined text-white text-4xl md:text-5xl ml-2">play_arrow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="text-white font-display-xl text-2xl lg:text-3xl mb-4">Cinematic Story</h4>
+                                    <p class="text-white/70 text-base lg:text-lg font-body-md leading-relaxed">A cinematic story
+                                        video. This was done during my tenure at <a href="https://saspotech.com/"
+                                            target="_blank"
+                                            class="text-creative-magenta hover:underline transition-colors">Saspo World
+                                            Technologies</a>.</p>
+                                </div>
+                            </div>
+
+                            <!-- Video 3 -->
+                            <div
+                                class="w-full shrink-0 snap-center p-6 md:p-8 rounded-3xl bg-white/5 border border-white/10 shadow-2xl hover:border-creative-magenta/50 transition-all duration-500 flex flex-col">
+                                <div class="w-full aspect-video rounded-2xl overflow-hidden bg-black mb-6 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative group cursor-pointer" onclick="loadYouTubeVideo(this, 'sD0SmWF4YZY')">
+                                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                                         style="background-image: url('https://img.youtube.com/vi/sD0SmWF4YZY/maxresdefault.jpg'), url('https://img.youtube.com/vi/sD0SmWF4YZY/hqdefault.jpg');">
+                                    </div>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all duration-300">
+                                        <div class="w-16 h-16 md:w-20 md:h-20 bg-creative-magenta/90 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.6)] group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+                                            <span class="material-symbols-outlined text-white text-4xl md:text-5xl ml-2">play_arrow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="text-white font-display-xl text-2xl lg:text-3xl mb-4">Center Fruit Ad Recreation</h4>
+                                    <p class="text-white/70 text-base lg:text-lg font-body-md leading-relaxed">A recreation of the
+                                        very old Center Fruit ad. This was done during my tenure at <a
+                                            href="https://saspotech.com/" target="_blank"
+                                            class="text-creative-magenta hover:underline transition-colors">Saspo World
+                                            Technologies</a>.</p>
+                                </div>
+                            </div>
+
+                            <!-- Video 4 -->
+                            <div
+                                class="w-full shrink-0 snap-center p-6 md:p-8 rounded-3xl bg-white/5 border border-white/10 shadow-2xl hover:border-creative-magenta/50 transition-all duration-500 flex flex-col">
+                                <div class="w-full aspect-video rounded-2xl overflow-hidden bg-black mb-6 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative group cursor-pointer" onclick="loadYouTubeVideo(this, 'UgT541i97XI')">
+                                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                                         style="background-image: url('https://img.youtube.com/vi/UgT541i97XI/maxresdefault.jpg'), url('https://img.youtube.com/vi/UgT541i97XI/hqdefault.jpg');">
+                                    </div>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all duration-300">
+                                        <div class="w-16 h-16 md:w-20 md:h-20 bg-creative-magenta/90 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.6)] group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+                                            <span class="material-symbols-outlined text-white text-4xl md:text-5xl ml-2">play_arrow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="text-white font-display-xl text-2xl lg:text-3xl mb-4">The Cursed Film Roll</h4>
+                                    <p class="text-white/70 text-base lg:text-lg font-body-md leading-relaxed">It is a time loop
+                                        concept, in which the person shown in the starting time travels to an older
+                                        version of him and gets that film roll, which he later learns that he was trying
+                                        to catch time wraiths that were trying to kidnap him. This was done during my
+                                        tenure at <a href="https://saspotech.com/" target="_blank"
+                                            class="text-creative-magenta hover:underline transition-colors">Saspo World
+                                            Technologies</a>.</p>
+                                </div>
+                            </div>
+
+                            <!-- Video 5 -->
+                            <div
+                                class="w-full shrink-0 snap-center p-6 md:p-8 rounded-3xl bg-white/5 border border-white/10 shadow-2xl hover:border-creative-magenta/50 transition-all duration-500 flex flex-col">
+                                <div class="w-full max-w-sm mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-black mb-6 shadow-[0_0_30px_rgba(0,0,0,0.5)] relative group cursor-pointer" onclick="loadYouTubeVideo(this, 'dRmk7tBQ898')">
+                                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                                         style="background-image: url('https://img.youtube.com/vi/dRmk7tBQ898/maxresdefault.jpg'), url('https://img.youtube.com/vi/dRmk7tBQ898/hqdefault.jpg');">
+                                    </div>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all duration-300">
+                                        <div class="w-16 h-16 md:w-20 md:h-20 bg-creative-magenta/90 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.6)] group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+                                            <span class="material-symbols-outlined text-white text-4xl md:text-5xl ml-2">play_arrow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full max-w-sm mx-auto text-center">
+                                    <h4 class="text-white font-display-xl text-2xl lg:text-3xl mb-4">ANCAR Promotional Ad</h4>
+                                    <p class="text-white/70 text-base lg:text-lg font-body-md leading-relaxed">A promotional ad for a car selling company named "ANCAR".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Videos Row -->
+                <div class="mb-12 relative z-10">
+                    <h4 class="text-sm text-white/50 uppercase tracking-widest mb-6 font-bold font-code-sm">Landscape
+                        Directorials</h4>
+                    <div class="flex overflow-x-auto gap-8 pb-8 snap-x custom-scrollbar">
+                        {% for video in landscape_works %}
+                        <div
+                            class="min-w-[300px] md:min-w-[500px] aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 snap-center shrink-0 hover:border-creative-magenta/50 transition-colors group relative">
+                            <iframe class="w-full h-full relative z-10" src="{{ video }}" title="YouTube video"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                            <div class="absolute inset-0 bg-[#111] flex items-center justify-center -z-10">
+                                <span
+                                    class="material-symbols-outlined text-white/20 text-5xl animate-pulse">play_circle</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Portraits Row -->
+                <div class="relative z-10">
+                    <h4 class="text-sm text-white/50 uppercase tracking-widest mb-6 font-bold font-code-sm">Portrait
+                        Aesthetics</h4>
+                    <div class="flex overflow-x-auto gap-8 pb-8 snap-x custom-scrollbar">
+                        {% for portrait in portrait_works %}
+                        <div
+                            class="min-w-[280px] aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-white/10 snap-center shrink-0 bg-black hover:border-pink-500/50 transition-colors relative flex flex-col items-center justify-center group">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 flex items-end p-6 z-0">
+                                <span class="text-white/60 font-bold text-base tracking-wider uppercase">{{
+                                    portrait.title }}</span>
+                            </div>
+                            <iframe class="w-full h-full relative z-10" src="{{ portrait.url }}" frameborder="0"
+                                scrolling="no" allowtransparency="true"></iframe>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(168, 85, 247, 0.4);
+        border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(168, 85, 247, 0.8);
+    }
+</style>
+
+<script>
+    // Smooth Jitter-Free Ping-Pong Frame Animator
+    const totalFrames = 240;
+    let currentFrame = 1;
+    let direction = 1;
+    const frameImg = document.getElementById('bg-frame-anim');
+
+    // Preload dictionary to prevent network jitter
+    const preloadedFrames = {};
+
+    function getFrameStr(num) {
+        let str = num.toString();
+        while (str.length < 4) str = '0' + str;
+        return str;
+    }
+
+    function preload(num) {
+        if (preloadedFrames[num]) return; // Already cached
+        const img = new Image();
+        img.src = '/static/frames/' + getFrameStr(num) + '.jpg';
+        preloadedFrames[num] = img;
+    }
+
+    function renderNext() {
+        if (!frameImg) return;
+
+        currentFrame += direction;
+
+        if (currentFrame >= totalFrames) {
+            currentFrame = totalFrames;
+            direction = -1;
+        } else if (currentFrame <= 1) {
+            currentFrame = 1;
+            direction = 1;
+        }
+
+        // Set the current frame (will be instantaneous if preloaded)
+        frameImg.src = '/static/frames/' + getFrameStr(currentFrame) + '.jpg';
+
+        // Intelligently preload the next 3 frames in the current direction
+        for (let i = 1; i <= 3; i++) {
+            let nextNum = currentFrame + (direction * i);
+            if (nextNum > 0 && nextNum <= totalFrames) {
+                preload(nextNum);
+            }
+        }
+
+        // Run at ~40 FPS (24ms) - buttery smooth and cinematic
+        setTimeout(renderNext, 24);
+    }
+
+    // Kick off the loop
+    if (frameImg) {
+        console.log("Cinematic smooth frame cycler initialized");
+        preload(1);
+        preload(2);
+        preload(3);
+        setTimeout(renderNext, 50);
+    }
+
+    function openCategory(categoryId) {
+        // Hide hub
+        const hub = document.getElementById('category-hub');
+        hub.classList.add('opacity-0', 'scale-95', 'pointer-events-none', 'hidden');
+
+        // Hide all detail sections
+        document.querySelectorAll('.detail-section').forEach(el => {
+            el.classList.add('hidden');
+            el.classList.remove('animate-[fade-in-up_0.5s_ease-out]');
+        });
+
+        // Show detail container
+        const container = document.getElementById('detail-container');
+        container.classList.remove('hidden');
+
+        // Show specific category
+        const section = document.getElementById('cat-' + categoryId);
+        if (section) {
+            section.classList.remove('hidden');
+            void section.offsetWidth; // Trigger reflow
+            section.classList.add('animate-[fade-in-up_0.5s_ease-out]');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Update URL hash
+            history.pushState(null, null, '#' + categoryId);
+        } else {
+            returnToHub();
+        }
+    }
+
+    function returnToHub() {
+        const container = document.getElementById('detail-container');
+        container.classList.add('hidden');
+
+        document.querySelectorAll('.detail-section').forEach(el => {
+            el.classList.add('hidden');
+        });
+
+        const hub = document.getElementById('category-hub');
+        hub.classList.remove('hidden');
+        void hub.offsetWidth;
+        hub.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+        hub.classList.add('animate-[fade-in-up_0.5s_ease-out]');
+
+        history.pushState(null, null, window.location.pathname);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollCarousel(dir) {
+        const container = document.getElementById('featured-works-scroll');
+        const scrollAmount = container.clientWidth;
+        const maxScroll = container.scrollWidth - container.clientWidth;
+
+        if (dir === 1) { // Next
+            if (container.scrollLeft >= maxScroll - 10) {
+                container.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        } else { // Prev
+            if (container.scrollLeft <= 10) {
+                container.scrollTo({ left: maxScroll, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            }
+        }
+    }
+
+    function loadYouTubeVideo(container, videoId) {
+        const iframe = document.createElement('iframe');
+        iframe.className = "w-full h-full relative z-10";
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        iframe.title = "YouTube video player";
+        iframe.frameBorder = "0";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        
+        container.innerHTML = '';
+        container.onclick = null;
+        container.classList.remove('cursor-pointer', 'group');
+        container.appendChild(iframe);
+    }
+</script>
+{% endblock %}

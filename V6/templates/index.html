@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Landing Circle Wrapper -->
+<div id="landing-view" class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 z-40 bg-[#050505] overflow-hidden">
+    
+    <!-- Ambient Background Animations -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Magenta Creative Glow -->
+        <div class="absolute top-[10%] -left-[10%] w-[50vw] h-[50vw] max-w-[800px] max-h-[800px] bg-creative-magenta/15 rounded-full blur-[120px] mix-blend-screen animate-[floatSlow_12s_ease-in-out_infinite]"></div>
+        
+        <!-- Cyan Tech Glow -->
+        <div class="absolute bottom-[10%] -right-[10%] w-[50vw] h-[50vw] max-w-[800px] max-h-[800px] bg-tech-cyan/10 rounded-full blur-[120px] mix-blend-screen animate-[floatSlowRev_15s_ease-in-out_infinite]"></div>
+        
+        <!-- Ambient Grid -->
+        <div class="absolute inset-[-100%] opacity-[0.03]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px; transform: perspective(1000px) rotateX(60deg); animation: landingGridMove 40s linear infinite;"></div>
+    </div>
+    
+    <style>
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 10%) scale(1.1); }
+        }
+        @keyframes floatSlowRev {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-5%, -10%) scale(1.1); }
+        }
+        @keyframes landingGridMove {
+            0% { transform: perspective(1000px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(1000px) rotateX(60deg) translateY(60px); }
+        }
+    </style>
+
+    <div class="mb-12 text-center animate-[fade-in-up_1s_ease-out] relative z-10">
+        <h1 class="font-display-xl text-3xl md:text-5xl text-white uppercase tracking-widest mb-2">{{ info.name }}</h1>
+        <p class="font-code-sm text-on-surface-variant tracking-[0.3em] uppercase text-xs md:text-sm">{{ info.role }}</p>
+    </div>
+
+    <div id="split-circle-container" class="perspective-1000">
+        <div id="split-circle" class="relative w-64 h-64 md:w-[400px] md:h-[400px] rounded-full overflow-hidden shadow-[0_0_50px_rgba(255,255,255,0.05)] transition-all duration-1000 ease-in-out cursor-pointer group hover:shadow-[0_0_100px_rgba(255,255,255,0.15)] animate-[float_6s_ease-in-out_infinite]" style="transform-style: preserve-3d;">
+            
+            <!-- Left Side: Creative -->
+            <div id="side-creative" onclick="activateSide('creative')" class="absolute inset-0 bg-gradient-to-br from-creative-magenta via-pink-600 to-orange-500 transition-all duration-700 hover:brightness-125 hover:scale-105 origin-bottom-left" style="clip-path: polygon(0 0, 100% 0, 0 100%, 0 100%);">
+                <div class="absolute inset-0 flex flex-col items-center justify-center -translate-x-1/4 -translate-y-1/4">
+                    <span class="font-display-xl text-white text-2xl md:text-4xl font-bold tracking-widest drop-shadow-[0_0_15px_rgba(0,0,0,0.6)] transform -rotate-45 group-hover:-translate-y-2 transition-transform duration-500">CREATIVE</span>
+                    <span class="text-white/80 font-body-md text-xs mt-2 transform -rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Narratives & Media</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Technical -->
+            <div id="side-technical" onclick="activateSide('technical')" class="absolute inset-0 bg-[#0a0a0c] border border-tech-cyan/20 transition-all duration-700 hover:border-tech-cyan/80 hover:bg-[#111] hover:scale-105 origin-top-right" style="clip-path: polygon(100% 0, 100% 100%, 0 100%, 100% 0);">
+                <!-- Terminal Grid Pattern -->
+                <div class="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500" style="background-image: linear-gradient(#06B6D4 1px, transparent 1px), linear-gradient(90deg, #06B6D4 1px, transparent 1px); background-size: 20px 20px;"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center translate-x-1/4 translate-y-1/4">
+                    <span class="font-code-sm text-tech-cyan text-xl md:text-3xl tracking-[0.2em] drop-shadow-[0_0_15px_rgba(6,182,212,0.8)] transform -rotate-45 group-hover:translate-y-2 transition-transform duration-500">>_ TECH</span>
+                    <span class="text-tech-cyan/80 font-code-sm text-[10px] mt-2 transform -rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">AI & Architecture</span>
+                </div>
+            </div>
+            
+            <!-- Center Divider line -->
+            <div class="absolute top-0 right-0 w-[141.4%] h-1 bg-white/30 origin-top-right transform -rotate-45 pointer-events-none group-hover:bg-white/80 transition-colors duration-500 shadow-[0_0_15px_rgba(255,255,255,0.8)] z-10"></div>
+        </div>
+    </div>
+    
+    <div class="mt-12 text-center font-code-sm text-white/40 text-xs tracking-widest uppercase animate-pulse">
+        Choose Your Paradigm
+    </div>
+</div>
+
+<script>
+    function activateSide(side) {
+        const landing = document.getElementById('landing-view');
+        const circleContainer = document.getElementById('split-circle-container');
+        const circle = document.getElementById('split-circle');
+        
+        // Remove hover tilt listeners
+        document.removeEventListener('mousemove', handleTilt);
+        document.removeEventListener('touchmove', handleTouch);
+        
+        // Remove the divider line
+        const divider = circle.querySelector('.absolute.top-0');
+        if (divider) divider.style.opacity = '0';
+        
+        // Disable float animation class temporarily for the transition
+        circle.classList.remove('animate-[float_6s_ease-in-out_infinite]');
+        
+        const sideCreative = document.getElementById('side-creative');
+        const sideTech = document.getElementById('side-technical');
+
+        // Center and stabilize the orb immediately
+        circle.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1.1)';
+        circle.style.transition = 'all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+        if (side === 'creative') {
+            // Slide tech away and fade out
+            sideTech.style.transform = 'translate(100%, -100%)';
+            sideTech.style.opacity = '0';
+            
+            // Expand creative to full orb
+            sideCreative.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+            circle.style.boxShadow = '0 0 150px rgba(168, 85, 247, 0.8)'; // Magenta glow
+        } else {
+            // Slide creative away and fade out
+            sideCreative.style.transform = 'translate(-100%, 100%)';
+            sideCreative.style.opacity = '0';
+
+            // Expand tech to full orb
+            sideTech.style.clipPath = 'polygon(100% 0, 100% 100%, 0 100%, 0 0)';
+            circle.style.boxShadow = '0 0 150px rgba(6, 182, 212, 0.8)'; // Tech cyan glow
+        }
+
+        // Add a rapid spin and fade out the entire landing view
+        setTimeout(() => {
+            circle.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(0) rotate(720deg)';
+            landing.style.backgroundColor = 'transparent';
+            landing.style.opacity = '0';
+        }, 800);
+        
+        // Navigate
+        setTimeout(() => {
+            window.location.href = '/' + side;
+        }, 1600);
+    }
+
+    // 3D Tilt Effect on Landing Page
+    function handleTilt(e) {
+        applyTilt(e.clientX, e.clientY);
+    }
+
+    function handleTouch(e) {
+        if(e.touches.length > 0) {
+            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }
+
+    function applyTilt(clientX, clientY) {
+        const circle = document.getElementById('split-circle');
+        if (!circle) return;
+        
+        const rect = circle.getBoundingClientRect();
+        const x = clientX - rect.left - rect.width / 2;
+        const y = clientY - rect.top - rect.height / 2;
+        
+        const rotateX = -(y / rect.height) * 30; // Max 15 deg tilt
+        const rotateY = (x / rect.width) * 30;
+        
+        circle.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    }
+
+    // Add listener on load
+    window.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('mousemove', handleTilt);
+        // Finger tracking
+        document.addEventListener('touchmove', handleTouch, { passive: false });
+        
+        // Restore opacity if user hits "Back" button
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                const circle = document.getElementById('split-circle');
+                const divider = circle.querySelector('.absolute.top-0');
+                if (divider) divider.style.opacity = '1';
+                document.getElementById('side-technical').style.opacity = '1';
+                document.getElementById('side-creative').style.opacity = '1';
+                circle.style.transform = 'scale(1) rotateX(0) rotateY(0)';
+                circle.classList.add('animate-[float_6s_ease-in-out_infinite]');
+                document.addEventListener('mousemove', handleTilt);
+                document.addEventListener('touchmove', handleTouch, { passive: false });
+            }
+        });
+    });
+</script>
+{% endblock %}

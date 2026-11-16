@@ -1,0 +1,534 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative min-h-screen pt-12 pb-24 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-7xl mx-auto w-full relative z-10">
+
+        <!-- Top Telemetry Header with ARPIT RAMESAN primary anchor -->
+        <div class="mb-14 border-l-2 border-signal-red pl-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <p class="text-signal-red font-code text-xs tracking-[0.3em] uppercase mb-2">
+                    // ARPIT RAMESAN &bull; TECHNICAL SYSTEMS & AI ENGINE
+                </p>
+                <h1 class="font-display text-4xl sm:text-6xl font-bold text-white uppercase tracking-tight">
+                    <span class="text-signal-red">ARPIT RAMESAN:</span> THE ENGINE.
+                </h1>
+                <p class="text-xs text-white/60 font-code mt-2 max-w-xl">
+                    Engineering portfolio of ARPIT RAMESAN. Architect of neuro-symbolic AI frameworks, Edge Computer Vision pipelines, and 7 production-grade deployed web applications.
+                </p>
+            </div>
+            <div class="font-code text-xs text-white/50 tracking-widest uppercase">
+                STATUS: NOMINAL &bull; 9 CORE RESEARCH PROJECTS &bull; 7 DEPLOYMENTS
+            </div>
+        </div>
+
+        <!-- CATEGORY HUB (Master View) in Kernel One Grid Format -->
+        <div id="category-hub" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+
+            <!-- Card 1: Terminal Profile -->
+            <button onclick="openCategory('terminal')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-signal-red/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-signal-red group-hover:border-signal-red transition-colors">
+                        <span class="material-symbols-outlined text-2xl">terminal</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">01 // IDENTITY</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-signal-red transition-colors">Terminal Profile</h2>
+                    <p class="font-code text-xs text-white/50">root@arpit:~# whoami &bull; Bio & Arsenal</p>
+                </div>
+                <div class="font-code text-[11px] text-signal-red tracking-widest flex items-center gap-2">
+                    <span>ACCESS NODE</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 2: Timeline -->
+            <button onclick="openCategory('timeline')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-signal-amber/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-signal-amber group-hover:border-signal-amber transition-colors">
+                        <span class="material-symbols-outlined text-2xl">history</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">02 // CHRONOLOGY</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-signal-amber transition-colors">Timeline</h2>
+                    <p class="font-code text-xs text-white/50">/var/log/timeline &bull; AdGram, Saspo, Incramania</p>
+                </div>
+                <div class="font-code text-[11px] text-signal-amber tracking-widest flex items-center gap-2">
+                    <span>INSPECT LOGS</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 3: Deployed Apps -->
+            <button onclick="openCategory('deployed_apps')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-signal-green/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-signal-green group-hover:border-signal-green transition-colors">
+                        <span class="material-symbols-outlined text-2xl">public</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">03 // CLOUD</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-signal-green transition-colors">Deployed Apps</h2>
+                    <p class="font-code text-xs text-white/50">7 Production Live Web Platforms &bull; PythonAnywhere</p>
+                </div>
+                <div class="font-code text-[11px] text-signal-green tracking-widest flex items-center gap-2">
+                    <span>EXPLORE FLEET</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 4: Core Projects -->
+            <button onclick="openCategory('core_projects')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-sky-400/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-sky-400 group-hover:border-sky-400 transition-colors">
+                        <span class="material-symbols-outlined text-2xl">code_blocks</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">04 // REPOSITORIES</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-sky-400 transition-colors">Core Projects</h2>
+                    <p class="font-code text-xs text-white/50">Aura, PortfolioLLM-RAG, LeadSync AI, DocuQuery</p>
+                </div>
+                <div class="font-code text-[11px] text-sky-400 tracking-widest flex items-center gap-2">
+                    <span>VIEW 9 PROJECTS</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 5: Research Papers -->
+            <button onclick="openCategory('research')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-purple-400/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-purple-400 group-hover:border-purple-400 transition-colors">
+                        <span class="material-symbols-outlined text-2xl">science</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">05 // PUBLICATIONS</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-purple-400 transition-colors">Research Papers</h2>
+                    <p class="font-code text-xs text-white/50">IJNRD DDoS Publication & Aura Neuro-Symbolic Draft</p>
+                </div>
+                <div class="font-code text-[11px] text-purple-400 tracking-widest flex items-center gap-2">
+                    <span>READ RESEARCH</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 6: Core Services -->
+            <button onclick="openCategory('services')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-signal-red/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-signal-red group-hover:border-signal-red transition-colors">
+                        <span class="material-symbols-outlined text-2xl">api</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">06 // OFFERINGS</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-signal-red transition-colors">Core Services</h2>
+                    <p class="font-code text-xs text-white/50">Engineering, AI Systems & 10x Value Bundles</p>
+                </div>
+                <div class="font-code text-[11px] text-signal-red tracking-widest flex items-center gap-2">
+                    <span>VIEW TIERS</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+        </div>
+
+        <!-- CERTIFICATES CAROUSEL SECTION -->
+        <div id="certificates-section" class="mt-20">
+            <div class="flex justify-between items-end mb-8 border-l-2 border-signal-red pl-4">
+                <div>
+                    <p class="text-signal-red font-code text-xs tracking-[0.25em] uppercase mb-1">// VERIFIED ACCREDITATIONS</p>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider flex items-center gap-3">
+                        <span class="material-symbols-outlined text-signal-red text-3xl">verified</span> Certificates & Research
+                    </h2>
+                </div>
+                <div class="flex gap-2">
+                    <button id="cert-prev" aria-label="Previous Certificate" class="w-10 h-10 rounded border border-border-bright bg-void-card hover:bg-signal-red hover:text-black text-white transition-all flex items-center justify-center">
+                        <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    </button>
+                    <button id="cert-next" aria-label="Next Certificate" class="w-10 h-10 rounded border border-border-bright bg-void-card hover:bg-signal-red hover:text-black text-white transition-all flex items-center justify-center">
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carousel Track -->
+            <div id="cert-carousel-container" class="relative rounded-xl hud-panel p-4 md:p-6 border border-border-subtle overflow-x-auto scroll-smooth snap-x snap-mandatory focus:outline-none select-none scrollbar-thin" tabindex="0" aria-label="Certificates Carousel">
+                <div id="cert-carousel-track" class="flex gap-6 w-max min-w-full">
+                    {% for cert in certificates %}
+                    <div class="cert-card snap-start shrink-0 min-w-[280px] sm:min-w-[340px] md:min-w-[380px] max-w-[380px] p-5 rounded-xl bg-void-card border border-border-subtle hover:border-signal-red/60 transition-all flex flex-col justify-between shadow-lg group">
+                        <div>
+                            {% if cert.preview %}
+                            <div class="relative w-full aspect-[16/10] mb-4 rounded-lg overflow-hidden border border-border-subtle bg-black/60 group-hover:border-signal-red/40 transition-colors">
+                                <img src="/static/{{ cert.preview }}" alt="{{ cert.title }} Preview" loading="lazy" class="w-full h-full object-cover object-top opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 pointer-events-none select-none">
+                                <span class="absolute bottom-2 right-2 text-[10px] font-code px-2 py-0.5 rounded bg-black/80 text-signal-red border border-signal-red/30 backdrop-blur-sm">{{ cert.date }}</span>
+                            </div>
+                            {% endif %}
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-code px-2 py-0.5 rounded bg-signal-red/10 text-signal-red border border-signal-red/20 uppercase tracking-widest">{{ cert.category }}</span>
+                                <span class="material-symbols-outlined text-white/30 group-hover:text-signal-red transition-colors">workspace_premium</span>
+                            </div>
+                            <h3 class="font-display font-bold text-white text-base md:text-lg mb-1 group-hover:text-signal-red transition-colors leading-snug">{{ cert.title }}</h3>
+                            <p class="text-xs font-code text-white/50 mb-4 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-signal-red"></span>
+                                {{ cert.issuer }}
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+                            <span class="text-[11px] font-code text-white/40">Verified Credential</span>
+                            <a href="/static/certificates/{{ cert.file }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-code text-signal-red hover:text-white px-3 py-1.5 rounded border border-signal-red/30 hover:bg-signal-red/20 transition-all">
+                                <span>Inspect</span>
+                                <span class="material-symbols-outlined text-xs">open_in_new</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- DETAIL VIEWS CONTAINER -->
+        <div id="detail-container" class="hidden mt-6">
+            <button onclick="returnToHub()" class="mb-8 inline-flex items-center gap-3 text-signal-red hover:text-white font-code text-xs uppercase tracking-widest transition-colors group hud-pill bg-void-card border-border-bright">
+                <span class="group-hover:-translate-x-1 transition-transform duration-300">&larr;</span> Return to Network Hub
+            </button>
+
+            <!-- 1. Terminal Profile -->
+            <div id="cat-terminal" class="detail-section hidden hud-panel border-border-bright rounded-xl overflow-hidden p-6 md:p-10">
+                <div class="bg-black/80 px-4 py-2 border-b border-border-subtle flex gap-2 rounded-t mb-6">
+                    <div class="w-3 h-3 rounded-full bg-signal-red"></div>
+                    <div class="w-3 h-3 rounded-full bg-signal-amber"></div>
+                    <div class="w-3 h-3 rounded-full bg-signal-green"></div>
+                    <span class="font-code text-xs text-white/40 ml-2">sys://terminal/whoami</span>
+                </div>
+
+                <div class="space-y-6 font-code text-sm">
+                    <div>
+                        <p class="text-signal-red">&gt; root@arpit:~# whoami</p>
+                        <p class="text-white text-lg font-bold font-display mt-1">{{ info.role }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-signal-red">&gt; root@arpit:~# cat bio.txt</p>
+                        <p class="text-white/80 font-body text-sm leading-relaxed mt-1">
+                            {{ info.bio | safe | replace('<strong>', '') | replace('</strong>', '') }}
+                        </p>
+                    </div>
+
+                    <!-- Philosophy Box -->
+                    <div class="p-6 rounded-xl bg-void-card border border-border-bright">
+                        <div class="flex items-center gap-2 mb-2 font-code text-xs uppercase tracking-widest text-signal-red font-bold">
+                            <span class="w-2 h-2 rounded-full bg-signal-red animate-ping"></span>
+                            THE PROBLEM-DRIVEN APPROACH
+                        </div>
+                        <p class="font-body text-xs sm:text-sm text-white/80 leading-relaxed">
+                            "Rather than limiting myself to a single technical silo, my engineering follows an iterative problem-solving cycle: 
+                            <strong class="text-signal-red">Problem &rarr; Research &rarr; Learn &rarr; Build &rarr; Experiment &rarr; Improve &rarr; Solve</strong>. 
+                            When an objective requires knowledge I do not yet possess, I learn what is necessary to architect an end-to-end solution."
+                        </p>
+                    </div>
+
+                    <!-- Bento Stack Grid -->
+                    <div>
+                        <p class="text-white font-display text-base font-bold uppercase tracking-wider mb-4">// THE ARCHITECTURE & ARSENAL</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-void-card p-5 rounded-lg border border-border-subtle">
+                                <span class="text-xs font-code text-signal-red uppercase tracking-widest block mb-3 font-bold">Core Arsenal</span>
+                                <div class="flex flex-wrap gap-2">
+                                    {% for item in tech_stack.core_arsenal %}
+                                    <span class="text-xs px-2.5 py-1 rounded bg-signal-red/10 text-signal-red font-code border border-signal-red/20">{{ item }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="bg-void-card p-5 rounded-lg border border-border-subtle">
+                                <span class="text-xs font-code text-signal-amber uppercase tracking-widest block mb-3 font-bold">AI & Inference Engine</span>
+                                <div class="flex flex-wrap gap-2">
+                                    {% for item in tech_stack.ai_inference %}
+                                    <span class="text-xs px-2.5 py-1 rounded bg-signal-amber/10 text-signal-amber font-code border border-signal-amber/20">{{ item }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="bg-void-card p-5 rounded-lg border border-border-subtle">
+                                <span class="text-xs font-code text-sky-400 uppercase tracking-widest block mb-3 font-bold">Creative & Media</span>
+                                <div class="flex flex-wrap gap-2">
+                                    {% for item in tech_stack.creative_game %}
+                                    <span class="text-xs px-2.5 py-1 rounded bg-sky-400/10 text-sky-300 font-code border border-sky-400/20">{{ item }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 pt-4 border-t border-border-subtle">
+                        <a href="{{ info.resume }}" target="_blank" class="hud-pill border-signal-amber text-signal-amber hover:bg-signal-amber hover:text-black">
+                            [ GET RESUME.PDF ]
+                        </a>
+                        <a href="{{ info.github }}" target="_blank" class="hud-pill border-white/30 text-white hover:bg-white hover:text-black">
+                            [ EXEC GITHUB ]
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Timeline -->
+            <div id="cat-timeline" class="detail-section hidden hud-panel p-6 md:p-10 rounded-xl border border-border-bright">
+                <h3 class="text-signal-amber mb-8 text-xl font-display font-bold uppercase tracking-widest flex items-center gap-3">
+                    <span class="material-symbols-outlined">history</span> /var/log/timeline
+                </h3>
+                <div class="space-y-10 border-l border-border-bright pl-6 ml-2">
+                    {% for event in timeline %}
+                    <div class="relative group">
+                        <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full border-2 border-signal-amber bg-void group-hover:scale-125 transition-all"></div>
+                        <div class="flex flex-wrap items-center gap-3 font-code text-xs text-signal-amber mb-1">
+                            <span>{{ event.dates }}</span>
+                            <span>&bull;</span>
+                            <span class="text-white font-bold">{{ event.entity }}</span>
+                        </div>
+                        <h4 class="font-display text-lg font-bold text-white mb-2">{{ event.title }}</h4>
+                        <p class="font-body text-xs sm:text-sm text-white/70 leading-relaxed">{{ event.details | safe }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 3. Deployed Apps -->
+            <div id="cat-deployed_apps" class="detail-section hidden hud-panel p-6 md:p-10 rounded-xl border border-border-bright">
+                <h3 class="text-signal-green mb-8 text-xl font-display font-bold uppercase tracking-widest flex items-center gap-3">
+                    <span class="material-symbols-outlined">public</span> /deployed_apps
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for app_item in web_apps %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle flex flex-col justify-between hover:border-signal-green/60 transition-all">
+                        <div>
+                            <span class="text-[10px] font-code uppercase tracking-widest text-signal-green block mb-2">{{ app_item.category }}</span>
+                            <h4 class="font-display text-lg font-bold text-white mb-2">{{ app_item.name }}</h4>
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-4">{{ app_item.desc }}</p>
+                        </div>
+                        <a href="{{ app_item.url }}" target="_blank" class="hud-pill border-signal-green/40 text-signal-green hover:bg-signal-green hover:text-black text-center text-[10px]">
+                            LAUNCH PLATFORM &rarr;
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 4. Core Projects -->
+            <div id="cat-core_projects" class="detail-section hidden hud-panel p-6 md:p-10 rounded-xl border border-border-bright">
+                <h3 class="text-sky-400 mb-8 text-xl font-display font-bold uppercase tracking-widest flex items-center gap-3">
+                    <span class="material-symbols-outlined">code_blocks</span> /core_projects
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for proj in projects %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle flex flex-col justify-between hover:border-sky-400/60 transition-all">
+                        <div>
+                            <span class="text-[10px] font-code uppercase tracking-widest text-sky-400 block mb-2">{{ proj.category }}</span>
+                            <h4 class="font-display text-lg font-bold text-white mb-2">{{ proj.title }}</h4>
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-4">{{ proj.description }}</p>
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                {% for tag in proj.tags %}
+                                <span class="font-code text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/60">{{ tag }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <a href="{{ proj.link }}" target="_blank" class="hud-pill border-sky-400/40 text-sky-400 hover:bg-sky-400 hover:text-black text-center text-[10px]">
+                            VIEW SOURCE (GITHUB) &rarr;
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 5. Research Papers -->
+            <div id="cat-research" class="detail-section hidden hud-panel p-6 md:p-10 rounded-xl border border-border-bright">
+                <h3 class="text-purple-400 mb-8 text-xl font-display font-bold uppercase tracking-widest flex items-center gap-3">
+                    <span class="material-symbols-outlined">science</span> /research_papers
+                </h3>
+                <div class="space-y-6">
+                    {% for pub in publications %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle hover:border-purple-400/60 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-code text-xs text-purple-400">
+                            <span>{{ pub.journal }}</span>
+                            <span class="text-white/40">{{ pub.citation_meta }}</span>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-white mb-3">{{ pub.title }}</h4>
+                        <p class="font-body text-xs sm:text-sm text-white/70 leading-relaxed mb-4">{{ pub.details }}</p>
+                        {% if pub.link != '#' %}
+                        <a href="{{ pub.link }}" target="_blank" class="hud-pill border-purple-400/40 text-purple-400 hover:bg-purple-400 hover:text-black text-center text-[10px] inline-flex items-center gap-2">
+                            <span>READ FULL PAPER (PDF)</span>
+                            <span class="material-symbols-outlined text-xs">open_in_new</span>
+                        </a>
+                        {% else %}
+                        <span class="font-code text-[11px] text-white/40 border border-border-subtle px-3 py-1.5 rounded">
+                            PEER-REVIEW STAGE // DRAFT IN PROGRESS
+                        </span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 6. Core Services -->
+            <div id="cat-services" class="detail-section hidden hud-panel p-6 md:p-10 rounded-xl border border-border-bright">
+                <h3 class="text-signal-red mb-8 text-xl font-display font-bold uppercase tracking-widest flex items-center gap-3">
+                    <span class="material-symbols-outlined">api</span> /forge/services
+                </h3>
+
+                <!-- Core Offerings -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    {% for s in core_services %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle hover:border-signal-red/60 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="font-code text-xs text-signal-red font-bold">{{ s.pricing_inr }} // {{ s.pricing_usd }}</span>
+                                <span class="material-symbols-outlined text-white/30">bolt</span>
+                            </div>
+                            <h4 class="font-display text-lg font-bold text-white mb-2">{{ s.title }}</h4>
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-4">{{ s.description | safe }}</p>
+                        </div>
+                        <button onclick="toggleAccessModal(true)" class="hud-pill border-signal-red/40 text-signal-red hover:bg-signal-red hover:text-black text-center text-[10px]">
+                            ENGAGE SERVICE &rarr;
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- 10x Bundles -->
+                <h4 class="font-display text-lg font-bold text-white uppercase tracking-wider mb-6">// 10X ACCELERATION BUNDLES</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {% for b in bundles %}
+                    <div class="p-6 rounded-xl bg-void-card border border-signal-amber/30 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-code text-signal-amber uppercase tracking-widest block mb-2">{{ b.tag }}</span>
+                            <h5 class="font-display text-base font-bold text-white mb-2">{{ b.title }}</h5>
+                            <div class="font-code text-xs text-white/50 mb-3">{{ b.pricing_inr }} / {{ b.pricing_usd }}</div>
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-4">{{ b.synergy }}</p>
+                        </div>
+                        <button onclick="toggleAccessModal(true)" class="hud-pill border-signal-amber text-signal-amber hover:bg-signal-amber hover:text-black text-center text-[10px]">
+                            DEPLOY BUNDLE &rarr;
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openCategory(categoryId) {
+        const hub = document.getElementById('category-hub');
+        const certs = document.getElementById('certificates-section');
+        const container = document.getElementById('detail-container');
+
+        if (hub) hub.classList.add('hidden');
+        if (certs) certs.classList.add('hidden');
+
+        document.querySelectorAll('.detail-section').forEach(el => el.classList.add('hidden'));
+
+        if (container) container.classList.remove('hidden');
+
+        const section = document.getElementById('cat-' + categoryId);
+        if (section) {
+            section.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            history.pushState(null, null, '#' + categoryId);
+        } else {
+            returnToHub();
+        }
+    }
+
+    function returnToHub() {
+        const hub = document.getElementById('category-hub');
+        const certs = document.getElementById('certificates-section');
+        const container = document.getElementById('detail-container');
+
+        if (container) container.classList.add('hidden');
+        document.querySelectorAll('.detail-section').forEach(el => el.classList.add('hidden'));
+
+        if (hub) hub.classList.remove('hidden');
+        if (certs) certs.classList.remove('hidden');
+
+        history.pushState(null, null, window.location.pathname);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Hash handler on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        if (window.location.hash) {
+            const cat = window.location.hash.replace('#', '');
+            openCategory(cat);
+        }
+
+        // Enhanced Carousel scrolling logic
+        const container = document.getElementById('cert-carousel-container');
+        const prevBtn = document.getElementById('cert-prev');
+        const nextBtn = document.getElementById('cert-next');
+
+        if (container) {
+            const getScrollStep = () => {
+                const card = container.querySelector('.cert-card');
+                return card ? (card.offsetWidth + 24) : 380;
+            };
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    container.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    container.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+                });
+            }
+
+            // Keyboard navigation when focused
+            container.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    container.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+                } else if (e.key === 'ArrowRight') {
+                    container.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+                }
+            });
+
+            // Mouse Drag-to-Scroll support
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            container.addEventListener('mousedown', (e) => {
+                // Don't drag if clicking directly on a link or button
+                if (e.target.closest('a') || e.target.closest('button')) return;
+                isDown = true;
+                container.classList.add('cursor-grabbing');
+                container.classList.remove('scroll-smooth'); // temporary disable smooth during active drag for responsiveness
+                startX = e.pageX - container.offsetLeft;
+                scrollLeft = container.scrollLeft;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDown) return;
+                isDown = false;
+                container.classList.remove('cursor-grabbing');
+                container.classList.add('scroll-smooth');
+            });
+
+            container.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - container.offsetLeft;
+                const walk = (x - startX) * 1.5; // Drag sensitivity multiplier
+                container.scrollLeft = scrollLeft - walk;
+            });
+        }
+    });
+</script>
+{% endblock %}

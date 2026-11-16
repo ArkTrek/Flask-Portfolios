@@ -15,8 +15,8 @@ This repository specifically documents the **Flask ecosystem** progression. Othe
    - [Version 2.0 to 2.3 — Caching, CMS, Dynamic Uploads & Tailwind](#version-20-to-23--caching-cms-dynamic-uploads--tailwind)
    - [Version 3.0 — UI Redesign & Vendor Optimizations](#version-30--ui-redesign--vendor-optimizations)
    - [Version 4.0 — Modular Partials, Interactive Timeline & Dynamic Content](#version-40--modular-partials-interactive-timeline--dynamic-content)
-   - [Version 5.0 — Full-Stack AI Ecosystem, Telemetry & Multi-Model Orchestration](#version-50--full-stack-ai-ecosystem-telemetry--multi-model-orchestration)
-   - [Version 6.0 (Current) — Unified High-Performance Glassmorphic Architecture](#version-60-current--unified-high-performance-glassmorphic-architecture)
+   - [Version 5.0 — Unified Glassmorphic Architecture & Production CMS](#version-50--unified-glassmorphic-architecture--production-cms)
+   - [Version 6.0 (Current / Latest) — Full-Stack AI Ecosystem, Telemetry & Multi-Model Orchestration](#version-60-current--latest--full-stack-ai-ecosystem-telemetry--multi-model-orchestration)
 4. [Machine Learning Model Reference](#machine-learning-model-reference)
 5. [Running Any Version Locally](#running-any-version-locally)
 
@@ -34,8 +34,8 @@ This repository captures the complete journey of personal portfolio engineering 
 | **V2.1 - V2.3** | Admin Dashboard & Asset Management | Dynamic uploads & Secure Auth | Tailwind CSS v4 & Lucide Icons |
 | **V3.0** | Component Refactoring | Modular Scripts & Vendor Bundling | Responsive Grid / Tailwind |
 | **V4.0** | Dynamic Certificates & Experience Timelines | Extensible JSON Data Structure | Modular Jinja Partials |
-| **V5.0** | Enterprise Architecture & Live Assistant | Multi-LLM Orchestration, Sarvam & NVIDIA API | Advanced Tailwind, Live Metrics |
-| **V6.0** | Unified Glassmorphic Architecture & Production CMS | Hardened CSP Security & Firebase Integration | Tailwind CSS v4 CLI, Bento Grid |
+| **V5.0** | Unified Glassmorphic Architecture & Production CMS | Hardened CSP Security & Firebase Integration | Tailwind CSS v4 CLI, Bento Grid |
+| **V6.0** | Enterprise AI Orchestrator & Telemetry (Latest) | Multi-LLM Orchestration, Sarvam & NVIDIA API | Advanced Tailwind, Live Metrics |
 
 ---
 
@@ -113,8 +113,21 @@ While this repository is dedicated solely to the **Flask** iteration lineage, th
 
 ---
 
-### Version 5.0 — Full-Stack AI Ecosystem, Telemetry & Multi-Model Orchestration
+### Version 5.0 — Unified Glassmorphic Architecture & Production CMS
 - **Path:** `./V5.0/`
+- **Core Theme:** Refined production-ready architecture combining compiled Tailwind CSS v4 design tokens, hardened Content Security Policy (CSP), and secure administrative CMS endpoints.
+- **Key Features:**
+  - **Tailwind CSS v4 Engine:** Native compilation pipeline via `@tailwindcss/cli` producing streamlined CSS output without redundant runtime overhead.
+  - **ARMINX Terminal CMS:** Integrated administrative console for dynamic file uploads, activity logging, and live stats.
+  - **Hardened Security & CSP:** Strict Content Security Policy avoiding `unsafe-eval` with localized asset serving.
+  - **Bento Grid Architecture:** Clean separation into modular technical and creative showcases (`technical_bento.html`, `creative_bento.html`).
+
+![Version 5.0 Preview](./V5.png)
+
+---
+
+### Version 6.0 (Current / Latest) — Full-Stack AI Ecosystem, Telemetry & Multi-Model Orchestration
+- **Path:** `./V6.0/`
 - **Core Theme:** Enterprise portfolio engineering with multi-model AI synthesis, live metrics, and real-time alerts.
 - **Key Features:**
   - **Multi-Model Orchestrator:** Seamless switching between NVIDIA NeMo/Llama vision models, Sarvam AI, and OpenRouter backends.
@@ -122,19 +135,6 @@ While this repository is dedicated solely to the **Flask** iteration lineage, th
   - **Real-Time Telemetry & Health Checks:** System performance monitor, response latency tracking, and request auditing.
   - **Automated Backup & Resiliency:** Automated state saves and snapshot management in `.local-backups/`.
   - **Component-Driven UI:** Clean modular partials, dark mode toggles, and accessible responsive layouts.
-
-![Version 5.0 Preview](./V5.png)
-
----
-
-### Version 6.0 (Current) — Unified High-Performance Glassmorphic Architecture
-- **Path:** `./V6/`
-- **Core Theme:** Refined production-ready architecture combining compiled Tailwind CSS v4 design tokens, hardened Content Security Policy (CSP), and secure administrative CMS endpoints.
-- **Key Features:**
-  - **Tailwind CSS v4 Engine:** Native compilation pipeline via `@tailwindcss/cli` producing streamlined CSS output without redundant runtime overhead.
-  - **ARMINX Terminal CMS:** Integrated administrative console for dynamic file uploads, activity logging, and live stats.
-  - **Hardened Security & CSP:** Strict Content Security Policy avoiding `unsafe-eval` with localized asset serving.
-  - **Bento Grid Architecture:** Clean separation into modular technical and creative showcases (`technical_bento.html`, `creative_bento.html`).
 
 ![Version 6.0 Preview](./V6.png)
 
@@ -169,8 +169,8 @@ Each version is self-contained. To run any version:
 
 2. **Navigate to the desired version directory:**
    ```bash
-   # Example: Launching V6.0
-   cd V6
+   # Example: Launching V6.0 (latest)
+   cd V6.0
    ```
 
 3. **Install dependencies:**

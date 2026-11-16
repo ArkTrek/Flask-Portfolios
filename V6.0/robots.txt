@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /arminx/dashboard
+Disallow: /arminx/delete/
+Disallow: /arminx/download/
+Disallow: /arminx/export/
+
+Sitemap: https://arpitramesansportfolio.pythonanywhere.com/sitemap.xml

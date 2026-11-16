@@ -1,0 +1,8 @@
+Flask==3.0.3
+Flask-Caching==2.1.0
+requests==2.32.3
+python-dotenv==1.2.4
+firebase-admin==6.5.0
+user-agents==2.2.0
+whoami==2.1.8
+Werkzeug==3.0.3

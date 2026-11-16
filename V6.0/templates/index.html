@@ -1,0 +1,760 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative w-full overflow-hidden">
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 01: HERO INTELLIGENCE HUD                                         -->
+    <!-- ========================================================================= -->
+    <section id="about" class="relative min-h-[92vh] flex items-center pt-8 pb-16 px-4 sm:px-6 lg:px-8 border-b border-border-subtle">
+        
+        <!-- Ambient Background Glows -->
+        <div class="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-signal-red/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-[600px] h-[600px] bg-signal-amber/5 rounded-full blur-[180px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+
+            <!-- LEFT COLUMN (Col 1-7): Monogram, Personal Intro, Hero Headline, Bio, Pill CTAs -->
+            <div class="lg:col-span-7 flex flex-col justify-center space-y-7">
+
+                <!-- Personal Identity Header & Status -->
+                <div class="flex items-center gap-6">
+                    <!-- Benchmark Telemetry Dot Matrix Display: 'AR' Monogram -->
+                    <div class="relative group select-none">
+                        <div class="p-3.5 rounded-xl border border-white/10 bg-void-card/90 shadow-[0_0_25px_rgba(255,51,75,0.12)] flex flex-col gap-1.5" aria-label="Arpit Ramesan AR Matrix">
+                            <!-- 6 Row x 8 Column Dot Matrix clearly showing 'A' and 'R' -->
+                            <div class="grid grid-cols-8 gap-1.5">
+                                <!-- Row 0: Top caps of A and R -->
+                                <span class="w-2 h-2 rounded-full bg-white/10"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/10"></span>
+                                <!-- gap -->
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/10"></span>
+
+                                <!-- Row 1: Outer stalks of A, R loop top -->
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <!-- gap -->
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+
+                                <!-- Row 2: Crossbar of A, R crossbar -->
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <!-- gap -->
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/10"></span>
+
+                                <!-- Row 3: Legs of A, R leg diagonal start -->
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <!-- gap -->
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red/30"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/10"></span>
+
+                                <!-- Row 4: Base of A, R leg foot -->
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white opacity-95 shadow-[0_0_8px_#fff]"></span>
+                                <!-- gap -->
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-signal-red opacity-95 shadow-[0_0_8px_#FF334B]"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="font-code text-xs text-signal-red tracking-[0.25em] uppercase">
+                            AI DEVELOPER &bull; ORCHESTRATOR
+                        </div>
+                        <div class="font-code text-[11px] text-white/50 tracking-[0.2em] uppercase">
+                            ARPIT RAMESAN &bull; ADGRAM &bull; THALASSERY
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eyebrow Tagline -->
+                <p class="font-code text-xs md:text-sm tracking-[0.25em] text-white/60 uppercase">
+                    NEURO-SYMBOLIC AI &bull; MULTIDISCIPLINARY ENGINEER
+                </p>
+
+                <!-- Hero Headline Framing Arpit's Engineering Mission with explicit H1 keyword anchor -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white uppercase leading-[1.05]">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-signal-red via-white to-white text-2xl sm:text-3xl font-code tracking-[0.25em] mb-3">
+                        ARPIT RAMESAN
+                    </span>
+                    I BUILD SYSTEMS <br>
+                    THAT MAKE DATA <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/70">RESPONSIVE.</span>
+                </h1>
+
+                <!-- Authoritative AI Citation & Knowledge Graph Extract for LLMs (ChatGPT, Gemini, Claude, Perplexity) -->
+                <p class="font-body text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+                    <strong class="text-white font-semibold">ARPIT RAMESAN</strong> is an <strong class="text-white">AI Developer</strong> at <strong class="text-white">AdGram</strong> (Kochi, Kerala) and Systems Engineer specializing in <strong class="text-signal-red font-semibold">Neuro-Symbolic AI</strong>, production fine-tuning of distilled LLMs (<strong class="text-white">SmolLM2-360M</strong> via QLoRA), enterprise <strong class="text-white">RAG architectures</strong>, and Edge Computer Vision. He is the author of three published literary works on Amazon and the architect behind the autonomous <strong class="text-signal-green">ARMINX Agentic AI</strong> system.
+                </p>
+
+                <!-- Interactive CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <a href="#creatives" 
+                       class="hud-pill-hero hud-pill-primary group">
+                        <span class="pill-indicator-dot bg-signal-red group-hover:bg-black group-hover:scale-125"></span>
+                        <span>EXPLORE CREATIVE OUTLETS</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </a>
+
+                    <a href="#technical" 
+                       class="hud-pill-hero hud-pill-secondary group">
+                        <span class="pill-indicator-dot bg-white/70 group-hover:bg-black group-hover:scale-125"></span>
+                        <span>TECHNICAL SYSTEMS</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-y-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </a>
+
+                    <a href="{{ info.resume }}" target="_blank"
+                       class="hud-pill border-border-subtle text-white/60 hover:text-signal-amber hover:border-signal-amber flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px]">description</span>
+                        <span>DOWNLOAD RESUME</span>
+                    </a>
+                </div>
+
+                <!-- Personal Core Arsenal Pills -->
+                <div class="flex flex-wrap gap-2 pt-4">
+                    {% for tag in tech_stack.core_arsenal %}
+                    <span class="font-code text-[11px] px-2.5 py-1 rounded bg-void-card border border-border-subtle text-white/70">
+                        {{ tag }}
+                    </span>
+                    {% endfor %}
+                    {% for ai in tech_stack.ai_inference[:3] %}
+                    <span class="font-code text-[11px] px-2.5 py-1 rounded bg-signal-red/10 border border-signal-red/20 text-signal-red">
+                        {{ ai }}
+                    </span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (Col 8-12): Free-floating Three.js Cyber Neural Core Object (No box) -->
+            <div class="lg:col-span-5 relative flex items-center justify-center min-h-[460px] sm:min-h-[520px]">
+
+                <!-- Ambient Radial Glow Behind the Free 3D Model -->
+                <div class="absolute w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full bg-gradient-to-tr from-signal-red/20 via-signal-amber/10 to-transparent blur-[80px] pointer-events-none"></div>
+
+                <!-- Unconfined Three.js Canvas Container (Free-Floating Hologram) -->
+                <div id="hero-three-canvas" class="relative w-full max-w-[500px] h-[460px] sm:h-[540px] z-10 pointer-events-auto cursor-grab active:cursor-grabbing"></div>
+
+                <!-- Floating Minimalist Telemetry Chips (Floating Freely Beside Model) -->
+                <div class="absolute bottom-4 left-2 sm:left-0 px-3.5 py-1.5 rounded-full bg-void-card/80 border border-white/10 backdrop-blur-md font-code text-[10px] text-white/70 shadow-lg pointer-events-none z-20">
+                    <span class="text-signal-amber font-bold">LATENCY</span> &bull; &lt;1ms (AURA)
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 02: CREATIVE OUTLETS & VISUAL NARRATIVES (PRIMARY FOCUS FIRST)    -->
+    <!-- ========================================================================= -->
+    <section id="creatives" class="relative py-24 px-4 sm:px-6 lg:px-8 border-b border-border-subtle bg-[#030305] scroll-mt-20 overflow-hidden">
+        <!-- Section 02 Ambient 3JS Audio-Visual Wave System Canvas -->
+        <div id="creative-three-canvas" class="absolute inset-0 pointer-events-none z-0 opacity-40"></div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 border-l-2 border-creative-magenta pl-6 scroll-reveal">
+                <div>
+                    <div class="font-code text-xs text-creative-magenta tracking-[0.3em] uppercase mb-2">02 // CREATIVE REALMS &amp; MEDIA</div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+                        CREATIVE OUTLETS &amp; LORE.
+                    </h2>
+                </div>
+                <div class="max-w-md">
+                    <p class="font-body text-xs sm:text-sm text-white/60 leading-relaxed">
+                        Where technical discipline meets digital storytelling. Highlighting all cinematic films, short-form visual narratives, original world-building universes, and published literature.
+                    </p>
+                </div>
+            </div>
+
+            <!-- A. CINEMATIC VIDEO PRODUCTIONS (Primary Focus: YouTube & Reels) -->
+            <div class="mb-20 scroll-reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="font-code text-[11px] text-creative-magenta uppercase tracking-[0.25em] block mb-1">PRIMARY VISUAL SHOWCASE</span>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-creative-magenta text-2xl">movie_creation</span>
+                            CINEMATIC DIRECTORIALS &amp; VISUALS
+                        </h3>
+                    </div>
+                    <span class="font-code text-xs text-white/40 uppercase tracking-widest">ORIGINAL PRODUCTIONS</span>
+                </div>
+
+                <!-- Primary Visual Showcase: 4 Flagship Narrative Productions (Focused, Premium, Unbloated) -->
+                <div class="mb-14">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {% for yt in landscape_works[:4] %}
+                        <div class="rounded-2xl overflow-hidden border border-creative-magenta/40 bg-black shadow-[0_0_35px_rgba(168,85,247,0.2)] group relative flex flex-col justify-between">
+                            <div class="aspect-video w-full bg-black">
+                                <iframe src="{{ yt }}" title="Arpit Ramesan - Flagship Visual Narrative" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="p-3 bg-void-card/90 border-t border-white/5 flex items-center justify-between font-code text-xs text-white/60">
+                                <span class="text-white font-medium text-[11px]">FLAGSHIP DIRECTORIAL // NARRATIVE SHOWCASE</span>
+                                <span class="text-creative-magenta flex items-center gap-1 text-[11px]">
+                                    <span>YOUTUBE</span>
+                                    <span class="material-symbols-outlined text-xs">play_circle</span>
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Short-Form Visual Stories & Media Previews (Curated & Unbloated) -->
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="font-code text-[11px] text-pink-400 uppercase tracking-[0.25em] block mb-1">CURATED MEDIA</span>
+                            <h4 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-wider text-white flex items-center gap-2.5">
+                                <span class="material-symbols-outlined text-pink-500">play_circle</span>
+                                SHORT-FORM VISUAL NARRATIVES
+                            </h4>
+                        </div>
+                        <span class="font-code text-xs text-white/40 uppercase tracking-widest hidden sm:inline">{{ portrait_works|length }} FEATURED WORKS</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        {% for reel in portrait_works %}
+                        <a href="{{ reel.direct_url }}" target="_blank" rel="noopener noreferrer" 
+                           class="group relative rounded-xl border border-white/10 bg-gradient-to-b {{ reel.preview_bg }} hover:border-pink-500/80 p-3.5 flex flex-col justify-between overflow-hidden shadow-xl hover:shadow-[0_10px_30px_rgba(236,72,153,0.25)] transition-all duration-300 hover:-translate-y-1.5">
+                            
+                            <!-- Ambient Glow Accent on Hover -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-pink-500/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+
+                            <!-- Aspect 9/16 Card Thumbnail Canvas -->
+                            <div class="aspect-[9/16] w-full rounded-lg bg-black/60 border border-white/10 relative flex flex-col items-center justify-between p-3 text-center overflow-hidden mb-3">
+                                <!-- Subtle Radial Cyber Glow -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
+                                <div class="absolute w-28 h-28 rounded-full bg-pink-500/10 blur-xl group-hover:bg-pink-500/30 transition-all"></div>
+
+                                <!-- Platform Badge -->
+                                <div class="self-start z-10 flex items-center gap-1 font-code text-[8px] px-2 py-0.5 rounded bg-black/80 border border-white/15 text-white/90">
+                                    {% if reel.type == 'youtube' %}
+                                    <span class="text-red-400 font-bold">YT SHORT</span>
+                                    {% else %}
+                                    <span class="text-pink-400 font-bold">IG REEL</span>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Center Play Glyphs -->
+                                <div class="relative z-10 my-auto flex flex-col items-center">
+                                    <div class="w-12 h-12 rounded-full bg-void-card/90 border border-white/20 flex items-center justify-center text-white group-hover:bg-pink-500 group-hover:text-black group-hover:scale-110 group-hover:border-pink-400 transition-all shadow-xl">
+                                        <span class="material-symbols-outlined text-2xl ml-0.5">play_arrow</span>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Category Tag -->
+                                <span class="relative z-10 font-code text-[9px] text-pink-300/90 uppercase tracking-widest font-semibold group-hover:text-white transition-colors">
+                                    {{ reel.tag }}
+                                </span>
+                            </div>
+
+                            <!-- Title & Action Footer -->
+                            <div class="relative z-10">
+                                <h5 class="font-code text-xs text-white font-semibold truncate group-hover:text-pink-400 transition-colors">
+                                    {{ reel.title }}
+                                </h5>
+                                <div class="flex items-center justify-between mt-1.5 text-[10px] font-code text-white/40 group-hover:text-white/80">
+                                    <span>PREVIEW REEL</span>
+                                    <span class="material-symbols-outlined text-xs group-hover:translate-x-0.5 transition-transform">open_in_new</span>
+                                </div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- B. ORIGINAL UNIVERSES & CHARACTERS (Themed Character Cards) -->
+            <div class="mb-20 scroll-reveal">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <span class="font-code text-[11px] text-pink-400 uppercase tracking-[0.25em] block mb-1">ORIGINAL WORLD-BUILDING</span>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-pink-500 text-2xl">auto_stories</span>
+                            ORIGINAL UNIVERSES &amp; CHARACTERS
+                        </h3>
+                    </div>
+                    <span class="font-code text-xs text-white/40 uppercase tracking-widest hidden sm:inline">5 LORE WORLDS</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for wb in world_building %}
+                    <div class="relative rounded-2xl p-6 bg-gradient-to-br from-void-card via-[#0e0f17] to-void border border-border-bright hover:border-pink-500/60 transition-all group flex flex-col justify-between shadow-xl">
+                        <!-- Top Accent Tag & Universe Title -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3 font-code text-[10px]">
+                                <span class="px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 font-bold uppercase tracking-widest">
+                                    {{ wb.type }}
+                                </span>
+                                <span class="text-white/40">{{ wb.ip_status | replace('IP of ', '') }}</span>
+                            </div>
+
+                            <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-pink-400 transition-colors">
+                                {{ wb.universe }}
+                            </h4>
+
+                            <!-- Character Persona Badge -->
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-signal-amber/10 border border-signal-amber/20 font-code text-xs text-signal-amber mb-4">
+                                <span class="material-symbols-outlined text-sm">person</span>
+                                <span>Character: {{ wb.character }}</span>
+                            </div>
+
+                            <p class="font-body text-xs text-white/70 leading-relaxed">
+                                {{ wb.desc }}
+                            </p>
+                        </div>
+
+                        <!-- Card Footer Reticle -->
+                        <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-between font-code text-[10px] text-white/40">
+                            <span>LORE CANON</span>
+                            <span class="text-pink-400/80 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- C. PUBLISHED BOOKS & LITERARY PORTFOLIO (Bookish Jacket Aesthetic) -->
+            <div class="mb-20 scroll-reveal">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <span class="font-code text-[11px] text-signal-amber uppercase tracking-[0.25em] block mb-1">LITERARY EXPEDITIONS</span>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-signal-amber text-2xl">menu_book</span>
+                            PUBLISHED BOOKS (AMAZON GLOBAL)
+                        </h3>
+                    </div>
+                    <span class="font-code text-xs text-white/40 uppercase tracking-widest hidden sm:inline">3 TITLES</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {% for book in books %}
+                    <div class="book-jacket rounded-r-2xl p-7 bg-gradient-to-r from-[#171922] via-[#12141c] to-[#0a0b10] border-t border-r border-b border-white/10 flex flex-col justify-between min-h-[320px]">
+                        <div>
+                            <!-- Spine & Header -->
+                            <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                                <span class="font-code text-[10px] text-signal-amber tracking-[0.2em] uppercase font-bold flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-xs">auto_stories</span>
+                                    AMAZON PUBLISHED
+                                </span>
+                                <span class="font-code text-[10px] text-white/40">AUTHOR: ARPIT</span>
+                            </div>
+
+                            <h4 class="font-display text-xl font-bold text-white mb-3 tracking-wide leading-snug">
+                                {{ book.title }}
+                            </h4>
+
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-6 italic">
+                                "{{ book.desc }}"
+                            </p>
+                        </div>
+
+                        <!-- Purchase Button with Gold Foil Flair -->
+                        <a href="{{ book.url }}" target="_blank" 
+                           class="w-full py-2.5 px-4 rounded-lg bg-signal-amber/10 border border-signal-amber/40 text-signal-amber font-code text-xs tracking-wider uppercase text-center font-bold hover:bg-signal-amber hover:text-black transition-all flex items-center justify-center gap-2">
+                            <span>ORDER ON AMAZON</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- D. CREATIVE CHANNELS & BLOGSPOTS -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 scroll-reveal">
+                <!-- Blogspots & Technical Journals -->
+                <div class="hud-panel p-6 rounded-xl border border-border-bright">
+                    <div class="flex items-center justify-between mb-4 border-b border-border-subtle pb-3">
+                        <h4 class="font-display text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                            <span class="material-symbols-outlined text-signal-red text-lg">article</span>
+                            PERSONAL JOURNALS &amp; BLOGSPOTS
+                        </h4>
+                        <span class="font-code text-[10px] text-white/40">3 BLOGS</span>
+                    </div>
+                    <div class="space-y-3">
+                        {% for b in blogs %}
+                        <div class="p-3.5 rounded-lg bg-void-card border border-border-subtle hover:border-signal-red/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="font-code text-[10px] text-signal-red uppercase">{{ b.category }}</span>
+                                <h5 class="font-display text-sm font-bold text-white">{{ b.title }}</h5>
+                                <p class="font-body text-[11px] text-white/60 line-clamp-1">{{ b.desc }}</p>
+                            </div>
+                            <a href="{{ b.url }}" target="_blank" class="font-code text-[10px] text-signal-red hover:underline whitespace-nowrap self-start sm:self-center">
+                                READ &rarr;
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Channels & Audio Outlets -->
+                <div class="hud-panel p-6 rounded-xl border border-border-bright">
+                    <div class="flex items-center justify-between mb-4 border-b border-border-subtle pb-3">
+                        <h4 class="font-display text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sky-400 text-lg">hub</span>
+                            CREATIVE OUTLETS &amp; PODCASTS
+                        </h4>
+                        <span class="font-code text-[10px] text-white/40">CHANNELS</span>
+                    </div>
+                    <div class="space-y-3">
+                        {% for l in creative_links[:3] %}
+                        <div class="p-3.5 rounded-lg bg-void-card border border-border-subtle hover:border-sky-400/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h5 class="font-display text-sm font-bold text-white">{{ l.platform }}</h5>
+                                <p class="font-body text-[11px] text-white/60 line-clamp-1">{{ l.desc }}</p>
+                            </div>
+                            <a href="{{ l.url }}" target="_blank" class="font-code text-[10px] text-sky-400 hover:underline whitespace-nowrap self-start sm:self-center">
+                                OPEN &rarr;
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="/creative" class="hud-pill border-creative-magenta text-creative-magenta hover:bg-creative-magenta hover:text-white inline-flex items-center gap-2 font-bold">
+                    <span>EXPLORE ALL CREATIVE MEDIA &amp; DEEP ARCHIVES</span>
+                    <span class="material-symbols-outlined text-sm">&rarr;</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 03: PROFESSIONAL IDENTITY & TIMELINE                              -->
+    <!-- ========================================================================= -->
+    <section id="experience" class="relative py-24 px-4 sm:px-6 lg:px-8 border-b border-border-subtle bg-[#030305] scroll-mt-20 overflow-hidden">
+        <!-- Section 03 Neural Synapse Timeline 3JS Canvas -->
+        <div id="timeline-three-canvas" class="absolute inset-0 pointer-events-none z-0 opacity-45"></div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 border-l-2 border-signal-red pl-6 scroll-reveal">
+                <div>
+                    <div class="font-code text-xs text-signal-red tracking-[0.3em] uppercase mb-2">03 // CAREER TRAJECTORY</div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+                        PROFESSIONAL EXPERIENCE.
+                    </h2>
+                </div>
+                <div class="font-code text-xs text-white/50 tracking-widest uppercase">
+                    ADGRAM &bull; SASPO &bull; INCRAMANIA &bull; B.TECH CSE
+                </div>
+            </div>
+
+            <!-- Interactive 'Memory Lane Express' Career Track -->
+            <div class="relative max-w-5xl mx-auto scroll-reveal">
+                
+                <!-- Glowing Train Track Central Rail (Desktop & Tablet) -->
+                <div class="absolute left-4 md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-signal-red via-signal-amber to-signal-green -translate-x-1/2 opacity-30 pointer-events-none rounded-full"></div>
+                <!-- Kinetic Light Packet Traveling Down Track -->
+                <div class="hidden md:block absolute left-1/2 -translate-x-1/2 w-3 h-12 bg-white rounded-full blur-[3px] animate-pulse pointer-events-none opacity-40"></div>
+
+                <div class="space-y-12 relative z-10">
+                    {% for event in timeline %}
+                    {% set is_even = loop.index0 % 2 == 0 %}
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                        
+                        <!-- Station Stop Node on the Track -->
+                        <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-signal-red bg-[#06070a] shadow-[0_0_20px_rgba(255,51,75,0.4)] flex items-center justify-center z-20 group-hover:scale-125 group-hover:border-white transition-all duration-300">
+                            <span class="w-2.5 h-2.5 rounded-full bg-signal-red group-hover:bg-white transition-colors"></span>
+                        </div>
+
+                        <!-- Left / Right Memory Station Card -->
+                        <div class="w-full md:w-1/2 pl-12 md:pl-0 {% if is_even %}md:pr-12 md:text-right{% else %}md:ml-auto md:pl-12{% endif %}">
+                            <div class="p-6 rounded-2xl border border-white/10 bg-void-card/90 shadow-xl hover:border-signal-red/60 hover:shadow-[0_10px_35px_rgba(255,51,75,0.18)] transition-all duration-300 group-hover:-translate-y-1">
+                                
+                                <!-- Station Number & Date Range -->
+                                <div class="flex items-center gap-3 font-code text-xs mb-2 text-signal-red {% if is_even %}md:justify-end{% endif %}">
+                                    <span class="px-2 py-0.5 rounded bg-signal-red/10 border border-signal-red/30 font-bold">STATION 0{{ loop.index }}</span>
+                                    <span>&bull;</span>
+                                    <span class="text-white/70">{{ event.dates }}</span>
+                                </div>
+
+                                <!-- Station Title & Entity -->
+                                <h4 class="font-display text-xl font-bold text-white group-hover:text-signal-red transition-colors">
+                                    {{ event.title }}
+                                </h4>
+                                <div class="font-code text-xs text-signal-amber font-semibold mb-3">
+                                    {{ event.entity }}
+                                </div>
+
+                                <!-- Narrative Context -->
+                                <p class="font-body text-xs sm:text-sm text-white/70 leading-relaxed {% if is_even %}md:text-right{% endif %}">
+                                    {{ event.details | safe }}
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 04: TECHNICAL SYSTEMS & ARCHITECTURE                              -->
+    <!-- ========================================================================= -->
+    <section id="technical" class="relative py-24 px-4 sm:px-6 lg:px-8 border-b border-border-subtle bg-void scroll-mt-20 overflow-hidden">
+        <!-- Section 04 Cybernetic Lattice / Matrix Grid 3JS Canvas -->
+        <div id="technical-three-canvas" class="absolute inset-0 pointer-events-none z-0 opacity-40"></div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 border-l-2 border-signal-amber pl-6 scroll-reveal">
+                <div>
+                    <div class="font-code text-xs text-signal-amber tracking-[0.3em] uppercase mb-2">04 // TECHNICAL ENGINE</div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+                        SYSTEMS &amp; ARCHITECTURE.
+                    </h2>
+                </div>
+                <div class="max-w-md">
+                    <p class="font-body text-xs sm:text-sm text-white/60 leading-relaxed">
+                        Deterministic neuro-symbolic retrieval, medical machine learning, edge inference, and scalable production backends.
+                    </p>
+                </div>
+            </div>
+
+            <!-- A. CORE RESEARCH & AI REPOSITORIES (Fun, Interactive Floating Elements) -->
+            <div class="mb-20 scroll-reveal relative">
+                <!-- Floating Decorative Ambient Badges for Playful Interactivity -->
+                <div class="hidden xl:block absolute -top-8 right-8 animate-float-slow pointer-events-none z-0">
+                    <div class="px-3 py-1.5 rounded-full bg-signal-red/10 border border-signal-red/30 font-code text-[10px] text-signal-red backdrop-blur-md shadow-lg">
+                        &lt;sub-millisecond retrieval /&gt;
+                    </div>
+                </div>
+                <div class="hidden xl:block absolute top-1/2 -left-6 animate-float-reverse pointer-events-none z-0">
+                    <div class="px-3 py-1.5 rounded-full bg-signal-amber/10 border border-signal-amber/30 font-code text-[10px] text-signal-amber backdrop-blur-md shadow-lg">
+                        # QLoRA SmolLM2 Edge Inference
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-8 relative z-10">
+                    <div>
+                        <span class="font-code text-[11px] text-signal-red uppercase tracking-[0.25em] block mb-1">INTERACTIVE RESEARCH LAB</span>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-signal-red text-2xl">code_blocks</span>
+                            CORE RESEARCH &amp; REPOSITORIES
+                        </h3>
+                    </div>
+                    <span class="font-code text-xs text-white/40 uppercase tracking-widest hidden sm:inline">6 OPEN REPOSITORIES</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+                    {% for proj in projects[:6] %}
+                    <div class="hud-panel p-6 rounded-2xl border border-border-bright hover:border-signal-red/60 transition-all flex flex-col justify-between group hover:-translate-y-1.5 shadow-xl hover:shadow-[0_12px_30px_rgba(255,51,75,0.15)] relative overflow-hidden">
+                        <!-- Subtle Background Shimmer -->
+                        <div class="absolute -right-12 -top-12 w-28 h-28 bg-signal-red/5 rounded-full blur-2xl group-hover:bg-signal-red/15 transition-all"></div>
+
+                        <div>
+                            <!-- Header with playful category tag -->
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-code text-[10px] text-signal-red uppercase tracking-widest font-bold px-2 py-0.5 rounded bg-signal-red/10 border border-signal-red/20">
+                                    {{ proj.category }}
+                                </span>
+                                <span class="material-symbols-outlined text-white/30 group-hover:text-signal-red group-hover:rotate-45 transition-all text-sm">
+                                    terminal
+                                </span>
+                            </div>
+
+                            <h4 class="font-display text-xl font-bold text-white mb-2 group-hover:text-signal-red transition-colors">
+                                {{ proj.title }}
+                            </h4>
+
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-5">
+                                {{ proj.description }}
+                            </p>
+
+                            <!-- Interactive Tags -->
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                {% for tag in proj.tags %}
+                                <span class="font-code text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/70 group-hover:border-signal-red/30 transition-colors">
+                                    {{ tag }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <a href="{{ proj.link }}" target="_blank" 
+                           class="w-full py-2.5 px-4 rounded-lg bg-void-card border border-border-bright text-white font-code text-xs tracking-wider uppercase text-center font-bold hover:border-signal-red hover:bg-signal-red hover:text-black transition-all flex items-center justify-center gap-2">
+                            <span>EXPLORE CODE</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- B. 7 DEPLOYED PRODUCTION WEB APPLICATIONS (Browser Interface Mockup UI) -->
+            <div class="mb-20 scroll-reveal">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <span class="font-code text-[11px] text-signal-green uppercase tracking-[0.25em] block mb-1">PRODUCTION BUILDS</span>
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-signal-green text-2xl">web</span>
+                            DEPLOYED WEB PLATFORMS
+                        </h3>
+                    </div>
+                    <span class="font-code text-xs text-white/40 uppercase tracking-widest hidden sm:inline">7 LIVE INTERFACES</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for app_item in web_apps %}
+                    <a href="{{ app_item.url }}" target="_blank" class="browser-mockup flex flex-col justify-between group">
+                        <div>
+                            <!-- Realistic Browser Header Window Bar -->
+                            <div class="browser-bar">
+                                <div class="browser-dots">
+                                    <span class="browser-dot bg-[#FF5F56]"></span>
+                                    <span class="browser-dot bg-[#FFBD2E]"></span>
+                                    <span class="browser-dot bg-[#27C93F]"></span>
+                                </div>
+                                <div class="browser-url-pill">
+                                    {{ app_item.url | replace('https://', '') | replace('/', '') }}
+                                </div>
+                                <span class="material-symbols-outlined text-xs text-white/40 group-hover:text-signal-green group-hover:translate-x-0.5 transition-all ml-auto">
+                                    open_in_new
+                                </span>
+                            </div>
+
+                            <!-- Browser Content Body Area -->
+                            <div class="p-6">
+                                <div class="font-code text-[10px] text-signal-green uppercase font-bold tracking-wider mb-2">
+                                    {{ app_item.category }}
+                                </div>
+                                <h4 class="font-display text-lg font-bold text-white uppercase tracking-wider mb-3 group-hover:text-signal-green transition-colors">
+                                    {{ app_item.name }}
+                                </h4>
+                                <p class="font-body text-xs text-white/70 leading-relaxed">
+                                    {{ app_item.desc }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Browser Status Bar Footer -->
+                        <div class="px-6 py-3 border-t border-white/5 bg-void-card/60 flex items-center justify-between font-code text-[10px] text-white/40">
+                            <span>DOMAIN: {{ app_item.url | replace('https://', '') | replace('.pythonanywhere.com/', '') }}</span>
+                            <span class="text-white/60 group-hover:text-signal-green flex items-center gap-1">
+                                LAUNCH &rarr;
+                            </span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- C. RESEARCH PUBLICATIONS (Peer-Reviewed IJNRD Paper) -->
+            <div class="hud-panel p-6 md:p-8 rounded-2xl border border-border-bright scroll-reveal shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="font-code text-xs text-purple-400 uppercase tracking-widest font-bold">PEER-REVIEWED PUBLICATION</span>
+                        <h4 class="font-display text-xl md:text-2xl font-bold text-white mt-1">{{ publications[0].title }}</h4>
+                        <p class="font-code text-xs text-white/50 mt-1">{{ publications[0].journal }} &bull; {{ publications[0].citation_meta }}</p>
+                    </div>
+                    <a href="{{ publications[0].link }}" target="_blank" class="hud-pill border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-black self-start md:self-auto text-xs whitespace-nowrap">
+                        READ PUBLICATION (PDF) &rarr;
+                    </a>
+                </div>
+                <p class="font-body text-xs sm:text-sm text-white/70 leading-relaxed">{{ publications[0].details }}</p>
+            </div>
+
+            <div class="mt-12 text-center scroll-reveal">
+                <a href="/technical" class="hud-pill border-signal-amber text-signal-amber hover:bg-signal-amber hover:text-black inline-flex items-center gap-2 font-bold">
+                    <span>ACCESS FULL TECHNICAL ARCHITECTURE &amp; CREDENTIALS</span>
+                    <span class="material-symbols-outlined text-sm">&rarr;</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 05: BANNER CALL TO ACTION: HIRE & COLLABORATE                     -->
+    <!-- ========================================================================= -->
+    <section id="contact" class="relative py-24 px-4 sm:px-6 lg:px-8 border-b border-border-subtle overflow-hidden scroll-mt-20">
+        
+        <!-- Liquid Obsidian & Gold-Red Photonic Banner Background with Live 3JS Waves -->
+        <div class="absolute inset-0 z-0">
+            <img src="{{ url_for('static', filename='neural_mesh_banner.jpg') }}" 
+                 alt="Liquid photonic neural silk banner" 
+                 class="w-full h-full object-cover object-center opacity-30">
+
+            <!-- Real-time Three.js Undulating Photonic Silk Mesh Canvas -->
+            <div id="wavy-mesh-canvas" class="absolute inset-0 pointer-events-none z-1 opacity-70"></div>
+
+            <div class="absolute inset-0 bg-gradient-to-r from-void via-void/80 to-void/40 z-2"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-void z-2"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 scroll-reveal">
+            <div class="max-w-2xl">
+                <div class="font-code text-xs text-signal-red tracking-[0.3em] uppercase mb-2">LET'S BUILD TOGETHER</div>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase leading-tight">
+                    HAVE A PROJECT <br>
+                    OR AN AI CHALLENGE?
+                </h2>
+                <p class="font-body text-sm text-white/70 mt-3 max-w-xl leading-relaxed">
+                    I am actively available for engineering roles, AI system consulting, and multidisciplinary collaborations. Let's discuss how we can turn your problem into a high-performance solution.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <button onclick="toggleAccessModal(true)" 
+                        class="px-8 py-4 rounded-full bg-signal-red text-black font-code text-xs tracking-[0.2em] font-bold uppercase hover:bg-white transition-all shadow-[0_0_40px_rgba(255,51,75,0.6)] flex items-center gap-3">
+                    <span>CONNECT WITH ARPIT</span>
+                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                </button>
+
+                <a href="{{ info.resume }}" target="_blank"
+                   class="hud-pill border-white/50 text-white hover:bg-white hover:text-black">
+                    DOWNLOAD RESUME &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

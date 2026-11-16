@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative min-h-screen pt-12 pb-24 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-7xl mx-auto w-full relative z-10">
+
+        <!-- Top Telemetry Header with ARPIT RAMESAN primary anchor -->
+        <div class="mb-14 border-l-2 border-creative-magenta pl-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <p class="text-creative-magenta font-code text-xs tracking-[0.3em] uppercase mb-2">
+                    // ARPIT RAMESAN &bull; CREATIVE MULTIVERSE & AUTHORS REALM
+                </p>
+                <h1 class="font-display text-4xl sm:text-6xl font-bold text-white uppercase tracking-tight">
+                    <span class="text-creative-magenta">ARPIT RAMESAN:</span> THE NARRATIVE.
+                </h1>
+                <p class="text-xs text-white/60 font-code mt-2 max-w-xl">
+                    Published literary works, digital world-building, and cinematic lore by ARPIT RAMESAN. Author of three Amazon books, creator of the Rae and IXIR sci-fi multiverses, and Spotify podcaster.
+                </p>
+            </div>
+            <div class="font-code text-xs text-white/50 tracking-widest uppercase">
+                STATUS: EXPANSIVE &bull; 5 ORIGINAL UNIVERSES &bull; 3 PUBLISHED BOOKS
+            </div>
+        </div>
+
+        <!-- CATEGORY HUB (Master View) in Kernel One Grid Format -->
+        <div id="category-hub" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300">
+
+            <!-- Card 1: Narrative Origin -->
+            <button onclick="openCategory('origin')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-creative-magenta/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-creative-magenta group-hover:border-creative-magenta transition-colors">
+                        <span class="material-symbols-outlined text-2xl">person_book</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">01 // ORIGIN</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-creative-magenta transition-colors">The Narrative</h2>
+                    <p class="font-code text-xs text-white/50">Personal Origin & Creative Philosophy</p>
+                </div>
+                <div class="font-code text-[11px] text-creative-magenta tracking-widest flex items-center gap-2">
+                    <span>EXPLORE ORIGIN</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 2: World-Building & Lore -->
+            <button onclick="openCategory('lore')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-pink-500/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-pink-500 group-hover:border-pink-500 transition-colors">
+                        <span class="material-symbols-outlined text-2xl">auto_stories</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">02 // MULTIVERSE</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-pink-500 transition-colors">World-Building & Lore</h2>
+                    <p class="font-code text-xs text-white/50">Rae, Super Sanju, IXIR, VIPRALIEN</p>
+                </div>
+                <div class="font-code text-[11px] text-pink-500 tracking-widest flex items-center gap-2">
+                    <span>ENTER UNIVERSES</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 3: Literary Works -->
+            <button onclick="openCategory('books')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-signal-amber/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-signal-amber group-hover:border-signal-amber transition-colors">
+                        <span class="material-symbols-outlined text-2xl">menu_book</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">03 // BOOKS</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-signal-amber transition-colors">Literary Works</h2>
+                    <p class="font-code text-xs text-white/50">3 Published Books &bull; Amazon Global</p>
+                </div>
+                <div class="font-code text-[11px] text-signal-amber tracking-widest flex items-center gap-2">
+                    <span>READ WORKS</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 4: Blogspots -->
+            <button onclick="openCategory('blogs')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-signal-red/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-signal-red group-hover:border-signal-red transition-colors">
+                        <span class="material-symbols-outlined text-2xl">article</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">04 // JOURNALS</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-signal-red transition-colors">Blogspots</h2>
+                    <p class="font-code text-xs text-white/50">Plexark, CyberSyst, Paradoxic Arc</p>
+                </div>
+                <div class="font-code text-[11px] text-signal-red tracking-widest flex items-center gap-2">
+                    <span>VIEW ENTRIES</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 5: Creative Outlets -->
+            <button onclick="openCategory('links')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-sky-400/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-sky-400 group-hover:border-sky-400 transition-colors">
+                        <span class="material-symbols-outlined text-2xl">hub</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">05 // OUTLETS</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-sky-400 transition-colors">Creative Outlets</h2>
+                    <p class="font-code text-xs text-white/50">YouTube Channels, Spotify, Pinterest</p>
+                </div>
+                <div class="font-code text-[11px] text-sky-400 tracking-widest flex items-center gap-2">
+                    <span>EXPLORE FEEDS</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+            <!-- Card 6: Visual Narratives -->
+            <button onclick="openCategory('visual')" class="hud-panel p-8 text-left rounded-xl group transition-all duration-300 hover:border-signal-green/60 hover:-translate-y-1 flex flex-col justify-between h-64 border border-border-subtle">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded border border-border-bright bg-void-card flex items-center justify-center text-signal-green group-hover:border-signal-green transition-colors">
+                        <span class="material-symbols-outlined text-2xl">movie_creation</span>
+                    </div>
+                    <span class="font-code text-[10px] text-white/40 tracking-widest uppercase">06 // MEDIA</span>
+                </div>
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-white uppercase tracking-wider mb-2 group-hover:text-signal-green transition-colors">Visual Narratives</h2>
+                    <p class="font-code text-xs text-white/50">Cinematic Reels, Short Films & Photography</p>
+                </div>
+                <div class="font-code text-[11px] text-signal-green tracking-widest flex items-center gap-2">
+                    <span>WATCH REELS</span>
+                    <span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </button>
+
+        </div>
+
+        <!-- DETAIL VIEWS CONTAINER -->
+        <div id="detail-container" class="hidden mt-6">
+            <button onclick="returnToHub()" class="mb-8 inline-flex items-center gap-3 text-creative-magenta hover:text-white font-code text-xs uppercase tracking-widest transition-colors group hud-pill bg-void-card border-border-bright">
+                <span class="group-hover:-translate-x-1 transition-transform duration-300">&larr;</span> Return to Creative Matrix
+            </button>
+
+            <!-- 1. The Narrative (Origin) -->
+            <div id="cat-origin" class="detail-section hidden hud-panel p-6 md:p-12 rounded-xl border border-border-bright">
+                <h3 class="font-display text-2xl md:text-3xl text-white font-bold uppercase tracking-wider mb-4">
+                    The Narrative Origin
+                </h3>
+                <div class="w-12 h-1 bg-creative-magenta mb-6 rounded-full"></div>
+                <p class="font-body text-sm sm:text-base text-white/80 leading-relaxed mb-6">{{ info.bio | safe }}</p>
+
+                <div class="p-6 rounded-xl bg-void-card border border-border-bright mb-6">
+                    <span class="text-xs font-code text-creative-magenta uppercase tracking-widest font-bold block mb-2">// PHILOSOPHY & DIGITAL STORYTELLING</span>
+                    <p class="font-body text-xs sm:text-sm text-white/70 leading-relaxed italic mb-4">
+                        "Technology is only one part of the journey. The physical and digital worlds converge through creative media—sound design, video editing, visual world-building, and podcasts complement deterministic engineering by exploring intuition, emotion, and human connection."
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-[10px] font-code text-creative-magenta">
+                        <span class="px-2.5 py-1 rounded bg-creative-magenta/10 border border-creative-magenta/20">FL STUDIO</span>
+                        <span class="px-2.5 py-1 rounded bg-creative-magenta/10 border border-creative-magenta/20">CAPCUT CINEMATICS</span>
+                        <span class="px-2.5 py-1 rounded bg-creative-magenta/10 border border-creative-magenta/20">SPOTIFY PODCAST</span>
+                        <span class="px-2.5 py-1 rounded bg-creative-magenta/10 border border-creative-magenta/20">SKY PHOTOGRAPHY</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <a href="{{ info.instagram }}" target="_blank" class="hud-pill border-creative-magenta text-creative-magenta hover:bg-creative-magenta hover:text-white">
+                        INSTAGRAM FEED &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. World-Building & Lore -->
+            <div id="cat-lore" class="detail-section hidden hud-panel p-6 md:p-12 rounded-xl border border-border-bright">
+                <h3 class="font-display text-2xl md:text-3xl text-white font-bold uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-pink-500">auto_stories</span> Original Universes & Personas
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {% for wb in world_building %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2 font-code text-[10px]">
+                                <span class="text-pink-400 uppercase tracking-widest">{{ wb.type }}</span>
+                                <span class="text-white/40">{{ wb.ip_status }}</span>
+                            </div>
+                            <h4 class="font-display text-xl font-bold text-white mb-1">{{ wb.universe }}</h4>
+                            <p class="font-code text-xs text-signal-amber mb-3">Character: {{ wb.character }}</p>
+                            <p class="font-body text-xs text-white/70 leading-relaxed">{{ wb.desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 3. Literary Works -->
+            <div id="cat-books" class="detail-section hidden hud-panel p-6 md:p-12 rounded-xl border border-border-bright">
+                <h3 class="font-display text-2xl md:text-3xl text-white font-bold uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-signal-amber">menu_book</span> Published Books
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {% for book in books %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-display text-lg font-bold text-white mb-2">{{ book.title }}</h4>
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-4">{{ book.desc }}</p>
+                        </div>
+                        <a href="{{ book.url }}" target="_blank" class="hud-pill border-signal-amber text-signal-amber hover:bg-signal-amber hover:text-black text-center text-[10px]">
+                            VIEW ON AMAZON &rarr;
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 4. Blogspots -->
+            <div id="cat-blogs" class="detail-section hidden hud-panel p-6 md:p-12 rounded-xl border border-border-bright">
+                <h3 class="font-display text-2xl md:text-3xl text-white font-bold uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-signal-red">article</span> Blogspots & Journals
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {% for b in blogs %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle flex flex-col justify-between">
+                        <div>
+                            <span class="font-code text-[10px] text-signal-red uppercase tracking-widest block mb-1">{{ b.category }}</span>
+                            <h4 class="font-display text-lg font-bold text-white mb-2">{{ b.title }}</h4>
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-4">{{ b.desc }}</p>
+                        </div>
+                        <a href="{{ b.url }}" target="_blank" class="hud-pill border-signal-red text-signal-red hover:bg-signal-red hover:text-black text-center text-[10px]">
+                            READ JOURNAL &rarr;
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 5. Creative Outlets -->
+            <div id="cat-links" class="detail-section hidden hud-panel p-6 md:p-12 rounded-xl border border-border-bright">
+                <h3 class="font-display text-2xl md:text-3xl text-white font-bold uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sky-400">hub</span> Channels & Outlets
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {% for l in creative_links %}
+                    <div class="p-6 rounded-xl bg-void-card border border-border-subtle flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-display text-lg font-bold text-white mb-2">{{ l.platform }}</h4>
+                            <p class="font-body text-xs text-white/70 leading-relaxed mb-4">{{ l.desc }}</p>
+                        </div>
+                        <a href="{{ l.url }}" target="_blank" class="hud-pill border-sky-400 text-sky-400 hover:bg-sky-400 hover:text-black text-center text-[10px]">
+                            OPEN CHANNEL &rarr;
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 6. Visual Narratives -->
+            <div id="cat-visual" class="detail-section hidden hud-panel p-6 md:p-12 rounded-xl border border-border-bright">
+                <h3 class="font-display text-2xl md:text-3xl text-white font-bold uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-signal-green">movie_creation</span> Visual Media
+                </h3>
+
+                <!-- Featured YouTube Works -->
+                <h4 class="font-display text-base font-bold text-white uppercase tracking-wider mb-4">// CINEMATIC PRODUCTIONS</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                    {% for yt in landscape_works %}
+                    <div class="aspect-video rounded-xl overflow-hidden border border-border-bright bg-black">
+                        <iframe src="{{ yt }}" title="YouTube Video" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Instagram Reels -->
+                <h4 class="font-display text-base font-bold text-white uppercase tracking-wider mb-4">// SHORT-FORM REELS</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    {% for r in portrait_works[:8] %}
+                    <div class="p-4 rounded-xl bg-void-card border border-border-subtle flex flex-col justify-between">
+                        <h5 class="font-display text-sm font-bold text-white mb-2">{{ r.title }}</h5>
+                        <div class="aspect-[9/16] rounded overflow-hidden border border-border-subtle bg-black mb-3">
+                            <iframe src="{{ r.url }}" title="{{ r.title }}" class="w-full h-full" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openCategory(categoryId) {
+        const hub = document.getElementById('category-hub');
+        const container = document.getElementById('detail-container');
+
+        if (hub) hub.classList.add('hidden');
+        document.querySelectorAll('.detail-section').forEach(el => el.classList.add('hidden'));
+
+        if (container) container.classList.remove('hidden');
+
+        const section = document.getElementById('cat-' + categoryId);
+        if (section) {
+            section.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            history.pushState(null, null, '#' + categoryId);
+        } else {
+            returnToHub();
+        }
+    }
+
+    function returnToHub() {
+        const hub = document.getElementById('category-hub');
+        const container = document.getElementById('detail-container');
+
+        if (container) container.classList.add('hidden');
+        document.querySelectorAll('.detail-section').forEach(el => el.classList.add('hidden'));
+
+        if (hub) hub.classList.remove('hidden');
+
+        history.pushState(null, null, window.location.pathname);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (window.location.hash) {
+            const cat = window.location.hash.replace('#', '');
+            openCategory(cat);
+        }
+    });
+</script>
+{% endblock %}

@@ -15,53 +15,10 @@
         </div>
     </div>
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-95FPDLN6QR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-95FPDLN6QR');
-</script>
-
     <div class="flex-1 flex flex-col md:flex-row gap-6 overflow-y-auto md:overflow-hidden pb-4 md:pb-0">
-
+        
         <!-- Left: Graphical Overview -->
         <div class="w-full md:w-1/2 flex flex-col gap-6 md:overflow-y-auto no-scrollbar pb-6 md:pr-2">
-            <!-- Agentic AI Status HUD -->
-            <div class="p-5 bg-gradient-to-r from-tech-cyan/10 via-black/40 to-origin-blue/10 border border-tech-cyan/40 rounded-2xl relative overflow-hidden shadow-[0_0_25px_rgba(6,182,212,0.15)]">
-                <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 bg-tech-cyan rounded-full animate-ping"></span>
-                        <span class="font-code-sm text-xs text-tech-cyan uppercase tracking-widest font-bold">ARMINX AGENTIC AI CORE</span>
-                    </div>
-                    <span class="px-2.5 py-0.5 bg-tech-cyan/20 border border-tech-cyan/40 rounded-full font-code-sm text-[9px] text-tech-cyan tracking-widest uppercase">Self-Improving // Online</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-center">
-                    <div class="p-2.5 bg-black/40 rounded-lg border border-white/5">
-                        <div class="text-[9px] font-code-sm text-white/50 uppercase tracking-widest">Base Engine</div>
-                        <div class="text-xs font-bold text-white mt-1">NVIDIA NIM</div>
-                    </div>
-                    <div class="p-2.5 bg-black/40 rounded-lg border border-white/5">
-                        <div class="text-[9px] font-code-sm text-white/50 uppercase tracking-widest">Model</div>
-                        <div class="text-xs font-bold text-tech-cyan truncate mt-1">Llama 3.2 11B</div>
-                    </div>
-                    <div class="p-2.5 bg-black/40 rounded-lg border border-white/5">
-                        <div class="text-[9px] font-code-sm text-white/50 uppercase tracking-widest">Orchestrator</div>
-                        <div class="text-xs font-bold text-origin-blue mt-1">System-1 JEV</div>
-                    </div>
-                    <div class="p-2.5 bg-black/40 rounded-lg border border-white/5">
-                        <div class="text-[9px] font-code-sm text-white/50 uppercase tracking-widest">Learned Insights</div>
-                        <div class="text-xs font-bold text-[#0f0] mt-1" id="agent-insights-counter">Active</div>
-                    </div>
-                </div>
-                <div class="mt-3 flex items-center justify-between text-[10px] font-code-sm text-white/60">
-                    <span>Terminal Mode: <code class="text-tech-cyan bg-white/5 px-1.5 py-0.5 rounded">agent &lt;message&gt;</code></span>
-                    <span class="text-white/40">Continuous Memory Reflection</span>
-                </div>
-            </div>
-
             <!-- Stats -->
             <div class="grid grid-cols-2 gap-4">
                 <div class="p-4 bg-white/5 border border-white/10 rounded-xl">
@@ -81,7 +38,7 @@
                     <canvas id="trafficChart"></canvas>
                 </div>
             </div>
-
+            
             <!-- Secondary Analytics Charts -->
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
                 <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
@@ -97,7 +54,7 @@
                     </div>
                 </div>
             </div>
-
+            
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
                 <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
                     <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-2">Devices</h3>
@@ -124,13 +81,12 @@
                     </div>
                 </div>
             </div>
-
+            
             <!-- File Management Mini UI -->
             <div class="p-4 bg-white/5 border border-white/10 rounded-xl flex flex-col flex-1 max-h-[400px]">
                 <h3 class="font-code-sm text-[10px] text-white/70 uppercase tracking-widest mb-4">File Operations (Max 4MB)</h3>
-
+                
                 <form action="/arminx/upload" method="POST" enctype="multipart/form-data" class="flex gap-2 mb-4">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="flex-1 relative">
                         <input type="file" name="file" id="file-upload" class="hidden" onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'Select file...'">
                         <label for="file-upload" class="flex items-center justify-between w-full p-2 bg-black/30 border border-white/20 rounded cursor-pointer hover:border-tech-cyan transition-colors h-full">
@@ -169,7 +125,7 @@
         <!-- Right: Terminal Emulator -->
         <div id="terminal-wrapper" class="w-full md:w-1/2 flex flex-col bg-[#020202] border border-tech-cyan/30 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(6,182,212,0.1)] min-h-[400px] md:min-h-0">
             <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0f0]/5 h-full w-full pointer-events-none" style="animation: scanline 4s linear infinite; opacity: 0.3;"></div>
-
+            
             <!-- Terminal Header -->
             <div class="bg-white/5 border-b border-tech-cyan/30 p-2 flex justify-between items-center z-10">
                 <span class="font-code-sm text-[10px] text-tech-cyan uppercase tracking-widest">arminx_console_v2</span>
@@ -181,7 +137,7 @@
                 <div>ARMINX HYBRID TERMINAL v2.0</div>
                 <div class="mb-4 text-[#0f0]/70">Type 'help' to see available commands.</div>
             </div>
-
+            
             <!-- Terminal Input -->
             <div class="p-4 pt-0 flex items-center z-10">
                 <span class="text-[#0f0] mr-2">></span>
@@ -195,51 +151,6 @@
 <style>
     body { background-color: #0a0a0c !important; }
     #terminal-input:focus { outline: none !important; box-shadow: none !important; border-color: transparent !important;}
-
-    /* ── Arminx Thinking Orbs ── */
-    .thinking-orbs-wrapper {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 12px;
-        background: rgba(6, 182, 212, 0.06);
-        border: 1px solid rgba(6, 182, 212, 0.25);
-        border-radius: 8px;
-        margin: 6px 0;
-        font-family: monospace;
-    }
-    .orb-container { display: flex; align-items: center; gap: 5px; }
-    .orb {
-        width: 8px; height: 8px;
-        border-radius: 50%;
-        background: rgba(6, 182, 212, 0.25);
-        border: 1px solid rgba(6, 182, 212, 0.4);
-        transition: all 0.35s ease;
-    }
-    .orb.active {
-        background: #06B6D4;
-        border-color: #06B6D4;
-        box-shadow: 0 0 8px #06B6D4, 0 0 18px rgba(6, 182, 212, 0.6);
-        animation: orbPulse 0.8s ease-in-out infinite;
-    }
-    .orb.done {
-        background: rgba(6, 182, 212, 0.6);
-        border-color: #06B6D4;
-    }
-    .stage-label {
-        font-size: 9px;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: rgba(6, 182, 212, 0.5);
-        transition: color 0.3s ease;
-    }
-    .stage-label.active { color: #06B6D4; text-shadow: 0 0 8px rgba(6, 182, 212, 0.7); font-weight: bold; }
-    .stage-sep { color: rgba(255,255,255,0.2); font-size: 9px; }
-
-    @keyframes orbPulse {
-        0%, 100% { transform: scale(1); box-shadow: 0 0 8px #06B6D4, 0 0 16px rgba(6,182,212,0.5); }
-        50% { transform: scale(1.35); box-shadow: 0 0 12px #06B6D4, 0 0 28px rgba(6,182,212,0.8); }
-    }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -255,7 +166,7 @@
     document.addEventListener("DOMContentLoaded", () => {
         // --- 1. Graphical Dashboard Logic ---
         const rawAnalytics = ARMINX_DATA.analytics;
-
+        
         let topCountry = "N/A";
         try {
             // Process top country
@@ -279,10 +190,10 @@
                 labels.push(dateStr);
                 dateCounts[dateStr] = 0;
             }
-            rawAnalytics.forEach(a => {
+            rawAnalytics.forEach(a => { 
                 if(!a.date) return;
                 const dStr = a.date.split(' ')[0];
-                if (dateCounts[dStr] !== undefined) dateCounts[dStr]++;
+                if (dateCounts[dStr] !== undefined) dateCounts[dStr]++; 
             });
             const data = labels.map(l => dateCounts[l]);
 
@@ -361,7 +272,7 @@
                 },
                 options: {
                     responsive: true, maintainAspectRatio: false,
-                    plugins: {
+                    plugins: { 
                         legend: { position: 'bottom', labels: { color: 'rgba(255, 255, 255, 0.7)', font: { size: 10 } } }
                     }
                 }
@@ -417,17 +328,17 @@
             const brCounts = {};
             const botCounts = {};
             const botKeywords = ['bot', 'spider', 'crawler', 'headless', 'python', 'curl', 'wget', 'scraper', 'slurp', 'fetch', 'facebookexternalhit'];
-
+            
             rawAnalytics.forEach(a => {
                 let b = a.browser || 'Unknown';
                 const bLower = b.toLowerCase();
                 const osLower = (a.os || '').toLowerCase();
                 let isBot = false;
-
+                
                 for(let kw of botKeywords) {
                     if (bLower.includes(kw) || osLower.includes(kw)) { isBot = true; break; }
                 }
-
+                
                 if (isBot) {
                     botCounts[b] = (botCounts[b] || 0) + 1;
                 } else {
@@ -477,75 +388,6 @@
             output.scrollTop = output.scrollHeight;
         }
 
-        const STAGES = [
-            { key: 'recv', label: 'RECEIVING' },
-            { key: 'anal', label: 'ANALYZING' },
-            { key: 'synt', label: 'SYNTHESIZING' },
-            { key: 'resp', label: 'RESPONDING' }
-        ];
-
-        function showThinkingOrbs() {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'thinking-orbs-wrapper';
-
-            const orbsCont = document.createElement('div');
-            orbsCont.className = 'orb-container';
-
-            const orbs = STAGES.map((s, idx) => {
-                const orb = document.createElement('span');
-                orb.className = 'orb' + (idx === 0 ? ' active' : '');
-                orbsCont.appendChild(orb);
-                if (idx < STAGES.length - 1) {
-                    const sep = document.createElement('span');
-                    sep.className = 'stage-sep';
-                    sep.textContent = '─';
-                    orbsCont.appendChild(sep);
-                }
-                return orb;
-            });
-
-            const labelsRow = document.createElement('div');
-            labelsRow.style.cssText = 'display:flex;align-items:center;gap:6px;margin-left:6px;';
-            const labels = STAGES.map((s, idx) => {
-                const lbl = document.createElement('span');
-                lbl.className = 'stage-label' + (idx === 0 ? ' active' : '');
-                lbl.textContent = s.label;
-                labelsRow.appendChild(lbl);
-                if (idx < STAGES.length - 1) {
-                    const sep = document.createElement('span');
-                    sep.className = 'stage-sep';
-                    sep.style.margin = '0 2px';
-                    sep.textContent = '›';
-                    labelsRow.appendChild(sep);
-                }
-                return lbl;
-            });
-
-            wrapper.appendChild(orbsCont);
-            wrapper.appendChild(labelsRow);
-            output.appendChild(wrapper);
-            output.scrollTop = output.scrollHeight;
-
-            let stageIdx = 0;
-            const stageDurations = [600, 900, 1100, 500];
-            function advance() {
-                if (stageIdx < STAGES.length - 1) {
-                    orbs[stageIdx].classList.remove('active');
-                    orbs[stageIdx].classList.add('done');
-                    labels[stageIdx].classList.remove('active');
-                    stageIdx++;
-                    orbs[stageIdx].classList.add('active');
-                    labels[stageIdx].classList.add('active');
-                    output.scrollTop = output.scrollHeight;
-                    if (stageIdx < STAGES.length - 1) {
-                        setTimeout(advance, stageDurations[stageIdx]);
-                    }
-                }
-            }
-            setTimeout(advance, stageDurations[0]);
-            return wrapper;
-        }
-
         let matrixInterval = null;
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey && (e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'x')) || (e.key.toLowerCase() === 'c' && matrixInterval)) {
@@ -593,9 +435,6 @@
             switch(cmd) {
                 case 'help':
                     print("Available commands:");
-                    print("  agent       - Interact directly with ARMINX Agentic AI (Usage: agent <prompt>)");
-                    print("  ask         - Alias for agent (Usage: ask <query>)");
-                    print("  agent status- View Agentic cognitive architecture telemetry & insights");
                     print("  audiences   - Display recent visitors list");
                     print("  clear       - Clear terminal output");
                     print("  exit        - Terminate session and return to Root");
@@ -684,7 +523,7 @@
                             }
                             const reader = res.body.getReader();
                             const decoder = new TextDecoder();
-
+                            
                             async function readChunk() {
                                 const { done, value } = await reader.read();
                                 if (done) {
@@ -806,63 +645,6 @@
                         print("Available: social, projects, webapp, contact");
                     }
                     break;
-                case 'agent':
-                case 'ask':
-                    const promptMsg = cmdStr.trim().replace(/^(agent|ask)\s*/i, '').trim();
-                    if (!promptMsg || promptMsg.toLowerCase() === 'status') {
-                        print("Querying ARMINX Agentic AI Cognitive Core...", "text-tech-cyan");
-                        input.disabled = true;
-                        try {
-                            const res = await fetch('/arminx/api/agent/status');
-                            const sData = await res.json();
-                            print("--- ARMINX COGNITIVE ARCHITECTURE ---", "text-tech-cyan");
-                            print(`Status        : ONLINE [${sData.status}]`);
-                            print(`Creator       : ${sData.creator}`);
-                            print(`Primary Model : ${sData.model}`);
-                            print(`Orchestrator  : System-1 typesafe:jev-1.13.0`);
-                            print(`Active Memory : Continuous SQLite Neural Store (${sData.insights_count} learned insights)`);
-                            if (sData.recent_insights && sData.recent_insights.length > 0) {
-                                print("Recent Self-Reflective Insights:", "text-white/70");
-                                sData.recent_insights.slice(0, 3).forEach(ins => {
-                                    print(`  • [${ins.topic}] ${ins.insight}`, "text-[#0f0]/80");
-                                });
-                            }
-                            print("--------------------------------------", "text-tech-cyan");
-                        } catch(err) {
-                            print("Failed to reach agent status telemetry.", "text-red-500");
-                        }
-                        input.disabled = false;
-                        setTimeout(() => input.focus(), 10);
-                        break;
-                    }
-
-                    const orbsEl = showThinkingOrbs();
-                    input.disabled = true;
-                    try {
-                        const agentRes = await fetch('/arminx/api/chat', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ message: promptMsg })
-                        });
-                        const agentData = await agentRes.json();
-                        orbsEl.remove();
-                        if (agentData.reply) {
-                            print(`ARMINX [${agentData.engine || 'NVIDIA NIM'} // ${agentData.model || 'Llama 3.2'}]:`, "text-[#0f0] font-bold");
-                            const cleanReply = agentData.reply
-                                .replace(/\*\*(.*?)\*\*/g, '$1')
-                                .replace(/`([^`]+)`/g, '$1');
-                            print(cleanReply, "text-white/90 pl-2 border-l border-tech-cyan/40 my-1");
-                            print("[Self-improvement cycle dispatched to background memory]", "text-[#0f0]/40 text-xs");
-                        } else {
-                            print(agentData.error || "No response received from agent.", "text-red-500");
-                        }
-                    } catch(err) {
-                        orbsEl.remove();
-                        print("Neural link transmission error: " + err.message, "text-red-500");
-                    }
-                    input.disabled = false;
-                    setTimeout(() => input.focus(), 10);
-                    break;
                 default:
                     print(`Command not found: ${cmd}`, "text-red-500");
             }
@@ -877,31 +659,6 @@
             }
         });
 
-        // Safe File Deletion with CSRF header
-        window.uiDeleteFile = function(fileName, elementId) {
-            if (!confirm(`Are you sure you want to delete ${fileName}?`)) return;
-            const csrfToken = document.querySelector('input[name="csrf_token"]')?.value || '{{ csrf_token() }}';
-            fetch(`/arminx/delete/${encodeURIComponent(fileName)}`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-Token': csrfToken,
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    const el = document.getElementById(elementId);
-                    if (el) el.remove();
-                } else {
-                    alert('Error deleting file: ' + (data.error || 'Permission Denied'));
-                }
-            })
-            .catch(err => {
-                alert('Request failed: ' + err);
-            });
-        };
-
         // Focus terminal click
         const terminalWrapper = document.getElementById('terminal-wrapper');
         if (terminalWrapper) {
@@ -912,7 +669,7 @@
                 }
             });
         }
-
+        
         // Shake Detection for Matrix Exit
         let lastX = null, lastY = null, lastZ = null;
         let lastTime = new Date().getTime();
@@ -923,12 +680,12 @@
                 if (!matrixInterval) return;
                 const current = e.accelerationIncludingGravity;
                 if(!current || current.x === null) return;
-
+                
                 const currTime = new Date().getTime();
                 if ((currTime - lastTime) > 100) {
                     const diffTime = (currTime - lastTime);
                     const speed = Math.abs(current.x + current.y + current.z - lastX - lastY - lastZ) / diffTime * 10000;
-
+                    
                     if (speed > SHAKE_THRESHOLD * 100) {
                         clearInterval(matrixInterval);
                         matrixInterval = null;

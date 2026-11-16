@@ -1,0 +1,70 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Heavy AI / ML Models & Checkpoints (>100MB / Git limits)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.h5
+*.tflite
+*.ckpt
+checkpoint-*/
+arpit_merged_model/
+arpit_portfolio_agent/
+
+# Sensitive credentials & Service Accounts
+*thakol*.json
+service_account*.json
+credentials*.json
+
+# Dependencies & Build artifacts
+node_modules/
+.npm
+package-lock.json
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Local Backups & Caches
+.local-backups/
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# OS & Editor specific
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

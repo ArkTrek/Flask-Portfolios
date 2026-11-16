@@ -1,0 +1,166 @@
+{#
+  Shared UI macros — used by technical.html, creative.html and error pages.
+  Cards render identical markup across pages, ending the copy-paste duplication.
+#}
+
+{# Hub tile for the category grid on /technical and /creative #}
+{% macro hub_tile(category_id, icon, title, subtitle, accent) -%}
+<button type="button" data-open-category="{{ category_id }}"
+    class="glass-panel p-8 text-left group transition-all hover:-translate-y-1 rounded-xl
+           hover:border-{{ accent }} focus-visible:border-{{ accent }}">
+    <span class="material-symbols-outlined text-4xl text-{{ accent }} mb-4 block group-hover:animate-pulse">{{ icon }}</span>
+    <h2 class="text-xl text-white font-bold mb-2">{{ title }}</h2>
+    <p class="text-micro-2 text-white/50 font-code-sm">{{ subtitle }}</p>
+</button>
+{%- endmacro %}
+
+{# Deployed web app card #}
+{% macro app_card(app, accent='origin-blue') -%}
+<a href="{{ app.url }}" target="_blank" rel="noopener"
+    class="card block p-5 hover:border-{{ accent }}/50 hover:-translate-y-1 group">
+    <div class="flex justify-between items-start gap-2 mb-2">
+        <h4 class="text-{{ accent }} font-bold text-base group-hover:text-white transition-colors">{{ app.name }}</h4>
+        <span class="chip bg-white/5 text-white/50 whitespace-nowrap">{{ app.category }}</span>
+    </div>
+    <p class="text-micro text-white/70 leading-relaxed">{{ app.desc }}</p>
+</a>
+{%- endmacro %}
+
+{# Core project card #}
+{% macro project_card(project, accent='research-amber') -%}
+<a href="{{ project.link }}" target="_blank" rel="noopener"
+    class="card block p-5 hover:border-{{ accent }}/50 hover:translate-x-2 group">
+    <div class="flex justify-between items-start gap-2 mb-2">
+        <h4 class="text-{{ accent }} font-bold text-base group-hover:text-white transition-colors">{{ project.title }}</h4>
+        <span class="chip bg-{{ accent }}/10 text-{{ accent }}">{{ project.category }}</span>
+    </div>
+    <p class="text-micro text-white/70 leading-relaxed mb-3">{{ project.description }}</p>
+    <div class="flex flex-wrap gap-2">
+        {% for tag in project.tags %}
+        <span class="chip bg-white/5 text-white/60">#{{ tag }}</span>
+        {% endfor %}
+    </div>
+</a>
+{%- endmacro %}
+
+{# Research publication card #}
+{% macro pub_card(pub, accent='tech-cyan') -%}
+<div class="card border-l-2 border-l-{{ accent }} hover:bg-[#1a1a1a] p-5">
+    <h4 class="text-white font-bold text-base mb-2">{{ pub.title }}</h4>
+    <div class="text-micro-2 text-{{ accent }} mb-3 font-code-sm">{{ pub.journal }} | {{ pub.citation_meta }}</div>
+    <p class="text-micro text-white/70 leading-relaxed mb-4">{{ pub.details }}</p>
+    {% if pub.link and pub.link != '#' %}
+    <a href="{{ pub.link }}" target="_blank" rel="noopener"
+        class="text-micro-2 text-{{ accent }} hover:text-white font-code-sm inline-flex items-center gap-1.5 uppercase tracking-widest">
+        Access publication <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+    {% else %}
+    <span class="text-micro-2 text-white/40 font-code-sm italic uppercase tracking-widest">Preprint in progress</span>
+    {% endif %}
+</div>
+{%- endmacro %}
+
+{# Service card with pricing + WhatsApp inquiry #}
+{% macro service_card(service, whatsapp, accent='forge-orange') -%}
+<div class="card border-{{ accent }}/20 hover:border-{{ accent }} hover:shadow-[0_0_20px_rgba(234,88,12,0.15)] p-5 flex flex-col justify-between group">
+    <div>
+        <h4 class="text-{{ accent }} font-bold text-base mb-3 group-hover:text-white transition-colors">{{ service.title }}</h4>
+        <p class="text-micro text-white/70 leading-relaxed mb-5">{{ service.description | safe }}</p>
+    </div>
+    <div class="pt-4 border-t border-white/10">
+        <div class="text-micro-2 text-white/80 font-code-sm flex justify-between mb-3">
+            <span>INR: {{ service.pricing_inr }}</span>
+            <span>USD: {{ service.pricing_usd }}</span>
+        </div>
+        <a href="https://wa.me/{{ whatsapp }}?text=Hello!%20I%20am%20interested%20in%20the%20{{ service.title | urlencode }}%20service."
+            target="_blank" rel="noopener"
+            class="w-full py-2 bg-{{ accent }}/10 hover:bg-{{ accent }} border border-{{ accent }}/50 text-{{ accent }} hover:text-black text-center rounded transition-colors uppercase tracking-widest font-bold text-micro-2 flex items-center justify-center gap-2 group-hover:bg-{{ accent }} group-hover:text-black">
+            <span class="material-symbols-outlined text-sm">chat</span> Inquire via WhatsApp
+        </a>
+    </div>
+</div>
+{%- endmacro %}
+
+{# Value bundle card #}
+{% macro bundle_card(bundle, whatsapp, accent='creative-magenta') -%}
+<div class="card bg-gradient-to-b from-[#111214] to-[#0a0a0c] border-{{ accent }}/20 hover:border-{{ accent }} rounded-xl p-5 flex flex-col justify-between">
+    <div>
+        <div class="chip bg-{{ accent }}/20 text-{{ accent }} mb-3">{{ bundle.tag }}</div>
+        <h4 class="text-white font-bold text-base mb-3">{{ bundle.title }}</h4>
+        <p class="text-micro text-white/70 leading-relaxed mb-4">{{ bundle.synergy }}</p>
+    </div>
+    <div>
+        <div class="bg-black/50 p-3 rounded border border-white/10 text-center font-bold text-{{ accent }} text-micro-2 tracking-wider font-code-sm mb-3">
+            {{ bundle.pricing_inr }} | {{ bundle.pricing_usd }}
+        </div>
+        <a href="https://wa.me/{{ whatsapp }}?text=Hello!%20I%20am%20interested%20in%20the%20{{ bundle.title | urlencode }}%20bundle."
+            target="_blank" rel="noopener"
+            class="w-full py-2 bg-{{ accent }}/10 hover:bg-{{ accent }} border border-{{ accent }}/50 text-{{ accent }} hover:text-black text-center rounded transition-colors uppercase tracking-widest font-bold text-micro-2 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-sm">chat</span> Inquire via WhatsApp
+        </a>
+    </div>
+</div>
+{%- endmacro %}
+
+{# YouTube facade: thumbnail + play button; iframe mounts on click (see js/creative.js) #}
+{% macro youtube_facade(video_id, title, vertical=false, accent='creative-magenta') -%}
+<div class="{% if vertical %}w-full max-w-sm mx-auto aspect-[9/16]{% else %}w-full aspect-video{% endif %}
+            rounded-2xl overflow-hidden bg-black shadow-[0_0_30px_rgba(0,0,0,0.5)] relative group cursor-pointer"
+    data-youtube-facade data-video-id="{{ video_id }}" role="button" tabindex="0"
+    aria-label="Play video: {{ title }}">
+    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+        style="background-image: url('https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg'), url('https://img.youtube.com/vi/{{ video_id }}/hqdefault.jpg');"></div>
+    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all duration-300">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-{{ accent }}/90 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.6)] group-hover:scale-110 transition-transform duration-300 backdrop-blur-sm">
+            <span class="material-symbols-outlined text-white text-4xl md:text-5xl ml-2">play_arrow</span>
+        </div>
+    </div>
+</div>
+{%- endmacro %}
+
+{# Instagram facade: mounts the embed only when scrolled near (IntersectionObserver) #}
+{% macro instagram_facade(portrait) -%}
+<div class="min-w-[280px] aspect-[4/5] rounded-2xl overflow-hidden shadow-xl border border-white/10 snap-center shrink-0 bg-black relative"
+    data-instagram-embed data-src="{{ portrait.url }}">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 flex items-end p-4">
+        <span class="text-white/70 font-bold text-micro tracking-wider uppercase">{{ portrait.title }}</span>
+    </div>
+    <div class="absolute inset-0 flex items-center justify-center" data-ig-placeholder>
+        <span class="material-symbols-outlined text-white/30 text-4xl animate-pulse">photo_library</span>
+    </div>
+</div>
+{%- endmacro %}
+
+{# Landscape YouTube facade card #}
+{% macro landscape_facade(video_id) -%}
+<div class="min-w-[300px] md:min-w-[500px] aspect-video rounded-2xl overflow-hidden shadow-xl border border-white/10 snap-center shrink-0 hover:border-creative-magenta/50 transition-colors"
+    data-youtube-facade data-video-id="{{ video_id }}" role="button" tabindex="0" aria-label="Play video">
+    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+        style="background-image: url('https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg'), url('https://img.youtube.com/vi/{{ video_id }}/hqdefault.jpg');"></div>
+    <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+        <span class="material-symbols-outlined text-white/70 text-5xl">play_circle</span>
+    </div>
+</div>
+{%- endmacro %}
+
+{# Generic error-page panel #}
+{% macro error_panel(code, title, message, accent='tech-cyan', primary_href='/', primary_label='Return to Access Protocol', secondary_href=None, secondary_label=None) -%}
+<div class="relative min-h-screen flex flex-col items-center justify-center px-4 py-24">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[10%] -left-[10%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] bg-{{ accent }}/10 rounded-full blur-[120px]"></div>
+    </div>
+    <div class="glass-panel rounded-3xl p-10 md:p-16 max-w-xl w-full text-center relative z-10">
+        <p class="font-code-sm text-{{ accent }} text-micro tracking-[0.4em] uppercase mb-4">// System Interrupt</p>
+        <h1 class="font-display-xl text-7xl md:text-8xl font-black text-white tracking-tighter mb-4">{{ code }}</h1>
+        <h2 class="font-display-xl text-xl text-white mb-6">{{ title }}</h2>
+        <p class="text-micro text-white/70 leading-relaxed mb-10 font-body-md">{{ message }}</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="{{ primary_href }}" class="btn-primary">{{ primary_label }}</a>
+            {% if secondary_href %}
+            <a href="{{ secondary_href }}" class="btn-ghost">{{ secondary_label }}</a>
+            {% endif %}
+        </div>
+        <p class="font-code-sm text-white/30 text-micro-2 mt-10 uppercase tracking-widest">Error Code: {{ code }}_ROUTE_FAULT</p>
+    </div>
+</div>
+{%- endmacro %}

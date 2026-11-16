@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}{{ info.name }} | AI Portfolio{% endblock %}</title>
+    
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="{{ info.name }} | AI/ML Engineer & GenAI Specialist">
+    <meta name="description" content="Portfolio of {{ info.name }} — AI/ML Engineer, GenAI Specialist, and Aspiring AI Generalist based in {{ info.location }}.">
+    <meta name="keywords" content="{{ info.name }}, ARPIT RAMESAN, Arpit, Ramesan, Portfolio, AI, Developer, Engineer, Machine Learning, GenAI, Kerala, Thalassery">
+    <meta name="author" content="{{ info.name }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.url }}">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:title" content="{{ info.name }} | AI/ML Engineer">
+    <meta property="og:description" content="Explore the portfolio of {{ info.name }}, an AI/ML Engineer & GenAI Specialist.">
+    <meta property="og:image" content="{{ url_for('static', filename='logo.png', _external=True) }}">
+    <meta property="og:site_name" content="{{ info.name }}'s Portfolio">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ request.url }}">
+    <meta property="twitter:title" content="{{ info.name }} | AI/ML Engineer">
+    <meta property="twitter:description" content="Explore the portfolio of {{ info.name }}, an AI/ML Engineer & GenAI Specialist.">
+    <meta property="twitter:image" content="{{ url_for('static', filename='logo.png', _external=True) }}">
+
+    <!-- Schema.org JSON-LD for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "{{ info.name }}",
+      "jobTitle": "AI/ML Engineer & GenAI Specialist",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Thalassery",
+        "addressRegion": "Kerala",
+        "addressCountry": "India"
+      },
+      "email": "{{ info.email }}",
+      "url": "{{ request.url_root }}",
+      "sameAs": [
+        "{{ info.linkedin }}",
+        "{{ info.github }}",
+        "{{ info.instagram }}"
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;700;800;900&family=Outfit:wght@400;700;900&family=Lora:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
+    <style>
+        :root {
+            --bg-base: #030303;
+            --bg-surface: #0a0a0a;
+            --bg-card: #111111;
+            --text-main: #f0f0f0;
+            --text-muted: #666666;
+            --border-color: #1c1c1c;
+            --accent: #ffffff;
+            --font-sans: 'Inter', sans-serif;
+            --font-head: 'Syne', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            --page-x: clamp(20px, 5vw, 80px); /* Global horizontal padding */
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none !important; color: inherit; transition: 0.2s; }
+
+        /* ===== HACKER LOADER ===== */
+        #hacker-loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fira Code', monospace;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+        #hacker-loader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border-radius: 50%;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.12);
+            animation: logoPulse 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes logoPulse {
+            from { opacity: 0.3; transform: scale(0.96); }
+            to   { opacity: 1;   transform: scale(1); }
+        }
+
+        .loader-terminal {
+            width: min(540px, 90vw);
+            border: 1px solid #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 80px rgba(0, 255, 136, 0.05);
+            background: #000;
+        }
+        .loader-terminal-bar {
+            background: #111;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .terminal-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .loader-terminal-label {
+            color: #444;
+            font-size: 0.72rem;
+            margin-left: 6px;
+            font-family: 'Fira Code', monospace;
+        }
+        .loader-terminal-body {
+            background: #000;
+            padding: 20px 22px;
+            min-height: 180px;
+            font-size: 0.8rem;
+            color: #00ff88;
+            line-height: 1.8;
+            overflow: hidden;
+        }
+        .loader-line {
+            display: block;
+            opacity: 0;
+            animation: lineAppear 0.05s ease forwards;
+        }
+        @keyframes lineAppear { to { opacity: 1; } }
+
+        .loader-cursor {
+            display: inline-block;
+            width: 8px; height: 15px;
+            background: #00ff88;
+            vertical-align: middle;
+            animation: cursorBlink 0.7s step-start infinite;
+        }
+        @keyframes cursorBlink { 50% { opacity: 0; } }
+
+        .loader-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: #fff;
+            letter-spacing: -1px;
+            margin-top: 32px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .loader-name.visible { opacity: 1; transform: translateY(0); }
+        .loader-name span {
+            color: #666;
+            font-weight: 300;
+            font-size: 0.65em;
+            display: block;
+            letter-spacing: 3px;
+            margin-top: 6px;
+            font-family: 'Fira Code', monospace;
+            text-transform: uppercase;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            height: 80px; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 var(--page-x); background: rgba(3, 3, 3, 0.85);
+            backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-color);
+        }
+        .header-brand {
+            display: flex; align-items: center; gap: 12px; font-family: var(--font-head);
+            font-weight: 900; font-size: 1.2rem; color: #fff; letter-spacing: -0.2px;
+        }
+        .header-brand img {
+            width: 32px; height: 32px; object-fit: contain; border-radius: 50%;
+            flex-shrink: 0; border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .header-nav { display: flex; gap: 8px; align-items: center; }
+        .nav-item {
+            padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 500;
+            color: var(--text-muted); transition: 0.3s; border: 1px solid transparent;
+        }
+        .nav-item:hover, .nav-item.active { color: #fff; background: rgba(255,255,255,0.05); border-color: var(--accent, #fff); box-shadow: 0 0 10px rgba(255,255,255,0.1); }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+        .btn-text { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+        .btn-text:hover { color: #fff; }
+
+        .btn-pill {
+            padding: 10px 24px; border-radius: 30px; background: #fff; color: #000;
+            font-size: 0.9rem; font-weight: 600; transition: 0.3s;
+        }
+        .btn-pill:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            padding-top: 80px;
+            padding-bottom: 120px; /* Spacing above footer */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-left: var(--page-x);
+            padding-right: var(--page-x);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            background: #030303;
+            padding-top: 80px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 80px;
+            padding-left: var(--page-x);
+            padding-right: var(--page-x);
+        }
+
+        .footer-col-label {
+            font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px;
+        }
+
+        .footer-cta-headline {
+            font-family: var(--font-head); font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 32px;
+            letter-spacing: -1px;
+        }
+
+        .footer-links { display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { color: var(--text-muted); font-size: 1rem; transition: 0.2s; }
+        .footer-links a:hover { color: var(--accent, #fff); padding-left: 5px; }
+
+        .footer-connect { display: flex; flex-direction: column; gap: 16px; }
+        .footer-connect-btn {
+            display: flex; align-items: center; gap: 12px; font-size: 1rem; color: var(--text-muted); transition: 0.2s;
+        }
+        .footer-connect-btn:hover { color: var(--accent, #fff); }
+        .footer-connect-btn i { font-size: 1.2rem; width: 24px; }
+
+        .footer-wordmark {
+            width: 100%; border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 0; overflow: hidden; margin-bottom: 40px;
+            background: #000; position: relative;
+        }
+        .marquee-track {
+            display: flex; width: max-content;
+            animation: scrollMarquee 45s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        .footer-wordmark-text {
+            font-family: var(--font-head); font-size: clamp(4rem, 12vw, 10rem); font-weight: 900;
+            color: #fff; text-align: center; line-height: 0.8; letter-spacing: -0.05em;
+            white-space: nowrap; padding-right: 50px; transition: color 0.3s, text-shadow 0.3s;
+        }
+        .marquee-track:hover .footer-wordmark-text {
+            color: var(--accent, #fff);
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .footer-bottom {
+            padding: 0 var(--page-x) 40px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .footer-copyright {
+            font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);
+        }
+        .footer-legal { display: flex; gap: 24px; align-items: center; }
+        .footer-legal a { font-size: 0.8rem; color: var(--text-muted); transition: 0.2s; }
+        .footer-legal a:hover { color: var(--accent, #fff); }
+
+        /* Transition Overlay */
+        #transition-overlay {
+            position: fixed; inset: 0; background: #fff; z-index: 1000000;
+            transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+        body.transitioning #transition-overlay { transform: translateY(0); }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-menu-btn { display: none; cursor: pointer; font-size: 1.5rem; color: #fff; z-index: 1001; }
+        .mobile-menu {
+            position: fixed; inset: 0; background: rgba(3, 3, 3, 0.98); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: 0.3s; backdrop-filter: blur(15px);
+        }
+        .mobile-menu.active { opacity: 1; pointer-events: all; }
+        .mobile-menu-close { position: absolute; top: 30px; right: var(--page-x); font-size: 2rem; cursor: pointer; color: #fff; }
+        .mobile-nav { display: flex; flex-direction: column; gap: 30px; text-align: center; font-family: var(--font-head); font-size: 2rem; }
+        .mobile-nav a { color: #fff; text-decoration: none; text-transform: uppercase; font-weight: 700; transition: 0.3s; }
+        .mobile-nav a:hover { color: var(--accent, #ff3300); }
+        .mobile-resume-btn { border: 1px solid #fff; padding: 10px 20px; border-radius: 30px; font-size: 1.2rem; margin-top: 20px; display: inline-block; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .header-nav { display: none; }
+            .header-right .resume-btn { display: none; }
+            .mobile-menu-btn { display: block; }
+            .footer-top { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+            .footer-bottom { flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+        }
+        @media (max-width: 600px) {
+            :root { --page-x: 20px; }
+            .header-right .btn-text { display: none; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- ===== HACKER LOADING SCREEN ===== -->
+    <div id="hacker-loader">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="loader-logo">
+        <div class="loader-terminal">
+            <div class="loader-terminal-bar">
+                <div class="terminal-dot" style="background:#ff5f57;"></div>
+                <div class="terminal-dot" style="background:#febc2e;"></div>
+                <div class="terminal-dot" style="background:#28c840;"></div>
+                <span class="loader-terminal-label">arpit@portfolio — bash</span>
+            </div>
+            <div class="loader-terminal-body" id="terminal-body">
+                <span class="loader-cursor" id="loader-cursor"></span>
+            </div>
+        </div>
+        <div class="loader-name" id="loader-name">
+            ARPIT RAMESAN
+            <span>// AI · ML · GenAI · Creator</span>
+        </div>
+    </div>
+
+    <!-- ===== TRANSITION OVERLAY ===== -->
+    <div id="transition-overlay"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <a href="{{ url_for('home') }}" class="header-brand transition-link" id="brand-name" data-color="#ff3300">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+            {{ info.name }}
+        </a>
+
+        <nav class="header-nav">
+            <a href="{{ url_for('home') }}"       class="nav-item transition-link {% if request.endpoint == 'home' %}active{% endif %}"       data-color="#ff3300">Overview</a>
+            <a href="{{ url_for('experience') }}"  class="nav-item transition-link {% if request.endpoint == 'experience' %}active{% endif %}"  data-color="#ff4500">Experience</a>
+            <a href="{{ url_for('projects') }}"    class="nav-item transition-link {% if request.endpoint == 'projects' %}active{% endif %}"    data-color="#00f0ff">Architectures</a>
+            <a href="{{ url_for('genai') }}"       class="nav-item transition-link {% if request.endpoint == 'genai' %}active{% endif %}"       data-color="#ec4899">Gen AI</a>
+            <a href="{{ url_for('insights') }}"    class="nav-item transition-link {% if request.endpoint == 'insights' %}active{% endif %}"    data-color="#8b5cf6">Insights</a>
+            <a href="{{ url_for('hobbies') }}"     class="nav-item transition-link {% if request.endpoint == 'hobbies' %}active{% endif %}"     data-color="#f59e0b">Hobbies</a>
+        </nav>
+
+        <div class="header-right">
+            <a href="https://wa.me/919072001357?text=Hey%20Arpit!" target="_blank" class="btn-text">Contact</a>
+            <a href="{{ info.resume }}" target="_blank" class="btn-pill">Resume ↗</a>
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MOBILE MENU OVERLAY ===== -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></div>
+        <nav class="mobile-nav">
+            <a href="{{ url_for('home') }}" class="transition-link" onclick="toggleMobileMenu()">Overview</a>
+            <a href="{{ url_for('experience') }}" class="transition-link" onclick="toggleMobileMenu()">Experience</a>
+            <a href="{{ url_for('projects') }}" class="transition-link" onclick="toggleMobileMenu()">Architectures</a>
+            <a href="{{ url_for('genai') }}" class="transition-link" onclick="toggleMobileMenu()">Gen AI</a>
+            <a href="{{ url_for('insights') }}" class="transition-link" onclick="toggleMobileMenu()">Insights</a>
+            <a href="{{ url_for('hobbies') }}" class="transition-link" onclick="toggleMobileMenu()">Hobbies</a>
+            <a href="https://wa.me/919072001357?text=Hey%20Arpit!" target="_blank" class="transition-link" onclick="toggleMobileMenu()">Contact</a>
+            <a href="{{ info.resume }}" target="_blank" class="mobile-resume-btn">Resume ↗</a>
+        </nav>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>{% block content %}{% endblock %}</main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-top">
+            <!-- CTA Column -->
+            <div>
+                <p class="footer-col-label">Ready?</p>
+                <p class="footer-cta-headline">Let's build<br>something great.</p>
+                <a href="https://wa.me/919072001357?text=Hey%20Arpit!" target="_blank" class="btn-pill">
+                    Start a Conversation ↗
+                </a>
+            </div>
+
+            <!-- Navigation Column -->
+            <div>
+                <p class="footer-col-label">Navigation</p>
+                <div class="footer-links">
+                    <a href="{{ url_for('home') }}"       class="transition-link">Overview</a>
+                    <a href="{{ url_for('experience') }}"  class="transition-link">Experience</a>
+                    <a href="{{ url_for('projects') }}"    class="transition-link">Architectures</a>
+                    <a href="{{ url_for('genai') }}"       class="transition-link">Gen AI</a>
+                    <a href="{{ url_for('insights') }}"    class="transition-link">Insights</a>
+                    <a href="{{ url_for('hobbies') }}"     class="transition-link">Hobbies</a>
+                </div>
+            </div>
+
+            <!-- Connect Column -->
+            <div>
+                <p class="footer-col-label">Connect</p>
+                <div class="footer-connect">
+                    <a href="https://wa.me/919072001357?text=Hey%20Arpit!" target="_blank" class="footer-connect-btn">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="mailto:{{ info.email }}" class="footer-connect-btn">
+                        <i class="fas fa-envelope"></i> {{ info.email }}
+                    </a>
+                    <a href="{{ info.linkedin }}" target="_blank" class="footer-connect-btn">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="{{ info.github }}" target="_blank" class="footer-connect-btn">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Massive Wordmark -->
+        <div class="footer-wordmark">
+            <div class="marquee-track">
+                <span class="footer-wordmark-text">ARPIT RAMESAN &mdash; ARPIT RAMESAN &mdash; ARPIT RAMESAN &mdash; ARPIT RAMESAN &mdash;&nbsp;</span>
+                <span class="footer-wordmark-text">ARPIT RAMESAN &mdash; ARPIT RAMESAN &mdash; ARPIT RAMESAN &mdash; ARPIT RAMESAN &mdash;&nbsp;</span>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 Arpit Ramesan. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+                <a href="{{ url_for('terms') }}">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ===== HACKER LOADER — Random sequence each page load =====
+        (function() {
+            // Check if we should show loader
+            const navEntries = performance.getEntriesByType("navigation");
+            const navType = navEntries.length > 0 ? navEntries[0].type : '';
+            const path = window.location.pathname;
+            const isHome = path === '/';
+            const isLegal = path === '/privacy' || path === '/terms';
+            
+            let shouldShow = false;
+            if (navType === 'reload' && !isLegal) {
+                shouldShow = true;
+            } else if (isHome && !sessionStorage.getItem('hackerLoaderShown')) {
+                shouldShow = true;
+            }
+
+            if (!shouldShow) {
+                const loader = document.getElementById('hacker-loader');
+                if (loader) {
+                    loader.style.display = 'none';
+                    loader.remove();
+                }
+                return; // Skip animation
+            }
+            sessionStorage.setItem('hackerLoaderShown', 'true');
+
+            const sequences = [
+                [
+                    '$ ssh arpit@portfolio.dev',
+                    '  Authenticating identity... <span style="color:#fff">OK</span>',
+                    '$ sudo init neural_stack --env=production',
+                    '  Importing AI modules... <span style="color:#fff">done</span>',
+                    '$ mount /experience /skills /creative',
+                    '  Assets mounted. <span style="color:#00ff88">All systems nominal.</span>',
+                    '$ ./launch_portfolio.sh',
+                ],
+                [
+                    'BIOS v2.6.1 — Arpit Ramesan Core',
+                    'Initializing memory subsystem...',
+                    'Loading kernel modules: <span style="color:#fff">[AI] [CV] [GenAI]</span>',
+                    'Running fsck on /skills... <span style="color:#00ff88">clean</span>',
+                    'Starting experience daemon... <span style="color:#fff">PID 2407</span>',
+                    'Portfolio OS ready. <span style="color:#00ff88">Boot complete.</span>',
+                ],
+                [
+                    '$ git clone arpit/portfolio --branch=latest',
+                    '  Cloning... <span style="color:#fff">100% [████████████]</span>',
+                    '$ npm install && pip install -r requirements.txt',
+                    '  Dependencies resolved. <span style="color:#00ff88">0 vulnerabilities</span>',
+                    '$ python app.py --mode=showcase',
+                    '  Server running at <span style="color:#fff">localhost:5000</span>',
+                ],
+                [
+                    'AGENT_INIT — Arpit Ramesan v1.0',
+                    'Loading perception layer... <span style="color:#fff">CNN ready</span>',
+                    'Loading reasoning layer... <span style="color:#fff">LLM ready</span>',
+                    'Loading action layer... <span style="color:#fff">API ready</span>',
+                    'Cross-modal alignment: <span style="color:#00ff88">98.7% confidence</span>',
+                    'Agent operational. Awaiting input.',
+                ],
+                [
+                    '$ whoami',
+                    '  arpit — AI/ML Engineer · GenAI Specialist',
+                    '$ nmap -p open skills.json',
+                    '  <span style="color:#fff">80/tcp</span>  open  machine-learning',
+                    '  <span style="color:#444">443/tcp</span> open  generative-ai',
+                    '  <span style="color:#fff">22/tcp</span>  open  creative-engineering',
+                    '$ cat /proc/passion | head -1',
+                    '  <span style="color:#00ff88">"Build things that matter."</span>',
+                ],
+                [
+                    '$ make portfolio ARCH=ai TARGET=world',
+                    '  Compiling experience.c... <span style="color:#fff">OK</span>',
+                    '  Compiling creativity.cpp... <span style="color:#fff">OK</span>',
+                    '  Linking libraries... <span style="color:#fff">done</span>',
+                    '  Build succeeded. <span style="color:#00ff88">0 errors · 0 warnings</span>',
+                    '$ ./portfolio --serve --port=5000',
+                ],
+            ];
+
+            const lines = sequences[Math.floor(Math.random() * sequences.length)];
+            const termBody   = document.getElementById('terminal-body');
+            const cursor     = document.getElementById('loader-cursor');
+            const loaderName = document.getElementById('loader-name');
+            const loader     = document.getElementById('hacker-loader');
+            let idx = 0;
+
+            // Fail-safe: Force dismiss loader after 5s regardless of sequence
+            const failSafe = setTimeout(() => {
+                if (loader && loader.parentElement) {
+                    loader.classList.add('fade-out');
+                    setTimeout(() => loader.remove(), 600);
+                }
+            }, 5000);
+
+            function appendLine() {
+                if (idx >= lines.length) {
+                    clearTimeout(failSafe);
+                    setTimeout(() => {
+                        loaderName.classList.add('visible');
+                        setTimeout(() => {
+                            loader.classList.add('fade-out');
+                            setTimeout(() => {
+                                loader.style.display = 'none';
+                                loader.remove();
+                            }, 600);
+                        }, 800);
+                    }, 200);
+                    return;
+                }
+                const el = document.createElement('span');
+                el.className = 'loader-line';
+                el.innerHTML = lines[idx];
+                termBody.insertBefore(el, cursor);
+                idx++;
+                setTimeout(appendLine, 120 + Math.random() * 120);
+            }
+
+            // Initial trigger
+            setTimeout(appendLine, 300);
+        })();
+
+        // ===== PAGE TRANSITIONS =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.getElementById('transition-overlay');
+            document.querySelectorAll('.transition-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.hostname === window.location.hostname && !this.hasAttribute('target')) {
+                        e.preventDefault();
+                        const href  = this.getAttribute('href');
+                        const color = this.getAttribute('data-color') || '#ffffff';
+                        overlay.style.backgroundColor = color;
+                        document.body.classList.add('transitioning');
+                        setTimeout(() => { window.location.href = href; }, 460);
+                    }
+                });
+            });
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if(menu) menu.classList.toggle('active');
+        }
+
+        // ===== UI SOUND DESIGN =====
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playHoverSound() {
+            if (audioCtx.state === 'suspended') return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.05);
+            gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        function playClickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        document.querySelectorAll('a, button, .nav-item, .btn-pill').forEach(el => {
+            el.addEventListener('mouseenter', playHoverSound);
+            el.addEventListener('click', playClickSound);
+        });
+        
+        document.body.addEventListener('click', () => {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }, { once: true });
+    </script>
+</body>
+</html>

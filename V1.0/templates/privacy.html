@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy | {{ info.name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Secure Terminal Legal Document UI */
+    .legal-page-wrap {
+        padding: 60px 20px;
+        animation: fadeUp 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+        background: radial-gradient(circle at center, rgba(10,10,10,0.8) 0%, #030303 100%), 
+                    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 100% 100%, 40px 40px, 40px 40px;
+        min-height: calc(100vh - 100px);
+    }
+    @keyframes fadeUp {
+        0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .legal-container {
+        position: relative;
+        max-width: 850px; margin: 0 auto;
+        background: rgba(5, 5, 5, 0.9);
+        backdrop-filter: blur(25px);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-left: 3px solid #fff; /* Stark white accent */
+        border-radius: 8px;
+        padding: 80px;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    .badge-confidential {
+        position: absolute; top: 40px; right: 40px;
+        font-family: var(--font-mono); font-size: 0.75rem; color: #ff3300;
+        border: 1px solid rgba(255,51,0,0.4); padding: 6px 12px; border-radius: 4px;
+        background: rgba(255,51,0,0.05);
+        text-transform: uppercase; letter-spacing: 2px;
+        animation: blinkPulse 2s infinite;
+    }
+    @keyframes blinkPulse {
+        0%, 100% { opacity: 1; box-shadow: 0 0 15px rgba(255,51,0,0.2); }
+        50% { opacity: 0.4; box-shadow: none; }
+    }
+    .legal-eyebrow {
+        font-family: var(--font-mono); font-size: 0.85rem; color: #666;
+        text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px;
+        display: flex; align-items: center; gap: 10px;
+    }
+    .legal-eyebrow::before {
+        content: ""; display: inline-block; width: 8px; height: 8px;
+        background: #fff; border-radius: 50%; box-shadow: 0 0 10px #fff;
+    }
+    .legal-title {
+        font-family: var(--font-head); font-size: clamp(3rem, 6vw, 4.5rem);
+        font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 12px;
+        letter-spacing: -2px; text-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    .legal-date {
+        color: #888; font-size: 0.9rem; margin-bottom: 50px;
+        font-family: var(--font-mono); padding-bottom: 40px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .legal-divider {
+        border: none; border-top: 1px dashed rgba(255,255,255,0.05); margin: 50px 0;
+    }
+    .legal-section h2 {
+        font-family: var(--font-head); font-size: 1.6rem; font-weight: 700;
+        color: #fff; margin-bottom: 20px; letter-spacing: -0.5px;
+    }
+    .legal-section p, .legal-section li {
+        color: #a0a0a0; font-size: 1.05rem; line-height: 1.8; margin-bottom: 16px;
+    }
+    .legal-section ul { padding-left: 20px; margin-bottom: 16px; }
+    .legal-section a { color: #fff; border-bottom: 1px solid #333; transition: border-color 0.2s; }
+    .legal-section a:hover { border-color: #fff; }
+
+    /* Mobile Overrides */
+    @media (max-width: 768px) {
+        .legal-page-wrap { padding: 20px 10px; }
+        .legal-container { padding: 30px 20px; border-radius: 12px; }
+        .legal-title { font-size: clamp(2rem, 8vw, 3rem); letter-spacing: -1px; word-wrap: break-word; }
+        .badge-confidential { position: static; display: inline-block; margin-bottom: 20px; }
+        .legal-eyebrow { margin-bottom: 12px; }
+    }
+
+    /* Legal Footer Overrides */
+    footer {
+        background: #080808 !important;
+        border-top: 1px solid #222 !important;
+        position: relative;
+        z-index: 10;
+    }
+    .footer-wordmark {
+        background: #030303 !important;
+        border-top: 1px solid #111 !important;
+        border-bottom: 1px solid #111 !important;
+    }
+    .footer-wordmark-text {
+        color: #1a1a1a;
+    }
+    .marquee-track:hover .footer-wordmark-text {
+        color: #fff;
+        text-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+    .footer-cta-headline {
+        color: #fff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="legal-page-wrap">
+    <div class="legal-container">
+        <div class="badge-confidential">Confidential</div>
+        <p class="legal-eyebrow">Encrypted Dossier</p>
+        <h1 class="legal-title">Privacy Policy</h1>
+        <p class="legal-date">Last accessed: April 2026 // SECURITY LEVEL: PUBLIC</p>
+
+    <div class="legal-section">
+        <p>This Privacy Policy describes how Arpit Ramesan ("I", "me", or "my") collects, uses, and shares information when you visit this portfolio website (arpitramesan.com or any associated domain).</p>
+    </div>
+    <hr class="legal-divider">
+
+    <div class="legal-section">
+        <h2>Information I Collect</h2>
+        <p>This site does not collect personally identifiable information unless you choose to contact me directly. When you use the contact form or reach out via WhatsApp, Email, or LinkedIn, you voluntarily provide your name and contact details.</p>
+        <ul>
+            <li>No account creation or login is required.</li>
+            <li>No cookies are set by this site beyond essential session cookies.</li>
+            <li>No tracking pixels or behavioural ad networks are used.</li>
+        </ul>
+    </div>
+    <hr class="legal-divider">
+
+    <div class="legal-section">
+        <h2>Third-Party Services</h2>
+        <p>This site may load assets from the following third-party services:</p>
+        <ul>
+            <li><strong>Google Fonts</strong> — for typography (subject to Google's privacy policy).</li>
+            <li><strong>Font Awesome</strong> — for icons (CDN delivery).</li>
+            <li><strong>Hugging Face Inference API</strong> — if you interact with the AI chat module, your message is sent to a Hugging Face-hosted model. No data is stored.</li>
+        </ul>
+    </div>
+    <hr class="legal-divider">
+
+    <div class="legal-section">
+        <h2>Analytics</h2>
+        <p>This site does not currently use any analytics platform (e.g., Google Analytics). If this changes, this policy will be updated accordingly.</p>
+    </div>
+    <hr class="legal-divider">
+
+    <div class="legal-section">
+        <h2>Your Data Rights</h2>
+        <p>Since I do not collect personal data, there is nothing to delete or export. If you have contacted me and wish to have your messages deleted from my records, please reach out at <a href="mailto:arpitramesan777@gmail.com">arpitramesan777@gmail.com</a>.</p>
+    </div>
+    <hr class="legal-divider">
+
+    <div class="legal-section">
+        <h2>Changes to This Policy</h2>
+        <p>I may update this Privacy Policy from time to time. The "Last updated" date at the top of this page reflects the most recent revision.</p>
+    </div>
+    <hr class="legal-divider">
+
+    <div class="legal-section">
+        <h2>Contact</h2>
+        <p>If you have any questions about this Privacy Policy, you can reach me at <a href="mailto:arpitramesan777@gmail.com">arpitramesan777@gmail.com</a>.</p>
+    </div>
+</div>
+</div>
+{% endblock %}

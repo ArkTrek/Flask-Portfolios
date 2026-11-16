@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative min-h-screen flex flex-col items-center pt-28 md:pt-40 pb-32 px-6 md:px-8">
+    <div
+        class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-black/40 to-black/60 pointer-events-none z-0">
+    </div>
+
+    <div class="max-w-3xl w-full relative z-10">
+
+        <a href="/"
+            class="inline-flex items-center gap-2 text-purple-400 hover:text-white font-mono text-xs uppercase tracking-widest mb-10 transition-colors group w-fit">
+            <span class="group-hover:-translate-x-1 transition-transform duration-300">←</span> Return to Hub
+        </a>
+
+        <div class="mb-12">
+            <p class="text-purple-500 font-mono text-[10px] md:text-sm tracking-widest uppercase mb-4">// System
+                Documentation</p>
+            <h1 class="text-4xl md:text-7xl font-black text-white tracking-tighter">Privacy Policy</h1>
+        </div>
+
+        <div
+            class="bg-black/40 backdrop-blur-md border border-purple-500/20 rounded-3xl p-6 md:p-12 space-y-10 shadow-2xl">
+
+            <p class="text-purple-400 font-mono text-xs uppercase tracking-widest border-b border-purple-500/20 pb-4">
+                Iteration: 2026.1.A // Data Governance Protocol</p>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tighter">1. Data Sovereignty & Collection</h2>
+                <p class="text-gray-400 leading-relaxed">This platform, engineered by me, {{ info.name }}, serves as my professional showcase for AI/ML architectures and agentic workflows. I adhere to a <strong>Privacy-First</strong> philosophy. My site does not deploy persistent tracking cookies or utilize third-party analytics scripts designed to harvest Personally Identifiable Information (PII) without your explicit authorization.</p>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tighter">2. Client Confidentiality & Custom ML Data</h2>
+                <p class="text-gray-400 leading-relaxed">For clients engaging in my <strong>Custom ML / LLM Systems</strong> or the <strong>Intelligent Enterprise Stack</strong>, complete confidentiality is strictly maintained. Proprietary datasets you provide for model training, Retrieval-Augmented Generation (RAG), or classification are isolated and protected. I guarantee zero exposure of your client data to public models. I retain specialized architectural authority solely for generalized system tuning, never compromising your proprietary inputs.</p>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tighter">3. Secure Communication Nodes</h2>
+                <p class="text-gray-400 leading-relaxed">Professional inquiries initiated via my <a href="mailto:{{ info.email }}" class="text-purple-400 font-bold hover:text-white transition-colors">Email Protocol</a> or direct <a href="https://wa.me/919072001357?text=Hey+arpit!" target="_blank" class="text-purple-400 font-bold hover:text-white transition-colors">WhatsApp</a> connection are handled with the highest degree of confidentiality. Your metadata (contact numbers, emails, project scopes) is utilized exclusively for bilateral discourse and is protected from indexing or unauthorized distribution.</p>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tighter">4. Experimental Systems & Transitory Data</h2>
+                <p class="text-gray-400 leading-relaxed">Demonstration sub-modules and generative tools on this site (e.g., <strong>Script Gen AI</strong> or <strong>Autonomous Media Machine</strong> prototypes) may process transient inputs to validate generative outputs. I do not retain these inputs in persistent databases beyond the active execution cycle unless explicitly required for pipeline orchestration.</p>
+            </div>
+
+            <div class="space-y-4 border-t border-purple-500/20 pt-8">
+                <h2 class="text-2xl font-bold text-white uppercase tracking-tighter">5. Security, SEO & Accessibility Specifications</h2>
+                <p class="text-gray-400 leading-relaxed">To ensure high standards of security, privacy, search engine visibility, and digital accessibility, this platform is configured with the following specifications:</p>
+                <ul class="list-disc pl-6 space-y-2 text-gray-400 text-sm">
+                    <li><strong>Content Security Policy (CSP):</strong> Restricts dynamic resources (JavaScript, CSS, fonts, frames) to trusted domains to mitigate Cross-Site Scripting (XSS) risks.</li>
+                    <li><strong>X-Frame-Options:</strong> Enforced to <code class="text-purple-300 font-mono">SAMEORIGIN</code> to prevent Clickjacking vulnerability exploits.</li>
+                    <li><strong>X-Content-Type-Options:</strong> Configured to <code class="text-purple-300 font-mono">nosniff</code> to block MIME-type sniffing attacks.</li>
+                    <li><strong>Referrer-Policy:</strong> Set to <code class="text-purple-300 font-mono">strict-origin-when-cross-origin</code> to protect user privacy during outgoing navigations.</li>
+                    <li><strong>Permissions-Policy:</strong> Strictly restricts client-side hardware features (like geolocation, camera, and microphone) to ensure absolute device sovereignty.</li>
+                    <li><strong>X-XSS-Protection:</strong> Configured to block cross-site scripting threats in browsers supporting legacy filter mechanisms.</li>
+                    <li><strong>robots.txt:</strong> Configured at the root path to guide search engine crawlers on indexable content.</li>
+                    <li><strong>sitemap.xml:</strong> Dynamically generated at the root path for structured web search index mapping.</li>
+                    <li><strong>Canonical Tags:</strong> Included on all routes to identify the primary URL version and eliminate duplicate content indexing.</li>
+                    <li><strong>Meta Descriptions:</strong> Configured dynamically on every page for clear, localized snippet display in search engine results.</li>
+                    <li><strong>ALT Texts:</strong> Provided for all image elements on this domain to meet strict digital accessibility (A11y) and screen-reader standards.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Cinematic Noir Hero Stage (Inspired by download (14).jpeg) -->
+<section id="hero-stage" class="hero-cinematic mode-technical" aria-label="Arpit Ramesan - AI Generalist and Orchestrator">
+    <!-- Layer 0: Live Interactive Backgrounds -->
+    <div class="hero-bg-layer" aria-hidden="true">
+        <div id="tech-canvas-wrap" class="tech-canvas-layer">
+            <canvas id="tech-neural-canvas" aria-label="Interactive neural network visualization"></canvas>
+        </div>
+        <div id="creative-frames-wrap" class="creative-frames-layer hidden">
+            <img id="bg-frame-anim" src="{{ url_for('static', filename='frames/0001.jpg') }}" alt="Cinematic background loop">
+        </div>
+        <div class="hero-vignette"></div>
+        <div class="hero-ambient-glow"></div>
+    </div>
+
+    <!-- Center Stage: Giant Backdrop Typography & Foreground Portrait -->
+    <div class="hero-center-stage">
+        <!-- Layer 1: Giant Condensed Backdrop Typography -->
+        <div class="hero-backdrop-stage" aria-hidden="true">
+            <div class="hero-text-glow"></div>
+            <h1 id="hero-backdrop-text" class="hero-backdrop-text" data-text="ORCHESTRATOR">ORCHESTRATOR</h1>
+        </div>
+
+        <!-- Layer 2: Foreground Subject Cutout (IMG_20240524_171454) -->
+        <div class="hero-portrait-stage" aria-hidden="true">
+            <img id="hero-portrait-img" class="hero-portrait-img" src="{{ url_for('static', filename='arpit_portrait.png') }}" alt="{{ info.name }}">
+        </div>
+    </div>
+
+    <!-- Layer 3: Flanking Metadata Columns (Desktop Viewport) -->
+    <div class="hero-flank-bar">
+        <div class="hero-flank-col left">
+            <div class="status-pill"><span class="status-dot"></span> <span id="hero-status-tag">SYSTEM ONLINE</span></div>
+            <div id="hero-meta-left" class="hero-meta-label">AI GENERALIST &amp; ORCHESTRATOR</div>
+            <div class="hero-meta-sub">Thalassery, Kerala / 2026 Systems</div>
+            <div class="hero-social-links">
+                <a class="social-chip" href="{{ info.github }}" target="_blank" rel="noopener">GitHub</a>
+                <a class="social-chip" href="{{ info.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="social-chip" href="{{ info.instagram }}" target="_blank" rel="noopener">Instagram</a>
+            </div>
+        </div>
+
+        <div class="hero-flank-col right">
+            <div class="arch-badge">ARCH // 01</div>
+            <div id="hero-meta-right" class="hero-meta-label">NEURO-SYMBOLIC ARCHITECTURE</div>
+            <div class="hero-meta-sub">Presented By: {{ info.name }}</div>
+            <div class="hero-cta-wrap">
+                <a class="hero-cta-link" href="mailto:{{ info.email }}">Direct Connection <span class="material-symbols-outlined cta-arrow">arrow_outward</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mobile Telemetry Bar: Cleanly Stacked Below Hero (Eliminating any text overlap on mobile) -->
+<div class="hero-mobile-telemetry">
+    <div class="container">
+        <div class="telemetry-grid">
+            <div class="telemetry-item">
+                <div class="telemetry-header">
+                    <span class="status-dot"></span>
+                    <span class="telemetry-title" id="mobile-meta-title">AI GENERALIST &amp; ORCHESTRATOR</span>
+                </div>
+                <div class="telemetry-sub">Thalassery, Kerala / 2026 Systems</div>
+                <div class="telemetry-links">
+                    <a class="social-chip" href="{{ info.github }}" target="_blank" rel="noopener">GitHub</a>
+                    <a class="social-chip" href="{{ info.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="social-chip" href="{{ info.instagram }}" target="_blank" rel="noopener">Instagram</a>
+                </div>
+            </div>
+            <div class="telemetry-item right">
+                <div class="telemetry-header">
+                    <span class="telemetry-badge">LIVE ARCHITECTURE</span>
+                </div>
+                <div class="telemetry-title" id="mobile-meta-arch">NEURO-SYMBOLIC COGNITION</div>
+                <div class="telemetry-sub">Presented By: {{ info.name }}</div>
+                <div style="margin-top:10px">
+                    <a class="hero-cta-link" href="mailto:{{ info.email }}">Direct Connection <span class="material-symbols-outlined cta-arrow">arrow_outward</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dedicated Action Dock: Equal Dual-World Gateway -->
+<section class="hero-action-dock" aria-label="Explore dual realities">
+    <div class="container dock-inner">
+        <div class="dock-header-bar">
+            <span class="dock-pill-indicator">SELECT REALITY</span>
+            <h2 class="dock-headline">Two Paradigms. Equal Depth.</h2>
+        </div>
+        <div class="dock-cards-grid">
+            <a class="dock-portal-card technical" href="/technical">
+                <div class="portal-glimmer"></div>
+                <div class="portal-badge">[ TECHNICAL ENGINE ]</div>
+                <h3 class="portal-name">Engineering &amp; Intelligence</h3>
+                <p class="portal-desc">Production neural vision, DDoS defensive networks, agentic RAG orchestration, and high-throughput microservices.</p>
+                <div class="portal-tags">
+                    <span>CNN+RNN</span>
+                    <span>GEMINI AGENTS</span>
+                    <span>FLASK</span>
+                    <span>CYBERSEC</span>
+                </div>
+                <div class="portal-action">
+                    <span class="action-label">Enter Architecture</span>
+                    <span class="material-symbols-outlined portal-arrow">arrow_forward</span>
+                </div>
+            </a>
+            <a class="dock-portal-card creative" href="/creative">
+                <div class="portal-glimmer"></div>
+                <div class="portal-badge">[ CREATIVE NARRATIVE ]</div>
+                <h3 class="portal-name">Literary &amp; Cinematic Worlds</h3>
+                <p class="portal-desc">Published fiction, surreal time-loop cinematography, philosophical essays, and 240-frame visual compositions.</p>
+                <div class="portal-tags">
+                    <span>3 NOVELS</span>
+                    <span>240 FRAMES</span>
+                    <span>A24 NOIR</span>
+                    <span>POETRY</span>
+                </div>
+                <div class="portal-action">
+                    <span class="action-label">Enter Narrative</span>
+                    <span class="material-symbols-outlined portal-arrow">arrow_forward</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Dual-World Equal Showcase Sections -->
+<section class="container section" aria-labelledby="systems-title">
+    <!-- Active Technical Domain Preview -->
+    <div id="preview-technical">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">The Engine / Architecture</div>
+                <h2 id="systems-title" class="section-title">Applied Intelligence &amp; Systems.</h2>
+            </div>
+            <p class="section-note">From custom CNN+RNN models to multi-model agentic pipelines and defensive architectures, explore production-grade systems engineered for precision.</p>
+        </div>
+
+        <div class="hub-grid">
+            <a class="hub-card" style="--accent:var(--color-cyan)" href="/technical#cat-deployed_apps">
+                <span class="hub-icon material-symbols-outlined">apps</span>
+                <h2>Deployed Applications</h2>
+                <p>Working platforms including Armaps, P2P transfer, AtlasForge, and ScriptForge.</p>
+            </a>
+            <a class="hub-card" style="--accent:var(--color-amber)" href="/technical#cat-core_projects">
+                <span class="hub-icon material-symbols-outlined">code</span>
+                <h2>Core Engineering</h2>
+                <p>Aegis Auditor, Brain Disease Detection (BDDS), and WhatsApp DDoS Defense.</p>
+            </a>
+            <a class="hub-card" style="--accent:var(--color-mint)" href="/technical#cat-services">
+                <span class="hub-icon material-symbols-outlined">handyman</span>
+                <h2>Services &amp; Bundles</h2>
+                <p>Full-stack web systems, generative media automation, and custom ML deployments.</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Active Creative Domain Preview -->
+    <div id="preview-creative" class="hidden">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow" style="color:var(--color-coral)">The Narrative / Literary &amp; Media</div>
+                <h2 class="section-title">Stories, Worlds &amp; Visual Experiments.</h2>
+            </div>
+            <p class="section-note">An archive of books, short films, poetry, journals, and aesthetics bridging Bombay hyper-modernism with Kerala heritage.</p>
+        </div>
+
+        <div class="hub-grid">
+            <a class="hub-card" style="--accent:var(--color-coral)" href="/creative#cat-books">
+                <span class="hub-icon material-symbols-outlined">menu_book</span>
+                <h2>Literary Works</h2>
+                <p>Published books including Worlds Apart We Are, Words Untold, and A Paradoxic Mind.</p>
+            </a>
+            <a class="hub-card" style="--accent:var(--color-amber)" href="/creative#cat-visual">
+                <span class="hub-icon material-symbols-outlined">movie</span>
+                <h2>Visual Narratives</h2>
+                <p>Cinematic reels, promotional advertisements, time-loop shorts, and portrait aesthetics.</p>
+            </a>
+            <a class="hub-card" style="--accent:var(--color-violet)" href="/creative#cat-blogs">
+                <span class="hub-icon material-symbols-outlined">article</span>
+                <h2>Journals &amp; Outlets</h2>
+                <p>Technical milestone essays, cybersecurity logs, podcasts, and curated moodboards.</p>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tech_visuals.js', v='2.4.3') }}" defer></script>
+<script src="{{ url_for('static', filename='js/landing.js', v='2.4.3') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative min-h-screen flex flex-col items-center pt-32 pb-32 px-6 md:px-8">
+    
+    <!-- Hero Header for Services -->
+    <div class="max-w-6xl w-full relative z-10 text-center mb-24 reveal">
+        <p class="text-cyan-500 font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold mb-6 drop-shadow-md">
+            // Engagement Protocols • Agency Offerings
+        </p>
+        <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-black text-white tracking-tighter leading-none mb-8 drop-shadow-2xl">
+            Architecting<br/>Intelligence.
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+            From deploying scalable deep learning models to orchestrating multi-agent generative pipelines, I build robust systems that turn conceptual AI into production-ready software.
+        </p>
+        
+        <!-- Document Download Button -->
+        <a href="{{ url_for('static', filename=info.services_pdf) }}" download target="_blank" class="inline-flex items-center gap-3 bg-transparent border-2 border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-black px-8 py-3 rounded-full font-bold text-sm uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(6,182,212,0.2)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Download Detailed Report (PDF)
+        </a>
+    </div>
+
+    <!-- Section 1: Core Services -->
+    <div class="max-w-6xl w-full relative z-10 mb-32">
+        <div class="flex items-center gap-4 mb-12 reveal">
+            <h2 class="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter">Core Services</h2>
+            <div class="h-[1px] flex-grow bg-white/10"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {% for service in core_services %}
+            <div class="bg-black/40 backdrop-blur-md border border-{{ service.theme }}-500/30 p-10 rounded-3xl hover:border-{{ service.theme }}-500 transition-colors shadow-2xl reveal delay-100 group flex flex-col">
+                <div class="w-12 h-12 rounded-full bg-{{ service.theme }}-900/40 border border-{{ service.theme }}-500/50 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(var(--tw-colors-{{ service.theme }}-500),0.2)]">
+                    <span class="w-2 h-2 bg-{{ service.theme }}-400 rounded-full animate-pulse"></span>
+                </div>
+                
+                <h3 class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-4">{{ service.title }}</h3>
+                <p class="text-gray-400 text-sm md:text-base leading-relaxed flex-grow">{{ service.description | safe }}</p>
+
+                <!-- Pricing Display -->
+                <div class="mt-8 pt-6 border-t border-{{ service.theme }}-500/20">
+                    <p class="text-{{ service.theme }}-400 font-mono text-[10px] uppercase tracking-[0.2em] font-bold mb-3">// Standard Rates</p>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="bg-black/60 border border-{{ service.theme }}-500/30 rounded-lg px-4 py-2 flex flex-col justify-center shadow-inner">
+                            <span class="text-[9px] text-gray-500 font-mono uppercase tracking-widest">India (INR)</span>
+                            <span class="text-white font-black text-sm tracking-wide">{{ service.pricing_inr }}</span>
+                        </div>
+                        <div class="bg-black/60 border border-{{ service.theme }}-500/30 rounded-lg px-4 py-2 flex flex-col justify-center shadow-inner">
+                            <span class="text-[9px] text-gray-500 font-mono uppercase tracking-widest">Global (USD)</span>
+                            <span class="text-white font-black text-sm tracking-wide">{{ service.pricing_usd }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Section 2: 10x Value Bundles -->
+    <div class="max-w-6xl w-full relative z-10">
+        <div class="flex items-center gap-4 mb-12 reveal">
+            <h2 class="text-3xl md:text-4xl font-black text-emerald-400 uppercase tracking-tighter drop-shadow-[0_0_20px_rgba(52,211,153,0.3)]">The "10x Value" Bundles</h2>
+            <div class="h-[1px] flex-grow bg-emerald-500/20"></div>
+        </div>
+
+        <p class="text-gray-400 mb-12 max-w-3xl reveal">
+            Standalone services solve problems; integrated bundles scale businesses. These premium packages merge my specialized technical expertise with creative implementation to deliver end-to-end, market-ready products.
+        </p>
+
+        <div class="space-y-8">
+            {% for bundle in bundles %}
+            <div class="relative bg-emerald-950/20 backdrop-blur-md border border-emerald-500/30 p-8 md:p-12 rounded-3xl overflow-hidden hover:border-emerald-400 transition-all shadow-[0_0_30px_rgba(16,185,129,0.1)] reveal delay-100 flex flex-col lg:flex-row gap-8 lg:items-center">
+                
+                <!-- Background Accent glow -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="flex-grow">
+                    <div class="mb-6">
+                        <h3 class="text-3xl font-black text-white uppercase tracking-tight mb-3">{{ bundle.title }}</h3>
+                        <span class="px-3 py-1 bg-emerald-900/50 border border-emerald-500/50 rounded-sm text-emerald-300 text-[10px] font-mono uppercase tracking-widest">{{ bundle.tag }}</span>
+                    </div>
+                    
+                    <h4 class="text-emerald-400 font-mono text-xs uppercase tracking-widest font-bold mb-3">// The Synergy</h4>
+                    <p class="text-gray-300 leading-relaxed max-w-3xl">{{ bundle.synergy }}</p>
+                </div>
+
+                <!-- Fixed Pricing Display for Bundles -->
+                <div class="lg:min-w-[220px] shrink-0 bg-black/50 border border-emerald-500/30 rounded-2xl p-6 shadow-inner backdrop-blur-sm self-start lg:self-stretch flex flex-col justify-center">
+                    <p class="text-emerald-500 font-mono text-[10px] uppercase tracking-widest font-bold mb-4 text-center lg:text-left border-b border-emerald-500/20 pb-2">Project Estimate</p>
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <span class="block text-[10px] text-gray-500 font-mono uppercase tracking-widest mb-1">India (INR)</span>
+                            <span class="block text-white font-black text-xl tracking-wide">{{ bundle.pricing_inr }}</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-gray-500 font-mono uppercase tracking-widest mb-1">Global (USD)</span>
+                            <span class="block text-white font-black text-xl tracking-wide">{{ bundle.pricing_usd }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Call to Action -->
+        <div class="mt-24 text-center reveal flex flex-col items-center">
+            <p class="text-gray-400 font-mono text-xs uppercase tracking-widest mb-8">Ready to initiate a project or need more details?</p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="https://wa.me/919072001357?text=Hey%20arpit!%20I%20am%20interested%20in%20your%20services." target="_blank" class="inline-flex items-center justify-center gap-3 bg-emerald-500 text-black px-10 py-4 rounded-full font-black text-lg hover:bg-emerald-400 transition-transform hover:-translate-y-1 shadow-[0_0_40px_rgba(16,185,129,0.4)] w-full sm:w-auto">
+                    Request a Consultation
+                </a>
+                
+                <a href="{{ url_for('static', filename=info.services_pdf) }}" download target="_blank" class="inline-flex items-center justify-center gap-3 bg-gray-900 border border-gray-600 text-gray-300 hover:text-white hover:border-gray-400 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all w-full sm:w-auto">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Download Full PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

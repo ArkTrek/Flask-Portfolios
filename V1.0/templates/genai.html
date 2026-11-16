@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block title %}{{ info.name }} | Gen AI Works{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Rainbow / Iridescent Theme Overrides */
+    :root {
+        --accent: #ec4899;
+        --font-head: 'Syne', sans-serif;
+    }
+
+    /* Brand Name Idle Animation */
+    #brand-name {
+        animation: holoShift 5s infinite alternate;
+    }
+    @keyframes holoShift {
+        0% { text-shadow: 0 0 10px rgba(236, 72, 153, 0.8); }
+        50% { text-shadow: 0 0 10px rgba(0, 240, 255, 0.8); }
+        100% { text-shadow: 0 0 10px rgba(204, 255, 0, 0.8); }
+    }
+
+    /* Aurora Canvas Background */
+    #aurora-canvas {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: screen;
+    }
+
+    .page-header {
+        position: relative; z-index: 10; margin-bottom: 60px; margin-top: 40px; text-align: center;
+    }
+    .page-title {
+        font-family: var(--font-head); font-size: clamp(3rem, 6vw, 5rem); font-weight: 900;
+        margin: 0 0 10px;
+        /* Rainbow Gradient Text */
+        background: linear-gradient(to right, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        animation: rainbow-text 5s linear infinite; background-size: 200% auto;
+    }
+    @keyframes rainbow-text { to { background-position: 200% center; } }
+    
+    .page-desc { color: #e5e7eb; font-size: 1.2rem; max-width: 700px; line-height: 1.6; margin: 0 auto; font-family: var(--font-sans); }
+
+    .sub-header {
+        font-family: var(--font-head); font-size: 2rem; color: #fff; margin: 40px 0 20px;
+        text-transform: uppercase; text-align: center; letter-spacing: 2px;
+        position: relative; z-index: 10;
+    }
+
+    /* Iridescent Cards */
+    .gallery-grid {
+        position: relative; z-index: 10;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 40px;
+    }
+
+    .media-card {
+        background: rgba(10, 0, 15, 0.7); backdrop-filter: blur(10px);
+        padding: 20px; transition: 0.4s;
+        border-radius: 16px;
+        position: relative;
+    }
+    /* Iridescent border effect */
+    .media-card::before {
+        content: ""; position: absolute; inset: -2px; border-radius: 18px; z-index: -1;
+        background: linear-gradient(45deg, #ff007f, #7f00ff, #00ffff);
+        opacity: 0.3; transition: 0.4s;
+    }
+    
+    .media-card:hover { transform: translateY(-10px) scale(1.02); }
+    .media-card:hover::before { opacity: 1; filter: blur(5px); }
+
+    .media-frame {
+        width: 100%; border-radius: 12px; border: none; background: #000; margin-bottom: 16px;
+    }
+    .yt-frame { aspect-ratio: 16/9; }
+    .ig-frame { height: 450px; }
+    .ig-landscape { height: 450px; }
+
+    .media-title {
+        font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+        color: #fff; text-align: center; margin: 0; letter-spacing: 1px;
+    }
+
+    /* Gen AI Footer Overrides */
+    footer {
+        background: rgba(10, 0, 15, 0.8) !important;
+        border-top: 1px solid rgba(236, 72, 153, 0.3) !important;
+        position: relative;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+    }
+    .footer-wordmark {
+        background: linear-gradient(90deg, rgba(236,72,153,0.1), rgba(10,0,15,1), rgba(0,240,255,0.1)) !important;
+        border-color: rgba(236, 72, 153, 0.3) !important;
+    }
+    .footer-wordmark-text {
+        background: linear-gradient(to right, #ff007f, #7f00ff, #00ffff, #00ff7f, #ffff00);
+        -webkit-background-clip: text; 
+        -webkit-text-fill-color: transparent;
+        animation: rainbow-text 5s linear infinite; 
+        background-size: 200% auto;
+        opacity: 0.8;
+    }
+    .marquee-track:hover .footer-wordmark-text {
+        opacity: 1;
+        -webkit-text-fill-color: var(--accent);
+        text-shadow: 0 0 20px rgba(236,72,153,0.5);
+    }
+    .footer-cta-headline {
+        background: linear-gradient(135deg, #fff, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<canvas id="aurora-canvas"></canvas>
+
+<div class="page-header">
+    <h1 class="page-title">Gen AI Works</h1>
+    <p class="page-desc">Explorations in Generative AI, visual storytelling, and multi-color digital art rendering.</p>
+</div>
+
+<h2 class="sub-header">Landscape Formats</h2>
+<div class="gallery-grid" style="margin-bottom: 80px;">
+    {% for work in landscape_works %}
+    <div class="media-card">
+        <iframe class="media-frame {% if work.type == 'instagram' %}ig-landscape{% else %}yt-frame{% endif %}"
+            src="{{ work.url if work.url else work.embed_url }}" title="{{ work.title }}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        <h3 class="media-title">{{ work.category | default('Video Render') }}</h3>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="sub-header">Portrait Formats</h2>
+<div class="gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+    {% for work in portrait_works %}
+    <div class="media-card">
+        <iframe class="media-frame ig-frame" src="{{ work.url }}" title="{{ work.title }}" scrolling="no" allowtransparency="true" loading="lazy"></iframe>
+        <h3 class="media-title">{{ work.title }}</h3>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    // Aurora Canvas Background
+    const canvas = document.getElementById('aurora-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let t = 0;
+    
+    let targetMouse = { x: window.innerWidth/2, y: window.innerHeight/2 };
+    let mouse = { x: window.innerWidth/2, y: window.innerHeight/2 };
+    window.addEventListener('mousemove', (e) => { targetMouse.x = e.clientX; targetMouse.y = e.clientY; });
+
+    function resize() { width = document.body.clientWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+    window.addEventListener('resize', resize); resize();
+
+    function drawAurora() {
+        mouse.x += (targetMouse.x - mouse.x) * 0.05;
+        mouse.y += (targetMouse.y - mouse.y) * 0.05;
+
+        ctx.fillStyle = 'rgba(10, 0, 15, 0.1)'; // Fade effect
+        ctx.fillRect(0, 0, width, height);
+        
+        t += 0.02;
+        
+        for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+            for (let x = 0; x <= width; x += 50) {
+                let dist = Math.abs(x - mouse.x);
+                let pull = dist < 500 ? (500 - dist) * 0.1 : 0;
+                let pullDir = (mouse.y < height/2) ? -pull : pull;
+                
+                let y = height/2 + Math.sin(x * 0.005 + t + i) * 150 * Math.sin(t * 0.5) + pullDir;
+                ctx.lineTo(x, y);
+            }
+            ctx.lineTo(width, height);
+            
+            // Gradients for aurora
+            let g = ctx.createLinearGradient(0, mouse.y - 400, 0, height);
+            if (i === 0) g.addColorStop(0, 'rgba(255, 0, 127, 0.05)');
+            else if (i === 1) g.addColorStop(0, 'rgba(127, 0, 255, 0.05)');
+            else g.addColorStop(0, 'rgba(0, 255, 255, 0.05)');
+            g.addColorStop(1, 'transparent');
+            
+            ctx.fillStyle = g;
+            ctx.fill();
+        }
+        
+        requestAnimationFrame(drawAurora);
+    }
+    drawAurora();
+</script>
+{% endblock %}

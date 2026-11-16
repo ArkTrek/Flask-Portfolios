@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% block title %}{{ info.name }} | Architectures{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Geometry Theme Overrides */
+    :root {
+        --accent: #00f0ff;
+        --font-head: 'Syne', sans-serif;
+    }
+    
+    /* Grid Background Engine */
+    #geometry-canvas {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 0; pointer-events: none; opacity: 0.3;
+    }
+
+    .page-header {
+        position: relative; z-index: 10; margin-bottom: 60px; margin-top: 40px;
+    }
+    .page-title {
+        font-family: var(--font-head); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 700;
+        color: var(--accent); text-transform: uppercase; margin: 0 0 10px;
+        letter-spacing: -1px; text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+    }
+    .page-desc { color: #a1b0b8; font-size: 1.1rem; max-width: 600px; line-height: 1.6; }
+
+    .sub-header {
+        font-family: var(--font-head); font-size: 2rem; color: #fff; margin: 40px 0 20px;
+        text-transform: uppercase; border-bottom: 1px dashed var(--accent); padding-bottom: 10px;
+        position: relative; z-index: 10;
+    }
+
+    /* Blueprint Isometric Cards */
+    .grid-layout {
+        position: relative; z-index: 10;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px;
+    }
+
+    .proj-card {
+        background: rgba(1, 10, 16, 0.8); backdrop-filter: blur(4px);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 32px; display: flex; flex-direction: column; text-decoration: none;
+        transition: 0.3s;
+        box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.05);
+    }
+    
+    .proj-card:hover {
+        border-color: var(--accent); background: rgba(0, 240, 255, 0.05);
+        transform: translateY(-5px); box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.1), 0 10px 20px rgba(0,0,0,0.5);
+    }
+    
+    .proj-card-icon { font-size: 2.5rem; color: #fff; margin-bottom: 20px; transition: 0.3s; }
+    .proj-card:hover .proj-card-icon { color: var(--accent); }
+    
+    .proj-category {
+        font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);
+        text-transform: uppercase; margin-bottom: 10px;
+    }
+    
+    .proj-title {
+        font-family: var(--font-head); font-size: 1.8rem; font-weight: 700;
+        color: #fff; margin: 0 0 15px; text-transform: uppercase;
+    }
+    
+    .proj-desc { color: #a1b0b8; font-size: 1rem; line-height: 1.6; margin-bottom: 24px; flex: 1; }
+    .proj-desc strong { color: #fff; }
+    
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .proj-tag {
+        border: 1px dotted var(--accent); padding: 4px 10px; font-family: var(--font-mono);
+        font-size: 0.75rem; color: #fff; text-transform: uppercase; background: rgba(0,240,255,0.05);
+    }
+    
+    .proj-action {
+        font-family: var(--font-mono); font-weight: 500; font-size: 0.9rem; color: #fff;
+        text-transform: uppercase; display: flex; align-items: center; gap: 8px; transition: 0.3s;
+    }
+    .proj-card:hover .proj-action { color: var(--accent); }
+
+    /* Architecture Footer Overrides */
+    footer {
+        background: rgba(2, 12, 20, 0.95) !important;
+        border-top: 1px solid var(--accent) !important;
+        position: relative;
+        z-index: 10;
+        box-shadow: 0 -10px 30px rgba(0, 240, 255, 0.05);
+    }
+    .footer-wordmark {
+        background-image: 
+            linear-gradient(rgba(0, 240, 255, 0.15) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 240, 255, 0.15) 1px, transparent 1px) !important;
+        background-size: 30px 30px !important;
+        background-color: #010a10 !important;
+        border-top: 1px dashed var(--accent) !important;
+        border-bottom: 1px dashed var(--accent) !important;
+    }
+    .footer-wordmark-text {
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(0, 240, 255, 0.4);
+        letter-spacing: 2px;
+    }
+    .marquee-track:hover .footer-wordmark-text {
+        color: var(--accent);
+        -webkit-text-stroke: 0px;
+        text-shadow: 0 0 20px rgba(0, 240, 255, 0.8), 0 0 40px rgba(0, 240, 255, 0.4);
+    }
+    .footer-cta-headline {
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .footer-cta-headline::before {
+        content: "> ";
+        color: var(--accent);
+        animation: blink 1s infinite;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<canvas id="geometry-canvas"></canvas>
+
+<div class="page-header">
+    <h1 class="page-title">Architectures</h1>
+    <p class="page-desc">Production-grade live applications, neural models, and scalable system blueprints.</p>
+</div>
+
+<h2 class="sub-header">Live Systems [Deployed]</h2>
+<div class="grid-layout" style="margin-bottom: 80px;">
+    {% for app in flask_apps %}
+    <a href="{{ app.url }}" target="_blank" class="proj-card">
+        <div class="proj-card-icon"><i class="fas {{ app.icon }}"></i></div>
+        <div class="proj-category">Web Application</div>
+        <h3 class="proj-title">{{ app.name }}</h3>
+        <div class="proj-desc">{{ app.desc | safe }}</div>
+        <div class="proj-action"><i class="fas fa-satellite-dish"></i> Execute Launch</div>
+    </a>
+    {% endfor %}
+</div>
+
+<h2 class="sub-header">Core Repositories [Source]</h2>
+<div class="grid-layout">
+    {% for proj in projects %}
+    <a href="{{ proj.link }}" target="_blank" class="proj-card">
+        <div class="proj-category">{{ proj.category }}</div>
+        <h3 class="proj-title">{{ proj.title }}</h3>
+        <div class="proj-desc">{{ proj.description | safe }}</div>
+        <div class="proj-tags">
+            {% for tag in proj.tags %}
+            <span class="proj-tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        <div class="proj-action"><i class="fab fa-github"></i> Inspect Code</div>
+    </a>
+    {% endfor %}
+</div>
+
+<script>
+    // Geometry Canvas Background
+    const canvas = document.getElementById('geometry-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let offset = 0;
+
+    let mouse = { x: -1000, y: -1000 };
+    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function resize() { width = document.body.clientWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+    window.addEventListener('resize', resize); resize();
+
+    function drawGrid() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.2)';
+        ctx.lineWidth = 1;
+        
+        offset = (offset + 0.5) % 50; // Grid moving effect
+        
+        ctx.beginPath();
+        for(let x = offset; x < width; x += 50) { 
+            let dist = Math.abs(x - mouse.x);
+            let warp = dist < 150 ? (150 - dist) * 0.1 : 0;
+            ctx.moveTo(x + (mouse.x > x ? warp : -warp), 0); 
+            ctx.lineTo(x + (mouse.x > x ? warp : -warp), height); 
+        }
+        for(let y = offset; y < height; y += 50) { 
+            let dist = Math.abs(y - mouse.y);
+            let warp = dist < 150 ? (150 - dist) * 0.1 : 0;
+            ctx.moveTo(0, y + (mouse.y > y ? warp : -warp)); 
+            ctx.lineTo(width, y + (mouse.y > y ? warp : -warp)); 
+        }
+        ctx.stroke();
+
+        // Draw interactive nodes
+        ctx.fillStyle = 'rgba(0, 240, 255, 0.8)';
+        for(let i=0; i<20; i++) {
+            let nx = (Math.sin(offset*0.05 + i) * 200) + (width/2);
+            let ny = (Math.cos(offset*0.05 + i*2) * 200) + (height/2);
+            
+            let dx = nx - mouse.x; let dy = ny - mouse.y;
+            let dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist < 150) {
+                nx += (dx/dist) * (150 - dist) * 0.5;
+                ny += (dy/dist) * (150 - dist) * 0.5;
+            }
+            
+            ctx.beginPath(); ctx.arc(nx, ny, 3, 0, Math.PI*2); ctx.fill();
+        }
+        
+        requestAnimationFrame(drawGrid);
+    }
+    drawGrid();
+</script>
+{% endblock %}

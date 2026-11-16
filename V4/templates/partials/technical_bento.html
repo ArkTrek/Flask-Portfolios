@@ -1,0 +1,155 @@
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 font-code-sm">
+
+    <!-- Hero / Terminal Profile -->
+    <div class="md:col-span-3 lg:col-span-2 row-span-2 bg-[#050505] border border-tech-cyan/30 rounded-xl relative overflow-hidden group shadow-[0_0_20px_rgba(6,182,212,0.1)]">
+        <div class="bg-[#111] px-4 py-2 border-b border-tech-cyan/20 flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+        </div>
+        <div class="p-6 text-tech-cyan text-xs md:text-sm leading-relaxed">
+            <p class="text-white mb-2">> root@arpit:~# whoami</p>
+            <p class="mb-4">AI Engineer & Orchestrator</p>
+            <p class="text-white mb-2">> root@arpit:~# cat bio.txt</p>
+            <p class="text-white/80 mb-6 font-code-sm text-xs leading-loose">{{ info.bio | safe | replace('<strong>', '') | replace('</strong>', '') | replace('<em>', '') | replace('</em>', '') }}</p>
+            <div class="flex gap-4">
+                <a href="{{ url_for('static', filename='docs/Arpits_Resume.pdf') }}" target="_blank" class="px-4 py-1.5 border border-tech-cyan text-tech-cyan hover:bg-tech-cyan hover:text-black transition-colors">[ GET resume.pdf ]</a>
+                <a href="{{ info.github }}" target="_blank" class="px-4 py-1.5 border border-forge-orange text-forge-orange hover:bg-forge-orange hover:text-black transition-colors">[ EXEC github ]</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline / Origin -->
+    <div class="md:col-span-3 lg:col-span-2 bg-[#050505] border border-tech-cyan/20 p-6 rounded-xl relative max-h-[600px] overflow-y-auto custom-scrollbar">
+        <h3 class="text-tech-cyan mb-4 uppercase tracking-widest border-b border-tech-cyan/20 pb-2 sticky top-0 bg-[#050505] z-10">~ /var/log/timeline</h3>
+        <div class="space-y-6 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-tech-cyan before:to-transparent pt-4">
+            {% for event in timeline %}
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <!-- Icon -->
+                <div class="flex items-center justify-center w-4 h-4 rounded-full border border-tech-cyan bg-[#050505] shadow-[0_0_10px_#06B6D4] md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2"></div>
+                <!-- Card -->
+                <div class="w-[calc(100%-2rem)] md:w-[calc(50%-1.5rem)] bg-[#111] p-4 rounded border border-tech-cyan/10 group-hover:border-tech-cyan/50 transition-colors shadow-lg">
+                    <div class="text-[10px] text-tech-cyan mb-1">{{ event.dates }}</div>
+                    <h4 class="text-white font-bold mb-1 text-sm">{{ event.title }}</h4>
+                    <div class="text-[10px] text-white/50 mb-2">{{ event.entity }}</div>
+                    <p class="text-[10px] text-white/70">{{ event.details | safe }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Web Apps -->
+    <div class="md:col-span-2 lg:col-span-2 bg-[#050505] border border-origin-blue/30 p-6 rounded-xl">
+        <h3 class="text-origin-blue mb-4 uppercase tracking-widest border-b border-origin-blue/20 pb-2">~ /deployed_apps</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {% for app in web_apps %}
+            <a href="{{ app.url }}" target="_blank" class="block p-4 border border-origin-blue/10 bg-[#111] hover:border-origin-blue/50 transition-all hover:-translate-y-1">
+                <h4 class="text-origin-blue font-bold text-sm mb-1">{{ app.name }}</h4>
+                <p class="text-[9px] text-white/40 mb-2 uppercase">{{ app.category }}</p>
+                <p class="text-[10px] text-white/70 line-clamp-2">{{ app.desc }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Core Projects -->
+    <div class="md:col-span-2 lg:col-span-2 bg-[#050505] border border-research-amber/30 p-6 rounded-xl">
+        <h3 class="text-research-amber mb-4 uppercase tracking-widest border-b border-research-amber/20 pb-2">~ /core_projects</h3>
+        <div class="space-y-4">
+            {% for project in projects %}
+            <a href="{{ project.link }}" target="_blank" class="block p-4 border border-research-amber/10 bg-[#111] hover:border-research-amber/50 transition-all hover:translate-x-2">
+                <div class="flex justify-between items-start mb-2">
+                    <h4 class="text-research-amber font-bold text-sm">{{ project.title }}</h4>
+                    <span class="text-[9px] px-2 py-0.5 bg-research-amber/10 text-research-amber rounded">{{ project.category }}</span>
+                </div>
+                <p class="text-[10px] text-white/70 line-clamp-2 mb-2">{{ project.description }}</p>
+                <div class="flex gap-2">
+                    {% for tag in project.tags %}
+                    <span class="text-[8px] text-white/40">#{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Publications & Research -->
+    <div class="md:col-span-3 lg:col-span-4 bg-[#050505] border border-tech-cyan/20 p-6 rounded-xl relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-32 h-32 bg-tech-cyan/5 rounded-full blur-3xl"></div>
+        <div class="flex justify-between items-center mb-4 border-b border-tech-cyan/20 pb-2 relative z-10">
+            <h3 class="text-tech-cyan uppercase tracking-widest">~ /research_papers</h3>
+            <a href="{{ url_for('static', filename='docs/Research_on_Arpit_Ramesan.pdf') }}" target="_blank" class="text-xs text-tech-cyan hover:text-white transition-colors">[ Read Intelligence Report PDF ]</a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+            {% for pub in publications %}
+            <div class="p-4 bg-[#111] border-l-2 border-tech-cyan hover:bg-[#1a1a1a] transition-colors">
+                <h4 class="text-white font-bold mb-1 text-sm">{{ pub.title }}</h4>
+                <div class="text-[10px] text-tech-cyan mb-2">{{ pub.journal }} | {{ pub.citation_meta }}</div>
+                <p class="text-[11px] text-white/70 mb-3">{{ pub.details }}</p>
+                <a href="{{ pub.link }}" target="_blank" class="text-[10px] text-tech-cyan hover:underline hover:text-white">ACCESS PUBLICATION -></a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Services / Forge Core Services -->
+    <div class="md:col-span-3 lg:col-span-4 bg-[#050505] border border-forge-orange/30 p-6 rounded-xl">
+        <h3 class="text-forge-orange mb-4 uppercase tracking-widest border-b border-forge-orange/20 pb-2">~ /forge/core_services</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {% for service in core_services %}
+            <div class="p-4 bg-[#111] border border-forge-orange/20 hover:border-forge-orange hover:shadow-[0_0_15px_rgba(234,88,12,0.2)] transition-all flex flex-col justify-between group">
+                <div>
+                    <h4 class="text-forge-orange font-bold text-xs mb-2 group-hover:text-white transition-colors">{{ service.title }}</h4>
+                    <p class="text-[10px] text-white/60 mb-4">{{ service.description | safe }}</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-white/10">
+                    <div class="text-[10px] text-white/80 flex justify-between">
+                        <span>INR: {{ service.pricing_inr }}</span>
+                        <span>USD: {{ service.pricing_usd }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Services / Forge Value Bundles -->
+    <div class="md:col-span-3 lg:col-span-4 bg-[#050505] border border-creative-magenta/30 p-6 rounded-xl relative overflow-hidden">
+        <div class="absolute left-0 bottom-0 w-40 h-40 bg-creative-magenta/5 rounded-full blur-3xl"></div>
+        <h3 class="text-creative-magenta mb-4 uppercase tracking-widest border-b border-creative-magenta/20 pb-2 relative z-10">~ /forge/value_bundles</h3>
+        <p class="text-white/50 text-xs mb-6 relative z-10">Comprehensive packages designed for scalable business automation and acceleration.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+            {% for bundle in bundles %}
+            <div class="p-5 bg-gradient-to-b from-[#111] to-[#0a0a0c] border border-creative-magenta/20 hover:border-creative-magenta transition-all rounded-lg flex flex-col justify-between">
+                <div>
+                    <div class="text-[9px] px-2 py-1 bg-creative-magenta/20 text-creative-magenta inline-block rounded uppercase tracking-widest mb-3">{{ bundle.tag }}</div>
+                    <h4 class="text-white font-bold text-sm mb-3">{{ bundle.title }}</h4>
+                    <p class="text-[10px] text-white/70 mb-4">{{ bundle.synergy }}</p>
+                </div>
+                <div class="bg-black/50 p-3 rounded border border-white/5 text-center font-bold text-creative-magenta text-xs tracking-wider">
+                    {{ bundle.pricing_inr }} | {{ bundle.pricing_usd }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(6, 182, 212, 0.2);
+        border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(6, 182, 212, 0.5);
+    }
+</style>

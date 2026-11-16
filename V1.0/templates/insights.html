@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block title %}{{ info.name }} | Insights{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --accent: #8b5cf6;
+        --accent-dim: rgba(139,92,246,0.1);
+        --font-head: 'Lora', serif;
+    }
+
+    /* Page Header */
+    .insights-header {
+        text-align: center; margin-bottom: 80px; padding-top: 40px;
+    }
+    .insights-eyebrow {
+        font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);
+        text-transform: uppercase; letter-spacing: 4px; margin-bottom: 12px;
+    }
+    .insights-title {
+        font-family: var(--font-head); font-size: clamp(3rem, 7vw, 5.5rem);
+        font-weight: 400; color: #fff; font-style: italic; margin: 0;
+        text-shadow: 0 0 40px rgba(139,92,246,0.4);
+    }
+
+    /* Section Container */
+    .insights-section { margin-bottom: 100px; }
+    
+    .section-label {
+        display: flex; align-items: center; gap: 20px; margin-bottom: 40px;
+    }
+    .section-label h2 {
+        font-family: var(--font-head); font-size: 2rem; color: #fff; font-style: italic;
+    }
+    .section-line {
+        flex: 1; height: 1px; background: linear-gradient(to right, var(--accent), transparent);
+    }
+
+    /* Tabular Structure */
+    .insights-table-wrap {
+        background: rgba(15,10,25,0.6); border: 1px solid rgba(139,92,246,0.15);
+        border-radius: 16px; overflow: hidden; backdrop-filter: blur(20px);
+    }
+    .insights-table {
+        width: 100%; border-collapse: collapse;
+    }
+    .insights-table th {
+        background: rgba(139,92,246,0.05); text-align: left;
+        font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
+        text-transform: uppercase; letter-spacing: 2px; padding: 20px 30px;
+        border-bottom: 1px solid rgba(139,92,246,0.15);
+    }
+    .insights-table td {
+        padding: 24px 30px; border-bottom: 1px solid rgba(139,92,246,0.08);
+        vertical-align: top; color: #bbb; font-size: 0.95rem;
+    }
+    .insights-table tr:last-child td { border-bottom: none; }
+    .insights-table tr:hover { background: rgba(139,92,246,0.03); }
+
+    .item-title { color: #fff; font-weight: 600; margin-bottom: 8px; font-size: 1.1rem; }
+    .item-meta { font-family: var(--font-mono); font-size: 0.8rem; color: #666; }
+    .item-link {
+        display: inline-flex; align-items: center; gap: 8px; color: var(--accent);
+        font-weight: 600; font-size: 0.9rem; transition: 0.2s;
+    }
+    .item-link:hover { color: #fff; transform: translateX(5px); }
+
+    /* Canvas background (subtle) */
+    #insights-bg {
+        position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.3;
+    }
+
+    @media (max-width: 800px) {
+        .insights-table th { display: none; }
+        .insights-table td { display: block; padding: 20px; border-bottom: 1px solid rgba(139,92,246,0.1); }
+        .insights-table td:first-child { background: rgba(139,92,246,0.05); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<canvas id="insights-bg"></canvas>
+
+<div class="insights-header" id="insights-title-container">
+    <p class="insights-eyebrow">// Theoretical & Applied Knowledge</p>
+    <h1 class="insights-title">Insights</h1>
+</div>
+
+<!-- Publications Section -->
+<div class="insights-section" id="section-pubs">
+    <div class="section-label">
+        <h2>Publications</h2>
+        <div class="section-line"></div>
+    </div>
+    
+    <div class="insights-table-wrap">
+        <table class="insights-table">
+            <thead>
+                <tr>
+                    <th style="width: 40%;">Title & Meta</th>
+                    <th style="width: 45%;">Contribution</th>
+                    <th style="width: 15%;">Access</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pub in publications %}
+                <tr>
+                    <td>
+                        <div class="item-title">{{ pub.title }}</div>
+                        <div class="item-meta">{{ pub.journal }} // {{ pub.citation_meta }}</div>
+                    </td>
+                    <td>{{ pub.details | safe }}</td>
+                    <td>
+                        <a href="{{ pub.link }}" target="_blank" class="item-link">
+                            Full Paper <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Authored Books Section -->
+<div class="insights-section" id="section-books">
+    <div class="section-label">
+        <h2>Authored Books</h2>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="insights-table-wrap">
+        <table class="insights-table">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Title</th>
+                    <th style="width: 55%;">Synopsis</th>
+                    <th style="width: 15%;">Preview</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>
+                        <div class="item-title">{{ book.title }}</div>
+                        <div class="item-meta">Digital Edition</div>
+                    </td>
+                    <td>{{ book.desc | safe }}</td>
+                    <td>
+                        <a href="{{ book.url }}" target="_blank" class="item-link">
+                            Read Online <i class="fas fa-book-open"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Blogs Section -->
+<div class="insights-section" id="section-blogs">
+    <div class="section-label">
+        <h2>Technical Logs</h2>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="insights-table-wrap">
+        <table class="insights-table">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Source</th>
+                    <th style="width: 55%;">Focus</th>
+                    <th style="width: 15%;">Read</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for blog in blogs %}
+                <tr>
+                    <td>
+                        <div class="item-title">{{ blog.title }}</div>
+                        <div class="item-meta">{{ blog.platform | default('Technical Log') }}</div>
+                    </td>
+                    <td>{{ blog.desc | safe }}</td>
+                    <td>
+                        <a href="{{ blog.url }}" target="_blank" class="item-link">
+                            View Log <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('insights-bg');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    let nodes = [];
+    let time = 0;
+    
+    let mouse = { x: -1000, y: -1000 };
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', () => { resize(); setupNodes(); });
+    resize();
+
+    function setupNodes() {
+        nodes = [];
+        const titleEl = document.getElementById('insights-title-container');
+        const sections = ['section-pubs', 'section-books', 'section-blogs'];
+        
+        if(titleEl) {
+            const rect = titleEl.getBoundingClientRect();
+            nodes.push({ id: 'title', baseX: rect.left + rect.width / 2, baseY: rect.bottom, x: 0, y: 0, type: 'target' });
+        }
+        
+        sections.forEach((id, index) => {
+            const el = document.getElementById(id);
+            if(el) {
+                const rect = el.getBoundingClientRect();
+                nodes.push({ id, baseX: rect.left + rect.width / 2, baseY: rect.top, x: 0, y: 0, type: 'source' });
+            }
+        });
+    }
+    
+    // Call setupNodes initially and on scroll to keep positions updated
+    setupNodes();
+    window.addEventListener('scroll', setupNodes);
+
+    function drawCircuitLine(ctx, startX, startY, endX, endY, progress) {
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        
+        // Midpoint for circuit-like 90-degree turn
+        const midY = startY - Math.abs(startY - endY) * 0.3;
+        
+        ctx.lineTo(startX, midY);
+        ctx.lineTo(endX, midY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        // Draw flowing packet
+        const totalDist = Math.abs(startY - midY) + Math.abs(endX - startX) + Math.abs(midY - endY);
+        let currDist = (progress * totalDist) % totalDist;
+        
+        let pX = startX, pY = startY;
+        if (currDist < Math.abs(startY - midY)) {
+            pY = startY + (midY > startY ? currDist : -currDist);
+        } else {
+            currDist -= Math.abs(startY - midY);
+            if (currDist < Math.abs(endX - startX)) {
+                pY = midY;
+                pX = startX + (endX > startX ? currDist : -currDist);
+            } else {
+                currDist -= Math.abs(endX - startX);
+                pX = endX;
+                pY = midY + (endY > midY ? currDist : -currDist);
+            }
+        }
+        
+        ctx.fillStyle = '#8b5cf6';
+        ctx.beginPath();
+        ctx.arc(pX, pY, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#8b5cf6';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, W, H);
+        time += 0.005;
+        
+        // Draw grid
+        ctx.strokeStyle = 'rgba(139, 92, 246, 0.05)';
+        ctx.lineWidth = 1;
+        for(let i=0; i<W; i+=40) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,H); ctx.stroke(); }
+        for(let i=0; i<H; i+=40) { ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(W,i); ctx.stroke(); }
+
+        nodes.forEach(n => {
+            n.x = n.baseX; n.y = n.baseY;
+            let dx = n.x - mouse.x; let dy = n.y - mouse.y;
+            let dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist < 150) {
+                n.x += (dx/dist) * (150 - dist) * 0.3;
+                n.y += (dy/dist) * (150 - dist) * 0.3;
+            }
+        });
+
+        const target = nodes.find(n => n.type === 'target');
+        const sources = nodes.filter(n => n.type === 'source');
+        
+        if (target && sources.length > 0) {
+            ctx.strokeStyle = 'rgba(139, 92, 246, 0.3)';
+            ctx.lineWidth = 2;
+            
+            sources.forEach((src, idx) => {
+                drawCircuitLine(ctx, src.x, src.y, target.x, target.y, time + (idx * 0.33));
+                
+                // Draw node circle
+                ctx.fillStyle = '#0a0a0a';
+                ctx.strokeStyle = '#8b5cf6';
+                ctx.beginPath(); ctx.arc(src.x, src.y, 6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+            });
+            
+            // Draw target node circle
+            ctx.beginPath(); ctx.arc(target.x, target.y, 8, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        }
+
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+{% endblock %}

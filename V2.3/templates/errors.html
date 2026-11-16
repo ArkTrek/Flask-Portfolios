@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "macros.html" import error_panel %}
+
+{% block content %}
+{{ error_panel(code, title, message, accent, primary_href, primary_label, secondary_href, secondary_label) }}
+{% endblock %}

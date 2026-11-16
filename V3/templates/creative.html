@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "macros.html" import hub_tile, youtube_facade, landscape_facade, instagram_facade %}
+
+{% block loader %}<div id="loader-wrapper" class="loader" role="status" aria-label="Loading creative portfolio"><div class="loader-ring"></div><div class="loader-copy">Loading the narrative</div></div>{% endblock %}
+
+{% block content %}
+<div class="creative-frame-layer" aria-hidden="true"><img id="bg-frame-anim" src="{{ url_for('static', filename='frames/0001.jpg') }}" alt="Cinematic background loop"></div>
+<section class="container section creative-page">
+    <div class="creative-sparkles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="section-head">
+        <div>
+            <div class="eyebrow" style="color:var(--color-coral)">Creative Storytelling & Media</div>
+            <h1 class="section-title">The Narrative.</h1>
+        </div>
+        <p class="section-note">An archive of books, cinematic frames, short films, digital journals, and visual experiments exploring Bombay-Kerala dualities.</p>
+    </div>
+
+    <div class="creative-ribbon" aria-label="Creative disciplines">
+        <span>Motion</span>
+        <span class="divider">/</span>
+        <span>Memory</span>
+        <span class="divider">/</span>
+        <span>Worldbuilding</span>
+        <span class="divider">/</span>
+        <span>Visual Language</span>
+    </div>
+
+    <div id="category-hub" class="hub-grid">
+        {{ hub_tile('hero', 'person', 'The narrative', 'Personal origin and philosophy', 'coral') }}
+        {{ hub_tile('books', 'menu_book', 'Literary works', 'Books and visual writing', 'amber') }}
+        {{ hub_tile('blogs', 'article', 'Blogspots', 'Technical and creative journals', 'coral') }}
+        {{ hub_tile('links', 'hub', 'Creative outlets', 'Channels, podcasts, and boards', 'violet') }}
+        {{ hub_tile('visual', 'movie', 'Visual narratives', 'Films, reels, and galleries', 'coral') }}
+    </div>
+
+    <div id="detail-container" class="detail-container hidden">
+        <button id="return-to-hub" class="button button-secondary back-link" type="button">Back to overview</button>
+        <div id="cat-hero" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title" style="--accent:var(--color-coral)">The Narrative</h2>
+            <p class="bio">{{ info.bio | safe }}</p>
+            <div class="hero-actions">
+                <a class="button button-coral" href="{{ info.instagram }}" target="_blank" rel="noopener">Instagram Profile</a>
+                <a class="button button-secondary" href="mailto:{{ info.email }}">Email Arpit</a>
+            </div>
+        </div>
+        <div id="cat-books" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title" style="--accent:var(--color-amber)">Literary Works</h2>
+            <div class="card-grid">
+                {% for book in books %}
+                <a class="data-card" href="{{ book.url }}" target="_blank" rel="noopener">
+                    <div class="meta"><span>Book</span><span>[VIEW]</span></div>
+                    <h3>{{ book.title }}</h3>
+                    <p>{{ book.desc }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div id="cat-blogs" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title" style="--accent:var(--color-coral)">Blogspots & Journals</h2>
+            <div class="card-grid">
+                {% for blog in blogs %}
+                <a class="data-card" href="{{ blog.url }}" target="_blank" rel="noopener">
+                    <div class="meta"><span>{{ blog.category }}</span><span>[READ]</span></div>
+                    <h3>{{ blog.title }}</h3>
+                    <p>{{ blog.desc }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div id="cat-links" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title" style="--accent:var(--color-violet)">Creative Outlets</h2>
+            <div class="card-grid">
+                {% for link in creative_links %}
+                <a class="data-card" href="{{ link.url }}" target="_blank" rel="noopener">
+                    <div class="meta"><span>{{ link.platform }}</span><span>[OPEN]</span></div>
+                    <p>{{ link.desc }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div id="cat-visual" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title" style="--accent:var(--color-coral)">Visual Narratives</h2>
+            <div style="margin-bottom:42px">
+                <div class="eyebrow" style="color:var(--color-coral);margin-bottom:17px">Featured Works</div>
+                <div id="featured-works-scroll" class="media-row">
+                    {% set featured = [('a9G5emqiZNg','SolarPanelAd.mp4','A story-driven AI ad for solar panels.',false),('W5I6H3Uk-cg','Cinematic Story','A cinematic story video produced at Saspo World Technologies.',false),('sD0SmWF4YZY','Center Fruit Ad Recreation','A recreation of a classic advertisement.',false),('UgT541i97XI','The Cursed Film Roll','A time-loop concept short film.',false),('dRmk7tBQ898','ANCAR Promotional Ad','A promotional ad for a car-selling company.',true)] %}
+                    {% for video_id,title,desc,vertical in featured %}
+                    <article class="media-card {% if vertical %}vertical{% endif %}">
+                        {{ youtube_facade(video_id,title,vertical) }}
+                        <div class="media-caption">
+                            <h3>{{ title }}</h3>
+                            <p>{{ desc }}</p>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+            <div style="margin-bottom:42px">
+                <div class="eyebrow" style="color:var(--color-muted);margin-bottom:17px">Landscape Directorials</div>
+                <div class="media-row">
+                    {% for url in landscape_works %}{{ landscape_facade(url.split('/embed/')[1]) }}{% endfor %}
+                </div>
+            </div>
+            <div>
+                <div class="eyebrow" style="color:var(--color-muted);margin-bottom:17px">Portrait Aesthetics</div>
+                <div class="media-row">
+                    {% for portrait in portrait_works %}{{ instagram_facade(portrait) }}{% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/page.js', v='2.4.2') }}" defer></script>
+<script src="{{ url_for('static', filename='js/creative.js', v='2.4.2') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}{{ info.name }} | Experience{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --accent: #ff4500;
+        --ice-blue: #a0bce0;
+        --font-head: 'Outfit', sans-serif;
+    }
+
+    /* Fixed cinematic background */
+    #cinematic-bg {
+        position: fixed; inset: 0; z-index: 0;
+        background: url("{{ url_for('static', filename='exp_upscaled.png') }}") no-repeat center center / cover;
+        opacity: 0.35; pointer-events: none;
+    }
+    #cinematic-scrim {
+        position: fixed; inset: 0; z-index: 1;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.9) 100%);
+        pointer-events: none;
+    }
+
+    /* Page layout */
+    .exp-hero {
+        position: relative; z-index: 10;
+        text-align: center; margin-bottom: 80px; padding-top: 40px;
+    }
+    .exp-eyebrow {
+        font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);
+        text-transform: uppercase; letter-spacing: 4px; margin-bottom: 12px;
+    }
+    .exp-title {
+        font-family: var(--font-head); font-size: clamp(3rem, 7vw, 5.5rem);
+        font-weight: 900; color: #fff; text-transform: uppercase; font-style: italic;
+        letter-spacing: -2px; margin: 0;
+        text-shadow: 0 0 30px rgba(255,69,0,0.4);
+    }
+
+    /* Timeline */
+    .timeline {
+        position: relative; z-index: 10;
+        max-width: 900px; margin: 0 auto;
+    }
+    .timeline::before {
+        content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+        width: 2px; background: linear-gradient(to bottom, var(--accent), transparent);
+        transform: translateX(-50%);
+    }
+
+    .tl-item {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        width: 100%; margin-bottom: 60px; position: relative;
+    }
+    .tl-item:nth-child(even) { flex-direction: row-reverse; }
+
+    .tl-card-wrap { width: 45%; }
+    .tl-dot {
+        position: absolute; left: 50%; top: 20px;
+        width: 16px; height: 16px; background: #fff; border: 3px solid var(--accent);
+        border-radius: 50%; transform: translateX(-50%); z-index: 2;
+        box-shadow: 0 0 15px var(--accent);
+    }
+
+    .exp-card {
+        background: rgba(10,10,10,0.7); backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,69,0,0.2); border-radius: 16px;
+        padding: 30px; transition: 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+    .exp-card:hover {
+        border-color: var(--accent); transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(255,69,0,0.1);
+    }
+
+    .exp-date {
+        font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
+        text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+    }
+    .exp-role {
+        font-family: var(--font-head); font-size: 1.4rem; font-weight: 800;
+        color: #fff; margin-bottom: 6px; text-transform: uppercase;
+    }
+    .exp-entity {
+        font-size: 0.9rem; color: var(--ice-blue); margin-bottom: 20px;
+    }
+    .exp-entity a { color: inherit; border-bottom: 1px solid rgba(160,188,224,0.3); }
+
+    .exp-body {
+        font-size: 0.95rem; color: #ccc; line-height: 1.7;
+    }
+    .exp-body strong { color: #fff; }
+
+    @media (max-width: 768px) {
+        .timeline::before { left: 20px; }
+        .tl-item { flex-direction: row !important; margin-bottom: 40px; }
+        .tl-card-wrap { width: calc(100% - 50px); margin-left: 50px; }
+        .tl-dot { left: 20px; }
+    }
+
+    /* Cinematic Footer Overrides */
+    footer {
+        background: rgba(5, 5, 5, 0.8) !important;
+        border-top: 1px solid rgba(255, 69, 0, 0.3) !important;
+        position: relative;
+        z-index: 10;
+        backdrop-filter: blur(15px);
+    }
+    .footer-wordmark {
+        background: linear-gradient(to right, transparent, rgba(255,69,0,0.05), transparent) !important;
+        border-top: 1px solid rgba(255,69,0,0.1) !important;
+        border-bottom: 1px solid rgba(255,69,0,0.1) !important;
+    }
+    .footer-wordmark-text {
+        color: #fff;
+        opacity: 0.6;
+        font-style: italic;
+    }
+    .marquee-track:hover .footer-wordmark-text {
+        color: var(--accent);
+        opacity: 1;
+        text-shadow: 0 0 30px rgba(255,69,0,0.5);
+    }
+    .footer-cta-headline {
+        color: #fff;
+        text-shadow: 0 0 15px rgba(255,69,0,0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="cinematic-bg"></div>
+<div id="cinematic-scrim"></div>
+
+<div class="exp-hero">
+    <p class="exp-eyebrow">// Career Velocity</p>
+    <h1 class="exp-title">Experience</h1>
+</div>
+
+<div class="timeline">
+    {% for exp in timeline %}
+    <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card-wrap">
+            <div class="exp-card">
+                <div class="exp-date">{{ exp.dates }}</div>
+                <h3 class="exp-role">{{ exp.title }}</h3>
+                <div class="exp-entity">{{ exp.entity | safe }}</div>
+                <div class="exp-body">{{ exp.details | safe }}</div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

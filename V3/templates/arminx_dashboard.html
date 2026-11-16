@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container terminal-page">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow" style="color:var(--color-mint)">Authenticated Workspace</div>
+            <h1 class="section-title">ARMINX Dashboard.</h1>
+        </div>
+        <div class="hero-actions">
+            <a class="button button-secondary" href="/arminx/export/csv">Export Analytics CSV</a>
+            <a class="button button-secondary" href="/arminx/logout">Terminate Session</a>
+        </div>
+    </div>
+    <div class="dashboard-grid">
+        <div>
+            <div class="metric-grid" style="margin-bottom:16px">
+                <div class="metric">
+                    <div class="metric-label">Total Views</div>
+                    <div class="metric-value">{{ analytics | length }}</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Top Country</div>
+                    <div class="metric-value" id="top-country">N/A</div>
+                </div>
+            </div>
+            <div class="chart-card" style="margin-bottom:16px">
+                <h3>Traffic over the last 7 days</h3>
+                <div style="height:210px"><canvas id="trafficChart" aria-label="Traffic over the last 7 days" role="img"></canvas></div>
+            </div>
+            <div class="card-grid two" style="margin-bottom:16px">
+                <div class="chart-card">
+                    <h3>Top paths</h3>
+                    <div style="height:220px"><canvas id="pathsChart" aria-label="Top paths" role="img"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Top countries</h3>
+                    <div style="height:220px"><canvas id="countriesChart" aria-label="Top countries" role="img"></canvas></div>
+                </div>
+            </div>
+            <div class="card-grid" style="margin-bottom:16px">
+                <div class="chart-card">
+                    <h3>Devices</h3>
+                    <div style="height:230px"><canvas id="devicesChart" aria-label="Devices" role="img"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Operating systems</h3>
+                    <div style="height:230px"><canvas id="osChart" aria-label="Operating systems" role="img"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Browsers</h3>
+                    <div style="height:230px"><canvas id="browserChart" aria-label="Browsers" role="img"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Bots and crawlers</h3>
+                    <div style="height:230px"><canvas id="botChart" aria-label="Bots and crawlers" role="img"></canvas></div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="terminal-box" style="margin-bottom:16px">
+                <div class="terminal-top">
+                    <span>arminx_console_v2</span>
+                    <span>ONLINE</span>
+                </div>
+                <div id="terminal-output" class="terminal-content">
+                    <div>ARMINX HYBRID TERMINAL v2.0</div>
+                    <div style="opacity:.65;margin-bottom:16px">Type 'help' to see available commands.</div>
+                </div>
+                <div class="terminal-content" style="padding-top:0;display:flex;gap:10px">
+                    <label for="terminal-input">&gt;</label>
+                    <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+                </div>
+            </div>
+            <div class="file-card">
+                <h3>File operations / Max 4 MB</h3>
+                <form action="/arminx/upload" method="POST" enctype="multipart/form-data" style="display:flex;gap:8px">
+                    <input class="form-control" type="file" name="file" id="file-upload">
+                    <button class="button button-primary" type="submit">Upload</button>
+                </form>
+                <div id="ui-file-list">
+                    {% for file in files %}
+                    <div class="file-row" id="file-item-{{ loop.index }}" data-filename="{{ file.name }}">
+                        <span>
+                            <strong>{{ file.name }}</strong>
+                            <small style="display:block;color:var(--color-muted)">{{ (file.size / 1024)|round(1) }} KB / {{ file.date }}</small>
+                        </span>
+                        <span class="file-actions">
+                            <a class="icon-button" href="/arminx/download/{{ file.name }}" aria-label="Download {{ file.name }}">GET</a>
+                            <button class="icon-button" type="button" data-delete-file="{{ file.name }}" data-target="file-item-{{ loop.index }}" aria-label="Delete {{ file.name }}">DEL</button>
+                        </span>
+                    </div>
+                    {% else %}
+                    <p class="section-note" style="font-size:.8rem">No files uploaded.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script type="application/json" id="arminx-data">{{ {'analytics': analytics, 'files': files} | tojson }}</script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js', v='2.4.2') }}"></script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/arminx.js', v='2.4.2') }}" defer></script>{% endblock %}

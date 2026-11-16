@@ -1,0 +1,10 @@
+*.pyc
+__pycache__/
+.env
+.env.*
+thakol.json
+whoami_ips.txt
+uploads/*
+!uploads/.gitkeep
+log.txt
+*.log

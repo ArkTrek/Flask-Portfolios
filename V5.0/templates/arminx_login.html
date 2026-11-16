@@ -1,0 +1,690 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="arminx-matrix-intro" class="arminx-matrix-intro" role="status" aria-label="Initializing ARMINX">
+    <canvas aria-hidden="true"></canvas>
+    <div class="arminx-matrix-intro__label">ARMINX<br><span>INITIALIZING PORTFOLIO SYSTEM</span></div>
+</div>
+
+<div class="fixed inset-0 min-h-screen bg-[#040406] text-white font-code text-sm md:text-base flex flex-col p-4 md:p-8 z-[100] overflow-hidden select-none" id="terminal-container">
+
+    <!-- Scanline and ambient grid -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#22C55E]/[0.02] to-transparent h-full w-full pointer-events-none"
+        style="animation: scanline 6s linear infinite; opacity: 0.4;"></div>
+
+    <!-- Retro CRT Curved Shadow Vignette -->
+    <div class="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(0,0,0,0.85)] z-20"></div>
+
+    <div class="relative z-30 w-full h-full flex flex-col max-w-5xl mx-auto border border-border-bright rounded-xl bg-void-card/90 backdrop-blur-2xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)]">
+
+        <!-- Terminal Window Titlebar with Controls -->
+        <div class="h-12 border-b border-border-subtle bg-black/60 px-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-signal-red inline-block cursor-pointer hover:opacity-80" onclick="window.location.href='/'" title="Exit to Home"></span>
+                <span class="w-3 h-3 rounded-full bg-signal-amber inline-block cursor-pointer hover:opacity-80" onclick="document.getElementById('terminal-output').innerHTML=''" title="Clear"></span>
+                <span class="w-3 h-3 rounded-full bg-signal-green inline-block"></span>
+                <span class="font-code text-xs text-white/50 ml-3 tracking-widest uppercase flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-signal-green">terminal</span>
+                    ARMINX TERMINAL // ARPIT RAMESAN
+                </span>
+            </div>
+
+            <!-- Header Quick Actions -->
+            <div class="flex items-center gap-4 text-xs font-code">
+                <span class="text-white/40 hidden sm:inline">TYPE <span class="text-signal-green font-bold">'help'</span> FOR COMMANDS</span>
+                <a href="/" class="text-white/50 hover:text-white border border-border-subtle px-3 py-1 rounded text-[11px] transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-xs">home</span> EXIT ROOT
+                </a>
+            </div>
+        </div>
+
+        <!-- Always-visible command palette; buttons prefill rather than auto-run commands. -->
+        <section id="terminal-command-menu" aria-label="ARMINX command menu" class="shrink-0 px-3 md:px-6 py-2 border-b border-signal-green/20 bg-black/25">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-code text-[9px] tracking-widest text-signal-green/70 uppercase mr-1">Commands</span>
+                <button type="button" data-terminal-command="help" title="Show all available commands" class="term-command">help</button>
+                <button type="button" data-terminal-command="agent " title="Ask ARMINX a question, then press Enter" class="term-command">agent [msg]</button>
+                <button type="button" data-terminal-command="search " title="Search current public web information, then press Enter" class="term-command">search [query]</button>
+                <button type="button" data-terminal-command="about" title="Arpit's background and role" class="term-command">about</button>
+                <button type="button" data-terminal-command="skills" title="Skills and technology stack" class="term-command">skills</button>
+                <button type="button" data-terminal-command="projects" title="Selected projects" class="term-command">projects</button>
+                <button type="button" data-terminal-command="apps" title="Deployed web apps" class="term-command">apps</button>
+                <button type="button" data-terminal-command="books" title="Published books" class="term-command">books</button>
+                <button type="button" data-terminal-command="whoami" title="Show visitor network identity" class="term-command">whoami</button>
+                <button type="button" data-terminal-command="ping " title="Enter a host after ping" class="term-command">ping [host]</button>
+                <button type="button" data-terminal-command="matrix" title="Start the matrix animation; press Ctrl+C to stop" class="term-command">matrix</button>
+                <button type="button" data-terminal-command="quote" title="Print a quote" class="term-command">quote</button>
+                <button type="button" data-terminal-command="joke" title="Print a developer joke" class="term-command">joke</button>
+                <button type="button" data-terminal-command="clear" title="Clear terminal output" class="term-command">clear</button>
+                <button type="button" data-terminal-command="sudo" title="Playful privilege response" class="term-command">sudo</button>
+                <button type="button" data-terminal-command="home" title="Return to the portfolio" class="term-command">home</button>
+            </div>
+            <p class="mt-1 font-code text-[9px] leading-relaxed text-white/45">Click a command to prefill it, then press Enter. Search sends the query to Bing. Or ask ARMINX naturally—no command prefix needed. Try: <button type="button" data-terminal-command="agent Tell me about Arpit's AI projects" class="text-signal-green underline underline-offset-2 hover:text-white">agent Tell me about Arpit’s AI projects</button></p>
+        </section>
+
+        <!-- Terminal Interactive Output Log Area -->
+        <div id="terminal-output" class="flex-1 overflow-y-auto whitespace-pre-wrap break-words p-6 space-y-3 font-code text-xs md:text-sm custom-term-scroll">
+            
+            <!-- ASCII Art Banner & Welcome Message -->
+            <div class="text-signal-green/90 leading-tight select-none">
+█████╗ ██████╗ ███╗   ███╗██╗███╗   ██╗██╗  ██╗
+██╔══██╗██╔══██╗████╗ ████║██║████╗  ██║╚██╗██╔╝
+███████║██████╔╝██╔████╔██║██║██╔██╗ ██║ ╚███╔╝ 
+██╔══██║██╔══██╗██║╚██╔╝██║██║██║╚██╗██║ ██╔██╗ 
+██║  ██║██║  ██║██║ ╚═╝ ██║██║██║ ╚████║██╔╝ ██╗
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝
+            </div>
+
+            <div class="text-white/70 border-l-2 border-signal-green pl-3 py-1 text-xs md:text-sm">
+                ARMINX &bull; ARPIT RAMESAN'S AI REPRESENTATIVE &amp; DIGITAL BUTLER
+                <br><span class="text-white/40">At your service. I can guide you through Arpit's projects, experience, and creative work. Ask me naturally, or type <span class="text-signal-green font-bold">'help'</span> for commands.</span>
+            </div>
+
+            {% if error %}
+            <div class="text-signal-red font-bold bg-signal-red/10 border border-signal-red/30 p-3 rounded">
+                [ACCESS DENIED] {{ error }}
+            </div>
+            {% endif %}
+
+        </div>
+
+        <!-- Interactive Input Line -->
+        <div class="p-4 border-t border-border-subtle bg-black/40 flex items-center gap-2">
+            <span id="prompt-text" class="text-signal-green font-bold text-sm tracking-wider select-none">arpit@arminx:~$</span>
+            <input type="text" id="terminal-input"
+                class="flex-1 bg-transparent border-none outline-none text-white font-code text-sm md:text-base focus:ring-0 focus:outline-none p-0 m-0 caret-signal-green"
+                autocomplete="off" autofocus spellcheck="false" placeholder="type a command...">
+            <span class="text-[10px] text-white/30 tracking-widest hidden sm:inline">[ENTER]</span>
+        </div>
+
+    </div>
+
+    <!-- Hidden form for actual login -->
+    <form id="login-form" method="POST" action="/arminx" class="hidden">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="username" id="hidden-username">
+        <input type="hidden" name="password" id="hidden-password">
+    </form>
+</div>
+
+<style>
+    .term-command {
+        display:inline-flex; align-items:center; min-height:26px; padding:3px 8px;
+        border:1px solid rgba(34,197,94,.22); border-radius:5px;
+        background:rgba(34,197,94,.045); color:rgba(255,255,255,.78);
+        font:600 10px/1.2 'JetBrains Mono',monospace; cursor:pointer;
+        transition:background .16s ease,border-color .16s ease,color .16s ease;
+    }
+    .term-command:hover,.term-command:focus-visible { background:rgba(34,197,94,.16);border-color:#22C55E;color:#fff;outline:none; }
+    .term-command--auth { color:#fbbf24;border-color:rgba(251,191,36,.3); }
+    .custom-term-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-term-scroll::-webkit-scrollbar-track { background: #040406; }
+    .custom-term-scroll::-webkit-scrollbar-thumb { background: rgba(34, 197, 94, 0.3); border-radius: 3px; }
+    .custom-term-scroll::-webkit-scrollbar-thumb:hover { background: #22C55E; }
+
+    @keyframes scanline {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(1000%); }
+    }
+
+    /* ── Matrix Rain Loading Animation ── */
+    .arminx-matrix-intro {
+        position: fixed; inset: 0; z-index: 999999; display: grid; place-items: center;
+        overflow: hidden; background: #020602; opacity: 1; transition: opacity 420ms ease;
+    }
+    .arminx-matrix-intro.is-leaving { opacity: 0; pointer-events: none; }
+    .arminx-matrix-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .arminx-matrix-intro__label {
+        position: relative; z-index: 1; padding: 12px 16px; border: 1px solid rgba(34,197,94,.35);
+        border-radius: 6px; background: rgba(0,8,2,.78); color: #86efac;
+        font: 700 11px/1.6 'JetBrains Mono', monospace; letter-spacing: .2em;
+        text-align: center; text-shadow: 0 0 14px rgba(34,197,94,.5);
+    }
+    .arminx-matrix-intro__label span { color: rgba(134,239,172,.68); font-size: 8px; }
+    .matrix-rain-loader {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: max-content;
+        max-width: 100%;
+        padding: 8px 12px;
+        margin: 4px 0;
+        border: 1px solid rgba(34, 197, 94, 0.28);
+        border-radius: 7px;
+        background: rgba(0, 12, 4, 0.78);
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .matrix-rain-canvas {
+        display: block;
+        width: 132px;
+        height: 42px;
+        max-width: 42vw;
+    }
+    .matrix-rain-label {
+        color: rgba(74, 222, 128, 0.86);
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+        .matrix-rain-loader { gap: 8px; padding: 7px 9px; }
+        .matrix-rain-canvas { width: 94px; height: 36px; }
+        .matrix-rain-label { font-size: 8px; letter-spacing: 0.08em; }
+    }
+    @keyframes typeChar {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+    .typewriter-char { animation: typeChar 0.015s ease forwards; }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const output = document.getElementById('terminal-output');
+        const input = document.getElementById('terminal-input');
+        const promptText = document.getElementById('prompt-text');
+        const hiddenUsername = document.getElementById('hidden-username');
+        const hiddenPassword = document.getElementById('hidden-password');
+        const loginForm = document.getElementById('login-form');
+        const container = document.getElementById('terminal-container');
+        function printLine(text, colorClass = "text-white/80") {
+            const div = document.createElement('div');
+            div.className = colorClass;
+            div.innerHTML = text;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function printTypewriter(text, colorClass = "text-white/90", onComplete = null) {
+            const div = document.createElement('div');
+            div.className = colorClass + " min-h-[1.2em]";
+            output.appendChild(div);
+            let i = 0;
+            const value = String(text || '');
+            const speed = value.length > 300 ? 6 : 12;
+            function type() {
+                if (i < value.length) {
+                    div.textContent += value[i++];
+                    output.scrollTop = output.scrollHeight;
+                    window.setTimeout(type, speed);
+                } else if (typeof onComplete === 'function') {
+                    onComplete();
+                }
+            }
+            type();
+        }
+
+        function printSources(sources, retrievedAt = '') {
+            if (!Array.isArray(sources) || !sources.length) return;
+            const wrapper = document.createElement('div');
+            wrapper.className = 'mt-2 border-l-2 border-signal-green/40 pl-3 text-[10px]';
+            const heading = document.createElement('div');
+            heading.className = 'text-white/45 uppercase tracking-widest';
+            heading.textContent = `Sources${retrievedAt ? ` - searched ${retrievedAt}` : ''}`;
+            wrapper.appendChild(heading);
+            sources.slice(0, 5).forEach((source, index) => {
+                try {
+                    const url = new URL(source.url);
+                    if (!['http:', 'https:'].includes(url.protocol)) return;
+                    const link = document.createElement('a');
+                    link.href = url.href;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = `[${index + 1}] ${String(source.title || url.hostname).slice(0, 180)} - ${url.hostname}`;
+                    link.className = 'block py-0.5 text-signal-green/80 hover:text-white hover:underline';
+                    wrapper.appendChild(link);
+                } catch (_) { /* Ignore malformed source URLs. */ }
+            });
+            if (wrapper.children.length > 1) output.appendChild(wrapper);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function printSearchMeta(data) {
+            if (!data || !data.search_attempted) return;
+            if (Array.isArray(data.sources) && data.sources.length) {
+                printSources(data.sources, data.search_retrieved_at);
+            } else {
+                const note = document.createElement('div');
+                note.className = 'mt-2 text-[10px] text-signal-amber';
+                note.textContent = data.search_error || 'No public search results were available for this query.';
+                output.appendChild(note);
+                output.scrollTop = output.scrollHeight;
+            }
+        }
+
+        function chatFailureMessage(error) {
+            if (!navigator.onLine) return 'You appear to be offline. Reconnect and retry your message.';
+            if (error instanceof TypeError || error?.name === 'AbortError') {
+                const appName = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'the local Flask app' : 'the ARMINX service';
+                return `Cannot reach ${appName}. Check that it is running and retry.`;
+            }
+            return `ARMINX request failed: ${error?.message || 'unknown error'}`;
+        }
+
+        const entryOverlay = document.getElementById('arminx-matrix-intro');
+        if (entryOverlay) {
+            const stopIntroRain = startMatrixRain(entryOverlay.querySelector('canvas'));
+            window.setTimeout(() => {
+                entryOverlay.classList.add('is-leaving');
+                window.setTimeout(() => { stopIntroRain(); entryOverlay.remove(); }, 450);
+            }, 720);
+        }
+
+        let state = 0; // 0: command mode, 1: username prompt, 2: password prompt
+        let matrixInterval = null;
+
+        function startMatrixRain(canvas) {
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return () => {};
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const rect = canvas.getBoundingClientRect();
+            const width = Math.max(1, Math.floor(rect.width * dpr));
+            const height = Math.max(1, Math.floor(rect.height * dpr));
+            canvas.width = width;
+            canvas.height = height;
+            const fontSize = Math.max(9, Math.floor(12 * dpr));
+            const columns = Math.max(1, Math.floor(width / fontSize));
+            const drops = Array.from({ length: columns }, () => Math.random() * (height / fontSize));
+            const glyphs = '\u30A2\u30AB\u30B5\u30BF\u30CA\u30CF\u30DE\u30E4\u30E9\u30EF0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            ctx.font = `${fontSize}px monospace`;
+            const timer = window.setInterval(() => {
+                ctx.fillStyle = 'rgba(0, 8, 2, 0.16)';
+                ctx.fillRect(0, 0, width, height);
+                for (let col = 0; col < drops.length; col++) {
+                    const x = col * fontSize;
+                    const y = drops[col] * fontSize;
+                    const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+                    ctx.fillStyle = Math.random() > 0.9 ? '#d7ffe2' : '#22c55e';
+                    ctx.fillText(glyph, x, y);
+                    if (y > height && Math.random() > 0.965) drops[col] = 0;
+                    else drops[col] += 0.55 + Math.random() * 0.45;
+                }
+            }, 55);
+            return () => window.clearInterval(timer);
+        }
+
+        function showMatrixRainLoader() {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'matrix-rain-loader';
+            wrapper.setAttribute('role', 'status');
+            wrapper.setAttribute('aria-label', 'ARMINX is processing your request');
+            const canvas = document.createElement('canvas');
+            canvas.className = 'matrix-rain-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            const label = document.createElement('span');
+            label.className = 'matrix-rain-label';
+            label.textContent = 'MATRIX RAIN // PROCESSING';
+            wrapper.append(canvas, label);
+            output.appendChild(wrapper);
+            output.scrollTop = output.scrollHeight;
+            wrapper.stopMatrixRain = startMatrixRain(canvas);
+            return wrapper;
+        }
+
+        function removeMatrixRainLoader(loader) {
+            if (!loader) return;
+            if (typeof loader.stopMatrixRain === 'function') loader.stopMatrixRain();
+            loader.remove();
+        }
+
+        // Ctrl+C cancellation handler
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey && (e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'x')) || (e.key.toLowerCase() === 'c' && matrixInterval)) {
+                if (matrixInterval) {
+                    clearInterval(matrixInterval);
+                    matrixInterval = null;
+                    printLine("^C [MATRIX TERMINATED]", "text-signal-red font-bold");
+                    printLine("System restored to interactive console.", "text-signal-green");
+                    input.disabled = false;
+                    setTimeout(() => input.focus(), 10);
+                } else if (state !== 0) {
+                    state = 0;
+                    input.type = "text";
+                    promptText.innerText = "arpit@arminx:~$";
+                    promptText.className = "text-signal-green font-bold text-sm tracking-wider select-none";
+                    printLine("^C [AUTH ABORTED]", "text-signal-red");
+                    input.value = "";
+                }
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const val = input.value.trim();
+
+                if (state === 0) {
+                    const cmdArgs = val.split(/\s+/);
+                    const cmd = cmdArgs[0].toLowerCase().trim();
+
+                    // Keep the private login trigger out of the visible transcript.
+                    if (cmd !== 'tron') {
+                        const echo = document.createElement('div');
+                        echo.className = 'text-white';
+                        const prefix = document.createElement('span');
+                        prefix.className = 'text-signal-green font-bold';
+                        prefix.textContent = 'arpit@arminx:~$';
+                        echo.append(prefix, document.createTextNode(` ${val}`));
+                        output.appendChild(echo);
+                        output.scrollTop = output.scrollHeight;
+                    }
+
+                    if (cmd === 'tron') {
+                        printLine('=========================================', 'text-signal-red');
+                        printLine('AUTHENTICATION PROTOCOL INITIATED.', 'text-signal-red font-bold');
+                        printLine('ENTER AUTHORIZED OPERATOR CREDENTIALS:', 'text-white/70');
+                        printLine('=========================================', 'text-signal-red');
+                        promptText.innerText = "USERNAME: ";
+                        promptText.className = "text-signal-amber font-bold text-sm select-none";
+                        state = 1;
+                    } 
+                    else if (cmd === 'help') {
+                        printLine("<span class='text-signal-green font-bold'>AVAILABLE COMMANDS:</span>");
+                        printLine("  <span class='text-signal-green font-bold'>agent [msg]</span>  - Ask ARMINX in natural language (prefix optional)");
+                        printLine("  <span class='text-signal-green'>search [query]</span> - Search public web sources and summarize with citations");
+                        printLine("  <span class='text-signal-green'>whoami</span>      - Display current network IP and telemetry");
+                        printLine("  <span class='text-signal-green'>about</span>       - Print Arpit Ramesan's background & roles");
+                        printLine("  <span class='text-signal-green'>skills</span>      - List core engineering and AI arsenal");
+                        printLine("  <span class='text-signal-green'>projects</span>    - Display flagship research repositories");
+                        printLine("  <span class='text-signal-green'>apps</span>        - List all 7 live deployed web platforms");
+                        printLine("  <span class='text-signal-green'>books</span>       - Show published literary works on Amazon");
+                        printLine("  <span class='text-signal-green'>ping [host]</span> - Test latency to host (default: 127.0.0.1)");
+                        printLine("  <span class='text-signal-green'>matrix</span>      - Stream live matrix code construct (Ctrl+C to stop)");
+                        printLine("  <span class='text-signal-green'>quote</span>       - Print engineering or philosophical quote");
+                        printLine("  <span class='text-signal-green'>joke</span>        - Fetch randomized developer humor");
+                        printLine("  <span class='text-signal-green'>clear / cls</span> - Clear terminal buffer");
+                        printLine("  <span class='text-signal-green'>sudo</span>        - Request elevated root privileges");
+                        printLine("  <span class='text-signal-green'>home / exit</span> - Exit terminal and return to homepage");
+                    }
+                    else if (cmd === 'search' && cmdArgs.length < 2) {
+                        printLine("Usage: search [your query] — ARMINX will look up public sources and cite them.", "text-signal-amber");
+                    }
+                    else if (cmd === 'whoami') {
+                        printLine("Fetching identity protocols from whoami service...");
+                        input.disabled = true;
+                        fetch('/arminx/api/whoami')
+                            .then(async res => {
+                                let payload = {};
+                                try { payload = await res.json(); } catch (_) {}
+                                if (!res.ok) {
+                                    throw new Error(payload.error || `ARMINX server returned HTTP ${res.status}.`);
+                                }
+                                return payload;
+                            })
+                            .then(data => {
+                                if (data.ip) {
+                                    printLine(`[NETWORK IDENTITY] IPv4: <strong class='text-signal-green'>${data.ip}</strong>`, "text-white");
+                                    printLine(`[STATUS] Telemetry recorded in visitors log.`, "text-white/40 text-xs");
+                                } else {
+                                    printLine(`[GUEST OPERATOR] User ID: arpit_guest_${Math.floor(1000 + Math.random() * 9000)}`, "text-signal-amber");
+                                }
+                                input.disabled = false;
+                                setTimeout(() => input.focus(), 10);
+                            })
+                            .catch(() => {
+                                printLine(`[GUEST OPERATOR] Identity: arpit_guest_${Math.floor(1000 + Math.random() * 9000)}`, "text-signal-amber");
+                                input.disabled = false;
+                                setTimeout(() => input.focus(), 10);
+                            });
+                    }
+                    else if (cmd === 'about') {
+                        printLine("<span class='text-signal-green font-bold'>ARPIT RAMESAN</span> &bull; AI Developer & Systems Engineer", "text-white");
+                        printLine("Location : Thalassery, Kerala, India");
+                        printLine("Company  : AdGram, Edappally (AI Developer)");
+                        printLine("Degree   : B.Tech in Computer Science & Engineering (80.08%)");
+                        printLine("Summary  : Operating at the intersection of Neuro-Symbolic AI, machine learning deployments, and digital world-building.");
+                    }
+                    else if (cmd === 'skills') {
+                        printLine("<span class='text-signal-green font-bold'>ENGINEERING ARSENAL:</span>");
+                        printLine("  Core Arsenal : Python, Flask, FastAPI, Tailwind CSS, Node.js");
+                        printLine("  AI Engine    : Ollama, Hugging Face, NVIDIA NIM, Whisper, Coqui TTS, RAG, Vector Stores");
+                        printLine("  Domains      : Machine Learning, Computer Vision, Edge AI, Generative Media, Agentic Systems");
+                    }
+                    else if (cmd === 'projects') {
+                        printLine("<span class='text-signal-green font-bold'>CORE REPOSITORIES:</span>");
+                        printLine("  [1] <strong class='text-signal-red'>Aura</strong>             - Deterministic neuro-symbolic retrieval framework");
+                        printLine("  [2] <strong class='text-signal-amber'>PortfolioLLM-RAG</strong> - SmolLM2-360M-Instruct fine-tuned with QLoRA");
+                        printLine("  [3] <strong class='text-white'>LeadSync AI</strong>      - Sales automation agent with LLM lead qualification");
+                        printLine("  [4] <strong class='text-white'>DocuQuery</strong>        - Document query engine with advanced RAG pipelines");
+                        printLine("  [5] <strong class='text-white'>Theyyam ML</strong>       - Hybrid CNN+RNN dance detection system (79% acc)");
+                        printLine("  [6] <strong class='text-white'>DDoS Defense</strong>     - WhatsApp DDoS blocking tool published in IJNRD");
+                    }
+                    else if (cmd === 'apps') {
+                        printLine("<span class='text-signal-green font-bold'>DEPLOYED WEB PLATFORMS:</span>");
+                        printLine("  • Geo Maps (Armaps) : https://armaps.pythonanywhere.com/");
+                        printLine("  • File Transfer     : https://pin3pin.pythonanywhere.com/");
+                        printLine("  • ScriptForge AI    : https://saspoworld.pythonanywhere.com/");
+                        printLine("  • AtlasForge AI     : https://aisitegen.pythonanywhere.com/");
+                        printLine("  • Wedding Hub       : https://dreamtie.pythonanywhere.com/");
+                        printLine("  • Studio Beyond     : https://studiobeyond.pythonanywhere.com/");
+                        printLine("  • Quotator          : https://quotator.pythonanywhere.com/");
+                    }
+                    else if (cmd === 'books') {
+                        printLine("<span class='text-signal-amber font-bold'>PUBLISHED BOOKS (AMAZON):</span>");
+                        printLine("  1. 'Worlds apart we are: Part-1' - Dark fantasy epic with protagonist Rae");
+                        printLine("  2. 'Words untold, Worlds unkown' - Reflective narrative on resilience and transformation");
+                        printLine("  3. 'A Paradoxic Mind'           - Visual poetic journey of ecstatic paradoxes");
+                    }
+                    else if (cmd === 'ping') {
+                        const host = cmdArgs[1] || '127.0.0.1';
+                        printLine(`Sending ICMP echo requests to ${host}...`);
+                        input.disabled = true;
+                        fetch(`/arminx/api/ping?host=${encodeURIComponent(host)}`)
+                            .then(async res => {
+                                if (!res.ok) {
+                                    const text = await res.text();
+                                    printLine(text, "text-signal-red");
+                                    input.disabled = false;
+                                    setTimeout(() => input.focus(), 10);
+                                    return;
+                                }
+                                const reader = res.body.getReader();
+                                const decoder = new TextDecoder();
+                                async function readChunk() {
+                                    const { done, value } = await reader.read();
+                                    if (done) {
+                                        input.disabled = false;
+                                        setTimeout(() => input.focus(), 10);
+                                        return;
+                                    }
+                                    const chunk = decoder.decode(value, { stream: true });
+                                    chunk.split('\n').forEach(line => {
+                                        if (line.trim() !== '') printLine(line, 'text-signal-green/90');
+                                    });
+                                    readChunk();
+                                }
+                                readChunk();
+                            })
+                            .catch(() => {
+                                printLine("Network ping timed out or failed.", "text-signal-red");
+                                input.disabled = false;
+                                setTimeout(() => input.focus(), 10);
+                            });
+                    }
+                    else if (cmd === 'matrix') {
+                        input.disabled = true;
+                        printLine("[MATRIX CONSTRUCT ACTIVE] Streaming bitstream... Press Ctrl+C to abort.", "text-signal-amber");
+                        matrixInterval = setInterval(() => {
+                            let str = "";
+                            for (let i = 0; i < 36; i++) {
+                                str += String.fromCharCode(33 + Math.random() * 94) + " ";
+                            }
+                            printLine(str, "text-signal-green opacity-60 text-xs");
+                        }, 50);
+                    }
+                    else if (cmd === 'quote') {
+                        const quotes = [
+                            "'Talk is cheap. Show me the code.' - Linus Torvalds",
+                            "'Any fool can write code that a computer can understand. Good programmers write code that humans can understand.' - Martin Fowler",
+                            "'Truth can only be found in one place: the code.' - Robert C. Martin",
+                            "'Intelligence is the ability to adapt to change.' - Stephen Hawking",
+                            "'The greatest hazard of all, losing one’s self, can occur very quietly in the world.' - Soren Kierkegaard"
+                        ];
+                        printLine(quotes[Math.floor(Math.random() * quotes.length)], "text-signal-amber italic");
+                    }
+                    else if (cmd === 'joke') {
+                        const jokes = [
+                            "Why do programmers prefer dark mode? Because light attracts bugs.",
+                            "There are 10 types of people: those who understand binary, and those who don't.",
+                            "A SQL query walks into a bar, sees two tables and asks: 'Can I join you?'",
+                            "Programming is 10% writing code and 90% understanding why it's not working.",
+                            "Hardware: the part of a computer you can kick. Software: the part you can only curse at."
+                        ];
+                        printLine(jokes[Math.floor(Math.random() * jokes.length)], "text-signal-green");
+                    }
+                    else if (cmd === 'sudo') {
+                        const trolls = [
+                            "[ERROR] Nice try. My firewalls are laughing at you.",
+                            "[ERROR] User is not in the sudoers file. This incident will be reported to Santa.",
+                            "[ERROR] Sudo privileges revoked due to excessive keyboard smashing.",
+                            "[ERROR] Initiating self-destruct sequence in 3... 2... 1... Just kidding.",
+                            "[ERROR] Access Denied. Have you tried asking nicely?"
+                        ];
+                        printLine(trolls[Math.floor(Math.random() * trolls.length)], "text-signal-red font-bold");
+                    }
+                    else if (cmd === 'clear' || cmd === 'cls') {
+                        output.innerHTML = "";
+                    }
+                    else if (cmd === 'home' || cmd === 'exit') {
+                        printLine("Disconnecting terminal session... Returning to Root.", "text-signal-amber");
+                        setTimeout(() => window.location.href = '/', 400);
+                    }
+                    else if (cmd === 'agent' || cmd === 'ask' || ['hi', 'hello', 'hey', 'who', 'what', 'how', 'why', 'can', 'tell'].includes(cmd) || val.endsWith('?')) {
+                        // Directly route to ARMINX Agentic AI Core
+                        const promptMsg = (cmd === 'agent' || cmd === 'ask') ? val.replace(/^(agent|ask)\s*/i, '').trim() : val;
+                        if (!promptMsg || promptMsg.toLowerCase() === 'status') {
+                            printLine("Querying ARMINX Agentic AI Cognitive Core...", "text-signal-amber");
+                            input.disabled = true;
+                            fetch('/arminx/api/agent/status')
+                                .then(async res => {
+                                let payload = {};
+                                try { payload = await res.json(); } catch (_) {}
+                                if (!res.ok) {
+                                    throw new Error(payload.error || `ARMINX server returned HTTP ${res.status}.`);
+                                }
+                                return payload;
+                            })
+                                .then(sData => {
+                                    printLine("<span class='text-signal-green font-bold'>--- ARMINX COGNITIVE ARCHITECTURE ---</span>");
+                                    printLine(`Status        : <strong class='text-signal-green'>ONLINE [${sData.status}]</strong>`);
+                                    printLine(`Creator       : ${sData.creator}`);
+                                    printLine(`Primary Model : ${sData.model}`);
+                                    printLine(`Active Memory : Continuous SQLite Store (${sData.insights_count} learned insights)`);
+                                    input.disabled = false;
+                                    setTimeout(() => input.focus(), 10);
+                                })
+                                .catch(() => {
+                                    printLine("Failed to reach agent status telemetry.", "text-signal-red");
+                                    input.disabled = false;
+                                    setTimeout(() => input.focus(), 10);
+                                });
+                        } else {
+                            // Show Matrix rain while ARMINX processes the request
+                            const orbsEl = showMatrixRainLoader();
+                            input.disabled = true;
+                            fetch('/arminx/api/chat', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ message: promptMsg })
+                            })
+                            .then(async res => {
+                                let payload = {};
+                                try { payload = await res.json(); } catch (_) {}
+                                if (!res.ok) {
+                                    throw new Error(payload.error || `ARMINX server returned HTTP ${res.status}.`);
+                                }
+                                return payload;
+                            })
+                            .then(agentData => {
+                                removeMatrixRainLoader(orbsEl);
+                                if (agentData.reply) {
+                                    printLine(`<span class="text-signal-green font-bold">ARMINX [${agentData.engine || 'NVIDIA NIM'} // ${agentData.model || 'Llama 3.2'}]:</span>`);
+                                    const cleanReply = agentData.reply
+                                        .replace(/\*\*(.*?)\*\*/g, '$1')
+                                        .replace(/`([^`]+)`/g, '$1');
+                                    printTypewriter(cleanReply, "text-white/90 pl-3 border-l-2 border-signal-green/60 my-1", () => printSearchMeta(agentData));
+                                } else {
+                                    printLine(`[ERROR] ${agentData.error || 'Agent core failed to respond.'}`, "text-signal-red");
+                                }
+                                input.disabled = false;
+                                setTimeout(() => input.focus(), 10);
+                            })
+                            .catch((error) => {
+                                removeMatrixRainLoader(orbsEl);
+                                printLine(chatFailureMessage(error), "text-signal-red");
+                                input.disabled = false;
+                                setTimeout(() => input.focus(), 10);
+                            });
+                        }
+                    }
+                    else if (val !== "") {
+                        // Fallback: If unknown command, query the AI agent instead of denying
+                        const orbsEl = showMatrixRainLoader();
+                        input.disabled = true;
+                        fetch('/arminx/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ message: val })
+                        })
+                        .then(async res => {
+                                let payload = {};
+                                try { payload = await res.json(); } catch (_) {}
+                                if (!res.ok) {
+                                    throw new Error(payload.error || `ARMINX server returned HTTP ${res.status}.`);
+                                }
+                                return payload;
+                            })
+                        .then(agentData => {
+                            removeMatrixRainLoader(orbsEl);
+                            if (agentData.reply) {
+                                printLine(`<span class="text-signal-green font-bold">ARMINX [${agentData.engine || 'NVIDIA NIM'}]:</span>`);
+                                const cleanReply = agentData.reply
+                                    .replace(/\*\*(.*?)\*\*/g, '$1')
+                                    .replace(/`([^`]+)`/g, '$1');
+                                printTypewriter(cleanReply, "text-white/90 pl-3 border-l-2 border-signal-green/60 my-1", () => printSearchMeta(agentData));
+                            } else {
+                                printLine(`Command not recognized: '${val}'. Type 'help' for available commands.`, 'text-signal-red');
+                            }
+                            input.disabled = false;
+                            setTimeout(() => input.focus(), 10);
+                        })
+                        .catch((error) => {
+                            removeMatrixRainLoader(orbsEl);
+                            printLine(chatFailureMessage(error), 'text-signal-red');
+                            input.disabled = false;
+                            setTimeout(() => input.focus(), 10);
+                        });
+                    }
+
+                    input.value = "";
+                }
+                else if (state === 1) {
+                    printLine(`USERNAME: ${val}`, "text-white");
+                    if (val !== "") {
+                        hiddenUsername.value = val;
+                        printLine('PASSKEY REQUIRED:', 'text-signal-amber');
+                        promptText.innerText = "PASSKEY: ";
+                        promptText.className = "text-signal-red font-bold text-sm select-none";
+                        input.type = "password";
+                        state = 2;
+                    } else {
+                        printLine('Identity cannot be blank.', 'text-signal-red');
+                    }
+                    input.value = "";
+                }
+                else if (state === 2) {
+                    printLine(`PASSKEY: ${'•'.repeat(val.length)}`, "text-white/60");
+                    if (val !== "") {
+                        hiddenPassword.value = val;
+                        printLine('VERIFYING CRYPTOGRAPHIC TOKEN...', 'text-signal-green font-bold animate-pulse');
+                        input.disabled = true;
+                        loginForm.submit();
+                    } else {
+                        printLine('Passkey cannot be blank.', 'text-signal-red');
+                    }
+                    input.value = "";
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

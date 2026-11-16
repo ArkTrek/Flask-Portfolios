@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "macros.html" import hub_tile, app_card, project_card, pub_card, service_card, bundle_card %}
+
+{% block loader %}<div id="loader-wrapper" class="loader" role="status" aria-label="Loading technical portfolio"><div class="loader-ring"></div><div class="loader-copy">Loading the engine</div></div>{% endblock %}
+
+{% block content %}
+<section class="container section technical-page">
+    <div class="technical-grid-overlay" aria-hidden="true"></div>
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">Technical Architecture & Research</div>
+            <h1 class="section-title">The Engine.</h1>
+        </div>
+        <p class="section-note">A comprehensive telemetry map of deployed systems, machine learning pipelines, research publications, and backend architectures built by Arpit Ramesan.</p>
+    </div>
+
+    <div class="technical-statusbar" aria-label="Technical focus areas">
+        <span>Systems Online</span>
+        <span>AI / COMPUTER VISION / BACKEND / SECURITY</span>
+        <span class="status-pulse" style="font-size:0.6rem;letter-spacing:0.12em">ACTIVE</span>
+    </div>
+
+    <!-- Interactive Neural Synapse Visual Canvas (Addictive interactive experience) -->
+    <div class="panel" style="height:clamp(320px, 45vh, 460px);position:relative;margin-bottom:30px;overflow:hidden;border-color:rgba(113,230,255,0.25)">
+        <canvas id="tech-neural-canvas" aria-label="Interactive neural network system simulation"></canvas>
+        <div style="position:absolute;bottom:14px;left:18px;font:700 0.65rem var(--font-code);color:var(--color-cyan);letter-spacing:0.14em;text-transform:uppercase;background:rgba(4,6,10,0.75);padding:4px 8px;border-radius:4px;border:1px solid rgba(113,230,255,0.2)">
+            [INTERACTIVE TELEMETRY MESH - CLICK EMPTY SPACE FOR PULSE / DRAG NODES]
+        </div>
+    </div>
+
+    <div id="category-hub" class="hub-grid">
+        {{ hub_tile('terminal', 'terminal', 'Profile', 'Who I am and how I work', 'cyan') }}
+        {{ hub_tile('timeline', 'route', 'Timeline', 'Experience and education', 'cyan') }}
+        {{ hub_tile('deployed_apps', 'apps', 'Deployed apps', 'Working products in the wild', 'violet') }}
+        {{ hub_tile('core_projects', 'code', 'Core projects', 'Selected engineering work', 'amber') }}
+        {{ hub_tile('research', 'science', 'Research', 'Papers and current thinking', 'cyan') }}
+        {{ hub_tile('services', 'handyman', 'Services', 'Ways we can work together', 'orange') }}
+    </div>
+
+    <div id="detail-container" class="detail-container hidden">
+        <button id="return-to-hub" class="button button-secondary back-link" type="button">Back to overview</button>
+
+        <div id="cat-terminal" class="detail-section panel detail-section hidden" style="--accent:var(--color-cyan)">
+            <h2 data-section-heading tabindex="-1" class="detail-title">Profile</h2>
+            <p class="bio">{{ info.bio | safe }}</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="{{ url_for('static', filename='docs/Arpits_Resume.pdf') }}" target="_blank" rel="noopener">Download Resume PDF</a>
+                <a class="button button-secondary" href="{{ info.github }}" target="_blank" rel="noopener">View GitHub</a>
+            </div>
+            <div class="tag-row" style="margin-top:30px">
+                {% for skill in skills %}<span class="tag">{{ skill }}</span>{% endfor %}
+            </div>
+        </div>
+
+        <div id="cat-timeline" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title">Experience and Education</h2>
+            <div class="timeline">
+                {% for event in timeline %}
+                <article class="timeline-item">
+                    <div class="timeline-date">{{ event.dates }}</div>
+                    <div>
+                        <h3 style="margin:0 0 6px;font:700 1rem var(--font-display)">{{ event.title }}</h3>
+                        <p class="timeline-entity">{{ event.entity }}{% if event.url %} / <a href="{{ event.url }}" target="_blank" rel="noopener">Visit Platform</a>{% endif %}</p>
+                        <p class="bio">{{ event.details | safe }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div id="cat-deployed_apps" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title">Deployed Applications</h2>
+            <div class="card-grid">
+                {% for app in web_apps %}{{ app_card(app) }}{% endfor %}
+            </div>
+        </div>
+
+        <div id="cat-core_projects" class="detail-section panel hidden">
+            <h2 data-section-heading tabindex="-1" class="detail-title">Core Engineering Projects</h2>
+            <div class="card-grid two">
+                {% for project in projects %}{{ project_card(project) }}{% endfor %}
+            </div>
+        </div>
+
+        <div id="cat-research" class="detail-section panel hidden">
+            <div class="section-head">
+                <h2 data-section-heading tabindex="-1" class="detail-title" style="margin:0">Research & Publications</h2>
+                <a class="button button-secondary" href="{{ url_for('static', filename='docs/Research_on_Arpit_Ramesan.pdf') }}" target="_blank" rel="noopener">Research Report PDF</a>
+            </div>
+            <div class="card-grid two">
+                {% for pub in publications %}{{ pub_card(pub) }}{% endfor %}
+            </div>
+        </div>
+
+        <div id="cat-services" class="detail-section panel hidden">
+            <div class="section-head">
+                <div>
+                    <h2 data-section-heading tabindex="-1" class="detail-title" style="margin:0">Services & Engagements</h2>
+                    <p class="section-note">Focused technical deliverables for teams that require an intelligent backend, a high-throughput pipeline, or direct mentorship.</p>
+                </div>
+                <a class="button button-secondary" href="{{ url_for('static', filename='AR-Services.pdf') }}" target="_blank" rel="noopener">Download Catalog PDF</a>
+            </div>
+            <div class="card-grid two">
+                {% for service in core_services %}{{ service_card(service, info.whatsapp) }}{% endfor %}
+            </div>
+            <h3 style="margin:45px 0 17px;font:700 1.35rem var(--font-display)">Value Bundles</h3>
+            <div class="card-grid">
+                {% for bundle in bundles %}{{ bundle_card(bundle, info.whatsapp) }}{% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tech_visuals.js', v='2.4.2') }}" defer></script>
+<script src="{{ url_for('static', filename='js/page.js', v='2.4.2') }}" defer></script>
+{% endblock %}

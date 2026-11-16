@@ -1,0 +1,44 @@
+{% macro hub_tile(category_id, icon, title, subtitle, accent) -%}
+<button type="button" data-open-category="{{ category_id }}" class="hub-card" style="--accent:var(--color-{{ accent }})">
+    <span class="hub-icon material-symbols-outlined">{{ icon }}</span><h2>{{ title }}</h2><p>{{ subtitle }}</p>
+</button>
+{%- endmacro %}
+
+{% macro app_card(app, accent='cyan') -%}
+<a href="{{ app.url }}" target="_blank" rel="noopener" class="data-card"><div class="meta"><span>{{ app.category }}</span><span>[LAUNCH]</span></div><h3>{{ app.name }}</h3><p>{{ app.desc }}</p></a>
+{%- endmacro %}
+
+{% macro project_card(project, accent='amber') -%}
+<a href="{{ project.link }}" target="_blank" rel="noopener" class="data-card"><div class="meta"><span>{{ project.category }}</span><span>[SOURCE]</span></div><h3>{{ project.title }}</h3><p>{{ project.description }}</p><div class="tag-row">{% for tag in project.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</div></a>
+{%- endmacro %}
+
+{% macro pub_card(pub, accent='cyan') -%}
+<div class="data-card"><div class="meta"><span>{{ pub.journal }}</span><span>{{ pub.citation_meta }}</span></div><h3>{{ pub.title }}</h3><p>{{ pub.details }}</p>{% if pub.link and pub.link != '#' %}<div style="margin-top:16px"><a class="button button-secondary" href="{{ pub.link }}" target="_blank" rel="noopener">Read publication</a></div>{% else %}<div class="tag" style="margin-top:16px">Preprint in progress</div>{% endif %}</div>
+{%- endmacro %}
+
+{% macro service_card(service, whatsapp, accent='orange') -%}
+<div class="data-card"><div class="meta"><span>Service</span><span>{{ service.pricing_inr }}</span></div><h3>{{ service.title }}</h3><p>{{ service.description | safe }}</p><div class="price">{{ service.pricing_inr }} / {{ service.pricing_usd }}</div><a class="button button-secondary" style="margin-top:15px;width:100%" href="https://wa.me/{{ whatsapp }}?text=Hello!%20I%20am%20interested%20in%20the%20{{ service.title | urlencode }}%20service." target="_blank" rel="noopener">Discuss service</a></div>
+{%- endmacro %}
+
+{% macro bundle_card(bundle, whatsapp, accent='violet') -%}
+<div class="data-card"><div class="tag" style="color:var(--color-violet);border-color:rgba(182,150,255,.35)">{{ bundle.tag }}</div><h3 style="margin-top:15px">{{ bundle.title }}</h3><p>{{ bundle.synergy }}</p><div class="price" style="color:var(--color-violet)">{{ bundle.pricing_inr }} / {{ bundle.pricing_usd }}</div><a class="button button-secondary" style="margin-top:15px;width:100%" href="https://wa.me/{{ whatsapp }}?text=Hello!%20I%20am%20interested%20in%20the%20{{ bundle.title | urlencode }}%20bundle." target="_blank" rel="noopener">Discuss bundle</a></div>
+{%- endmacro %}
+
+{% macro youtube_facade(video_id, title, vertical=false, accent='coral') -%}
+<div class="media-frame {% if vertical %}vertical{% endif %}" data-youtube-facade data-video-id="{{ video_id }}" role="button" tabindex="0" aria-label="Play video: {{ title }}">
+    <div style="background-image:url('https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg'),url('https://img.youtube.com/vi/{{ video_id }}/hqdefault.jpg');background-size:cover;background-position:center;filter:saturate(.8)"></div>
+    <div style="display:grid;place-items:center;background:linear-gradient(135deg,rgba(7,10,15,.1),rgba(7,10,15,.7))"><span class="button button-coral">Play Video</span></div>
+</div>
+{%- endmacro %}
+
+{% macro landscape_facade(video_id) -%}
+<div class="media-card">{{ youtube_facade(video_id, 'Landscape directorial') }}</div>
+{%- endmacro %}
+
+{% macro instagram_facade(portrait) -%}
+<div class="media-card vertical" data-instagram-embed data-src="{{ portrait.url }}"><div class="media-frame vertical"><div style="display:grid;place-items:center;color:var(--color-muted);font: .7rem var(--font-code);letter-spacing:.1em;text-transform:uppercase">Loading visual</div><div data-ig-placeholder style="display:grid;place-items:end;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:white;font:700 .8rem var(--font-display)">{{ portrait.title }}</div></div></div>
+{%- endmacro %}
+
+{% macro error_panel(code, title, message, accent='cyan', primary_href='/', primary_label='Return home', secondary_href=None, secondary_label=None) -%}
+<section class="container section"><div class="panel detail-section" style="max-width:720px;margin:50px auto;text-align:center"><div class="eyebrow">System interrupt</div><div style="font:800 clamp(5rem,14vw,10rem)/1 var(--font-display);color:var(--color-cyan);margin:15px 0">{{ code }}</div><h1 class="section-title">{{ title }}</h1><p class="section-note" style="margin:18px auto 28px">{{ message }}</p><div class="hero-actions" style="justify-content:center"><a class="button button-primary" href="{{ primary_href }}">{{ primary_label }}</a>{% if secondary_href %}<a class="button button-secondary" href="{{ secondary_href }}">{{ secondary_label }}</a>{% endif %}</div></div></section>
+{%- endmacro %}

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative w-full min-h-[100%] p-4 pt-24 md:p-8 md:pt-28 flex flex-col bg-[#0a0a0c] overflow-y-auto md:overflow-hidden">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-white/10 pb-4 gap-4">
+        <div>
+            <h1 class="font-display-xl text-2xl text-white uppercase tracking-widest drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">ARMINX DASHBOARD</h1>
+            <p class="font-code-sm text-micro-2 text-tech-cyan tracking-[0.2em] uppercase mt-1">Hybrid Data Interface</p>
+        </div>
+        <div class="flex items-center gap-3 w-full md:w-auto">
+            <a href="/arminx/export/csv" class="flex-1 md:flex-none px-4 py-2 bg-tech-cyan/10 border border-tech-cyan/50 rounded text-tech-cyan text-micro-2 tracking-widest hover:bg-tech-cyan hover:text-black transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-xs" aria-hidden="true">download</span> Export CSV
+            </a>
+            <a href="/arminx/logout" class="flex-1 md:flex-none px-4 py-2 bg-red-500/10 border border-red-500/50 rounded text-red-400 text-micro-2 tracking-widest hover:bg-red-500 hover:text-white transition-colors text-center">Terminate</a>
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col md:flex-row gap-6 overflow-y-auto md:overflow-hidden pb-4 md:pb-0">
+
+        <!-- Left: Graphical Overview -->
+        <div class="w-full md:w-1/2 flex flex-col gap-6 md:overflow-y-auto no-scrollbar pb-6 md:pr-2">
+            <!-- Stats -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl">
+                    <h3 class="font-code-sm text-micro-2 text-white/60 uppercase tracking-widest mb-1">Total Views</h3>
+                    <p class="font-display-xl text-2xl text-tech-cyan">{{ analytics | length }}</p>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl">
+                    <h3 class="font-code-sm text-micro-2 text-white/60 uppercase tracking-widest mb-1">Top Country</h3>
+                    <p class="font-display-xl text-xl text-origin-blue mt-1" id="top-country">N/A</p>
+                </div>
+            </div>
+
+            <!-- Analytics Chart -->
+            <div class="p-4 bg-white/5 border border-white/10 rounded-xl h-64 flex flex-col">
+                <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-2">Traffic over Time (Last 7 Days)</h3>
+                <div class="flex-1 relative w-full h-full">
+                    <canvas id="trafficChart" aria-label="Traffic over the last 7 days" role="img"></canvas>
+                </div>
+            </div>
+
+            <!-- Secondary Analytics Charts -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-2">Top Paths</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="pathsChart" aria-label="Top visited paths" role="img"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-2">Top Countries</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="countriesChart" aria-label="Top visitor countries" role="img"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-2">Devices</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="devicesChart" aria-label="Devices breakdown" role="img"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-2">Operating Systems</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="osChart" aria-label="Operating systems breakdown" role="img"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-2">Browsers</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="browserChart" aria-label="Browsers breakdown" role="img"></canvas>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 border border-white/10 rounded-xl min-h-[320px] flex flex-col">
+                    <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-2">Bots &amp; Crawlers</h3>
+                    <div class="flex-1 relative w-full h-full">
+                        <canvas id="botChart" aria-label="Bots and crawlers breakdown" role="img"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Management Mini UI -->
+            <div class="p-4 bg-white/5 border border-white/10 rounded-xl flex flex-col flex-1 max-h-[400px]">
+                <h3 class="font-code-sm text-micro-2 text-white/70 uppercase tracking-widest mb-4">File Operations (Max 4MB)</h3>
+
+                <form action="/arminx/upload" method="POST" enctype="multipart/form-data" class="flex gap-2 mb-4">
+                    <div class="flex-1 relative">
+                        <input type="file" name="file" id="file-upload" class="hidden">
+                        <label for="file-upload" class="flex items-center justify-between w-full p-2 bg-black/30 border border-white/20 rounded cursor-pointer hover:border-tech-cyan transition-colors h-full">
+                            <span class="text-white/70 font-body-md text-xs truncate" id="file-name">Select file...</span>
+                            <span class="material-symbols-outlined text-tech-cyan text-sm" aria-hidden="true">upload_file</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="px-4 py-2 bg-tech-cyan/10 border border-tech-cyan/50 rounded text-tech-cyan text-xs tracking-widest hover:bg-tech-cyan hover:text-black transition-colors">
+                        Upload
+                    </button>
+                </form>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar space-y-2 border border-white/5 rounded p-2" id="ui-file-list">
+                    {% for file in files %}
+                    <div class="flex justify-between items-center p-2 bg-white/5 rounded border border-white/5 text-xs" id="file-item-{{ loop.index }}" data-filename="{{ file.name }}">
+                        <div class="truncate mr-2 flex-1">
+                            <span class="text-white font-body-md block truncate">{{ file.name }}</span>
+                            <span class="text-micro-2 text-white/50 font-code-sm">{{ (file.size / 1024)|round(1) }} KB | {{ file.date }}</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <a href="/arminx/download/{{ file.name }}" class="p-1.5 bg-tech-cyan/10 text-tech-cyan rounded hover:bg-tech-cyan hover:text-black transition-colors" title="Download" aria-label="Download {{ file.name }}">
+                                <span class="material-symbols-outlined text-xs" aria-hidden="true">download</span>
+                            </a>
+                            <button type="button" data-delete-file="{{ file.name }}" data-target="file-item-{{ loop.index }}" class="p-1.5 bg-red-500/10 text-red-400 rounded hover:bg-red-500 hover:text-white transition-colors" title="Delete" aria-label="Delete {{ file.name }}">
+                                <span class="material-symbols-outlined text-xs" aria-hidden="true">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center text-white/40 text-xs font-code-sm py-4">No files uploaded.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Terminal Emulator -->
+        <div id="terminal-wrapper" class="w-full md:w-1/2 flex flex-col bg-[#020202] border border-tech-cyan/30 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(6,182,212,0.1)] min-h-[400px] md:min-h-0 cursor-text">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-terminal-green/5 h-full w-full pointer-events-none animate-scanline opacity-30" aria-hidden="true"></div>
+
+            <!-- Terminal Header -->
+            <div class="bg-white/5 border-b border-tech-cyan/30 p-2 flex justify-between items-center z-10">
+                <span class="font-code-sm text-micro-2 text-tech-cyan uppercase tracking-widest">arminx_console_v2</span>
+                <span class="w-2 h-2 bg-tech-cyan rounded-full animate-pulse" aria-hidden="true"></span>
+            </div>
+
+            <!-- Terminal Output -->
+            <div id="terminal-output" class="flex-1 overflow-y-auto p-4 text-terminal-green font-code-sm text-sm whitespace-pre-wrap break-words no-scrollbar z-10" aria-live="polite">
+                <div>ARMINX HYBRID TERMINAL v2.0</div>
+                <div class="mb-4 text-terminal-green/70">Type 'help' to see available commands.</div>
+            </div>
+
+            <!-- Terminal Input -->
+            <div class="p-4 pt-0 flex items-center z-10">
+                <label for="terminal-input" class="text-terminal-green mr-2" aria-hidden="true">&gt;</label>
+                <input type="text" id="terminal-input" class="flex-1 bg-transparent border-none outline-none text-terminal-green shadow-none ring-0 p-0 m-0 w-full caret-terminal-green font-code-sm text-sm focus:outline-none" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- CSP-safe JSON data island (replaces the inline JS payload) -->
+<script type="application/json" id="arminx-data">{{ {'analytics': analytics, 'files': files} | tojson }}</script>
+
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/arminx.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen relative flex items-center justify-center px-4 sm:px-6 lg:px-8 py-24 cyber-grid overflow-hidden">
+
+    <!-- Ambient Glow Backdrop -->
+    <div class="absolute w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] rounded-full bg-gradient-to-tr from-signal-red/25 via-signal-amber/10 to-transparent blur-[100px] pointer-events-none"></div>
+
+    <div class="w-full max-w-2xl relative z-10 text-center">
+
+        <!-- Error Telemetry Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-void-card/90 border border-signal-red/40 backdrop-blur-xl mb-6 shadow-[0_0_25px_rgba(255,51,75,0.2)]">
+            <span class="w-2 h-2 rounded-full bg-signal-red animate-ping"></span>
+            <span class="font-code text-xs text-signal-red uppercase tracking-[0.25em] font-bold">ERROR PROTOCOL // 404</span>
+        </div>
+
+        <!-- Giant Display Number -->
+        <h1 class="font-display text-7xl sm:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-white/80 to-signal-red/40 tracking-tighter leading-none mb-4 select-none">
+            404
+        </h1>
+
+        <!-- Subheading -->
+        <h2 class="font-display text-xl sm:text-3xl font-bold uppercase tracking-wide text-white mb-4">
+            ARPIT RAMESAN // COORDINATES NOT FOUND IN NEURAL MATRIX
+        </h2>
+
+        <!-- Description -->
+        <p class="font-body text-sm sm:text-base text-white/60 max-w-lg mx-auto leading-relaxed mb-8">
+            The requested sub-routine or vector <code class="text-signal-red bg-signal-red/10 px-2 py-0.5 rounded border border-signal-red/20 font-code text-xs">{{ request_path or 'unknown' }}</code> has been decommissioned, relocated, or severed from memory.
+        </p>
+
+        <!-- Cyber Telemetry Terminal Snippet -->
+        <div class="max-w-md mx-auto mb-8 p-4 rounded-xl bg-black/60 border border-border-subtle text-left font-code text-xs space-y-1.5 shadow-2xl backdrop-blur-md">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10 text-white/40 text-[10px]">
+                <span>CORE_DIAGNOSTIC_TELEMETRY</span>
+                <span class="text-signal-red font-bold">FAULT_SIG_0x404</span>
+            </div>
+            <div class="text-white/70">
+                <span class="text-signal-green">arpit@arminx:~$</span> ping {{ request_path or 'requested_route' }}
+            </div>
+            <div class="text-signal-red/90">
+                [FAULT] Destination unreachable &bull; Zero packets returned
+            </div>
+            <div class="text-white/40 text-[11px]">
+                Suggested action: Re-route to Root Hub or query the AI Agent
+            </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="/" 
+               class="hud-pill-hero hud-pill-primary group">
+                <span class="pill-indicator-dot bg-signal-red group-hover:bg-black group-hover:scale-125"></span>
+                <span>RETURN TO ROOT HUB</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+
+            <a href="/technical" 
+               class="hud-pill-hero hud-pill-secondary group">
+                <span class="pill-indicator-dot bg-white/70 group-hover:bg-black group-hover:scale-125"></span>
+                <span>TECHNICAL SYSTEMS</span>
+                <span class="material-symbols-outlined text-[16px]">terminal</span>
+            </a>
+
+            <a href="/arminx" 
+               class="hud-pill border-border-subtle text-white/70 hover:text-signal-green hover:border-signal-green flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-signal-green">smart_toy</span>
+                <span>ASK ARMINX AGENT</span>
+            </a>
+        </div>
+
+        <div class="mt-12 font-code text-[11px] text-white/40 uppercase tracking-widest">
+            {{ info.name }} &bull; NEURO-SYMBOLIC AI ARCHITECTURE
+        </div>
+
+    </div>
+</div>
+{% endblock %}

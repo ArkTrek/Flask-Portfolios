@@ -1,0 +1,18 @@
+# Node
+node_modules/
+
+# Python
+pluto/
+__pycache__/
+*.pyc
+
+# Runtime artifacts
+uploads/
+log.txt
+flask_dev.log
+whoami_ips.txt
+thakol.json
+
+# OS
+.DS_Store
+Thumbs.db

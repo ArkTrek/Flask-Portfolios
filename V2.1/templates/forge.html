@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- TopAppBar -->
+<header class="flex justify-between items-start w-full bg-transparent flex-shrink-0 mb-8 z-50">
+    <a href="/"
+        class="flex items-center gap-4 group cursor-pointer hover:bg-white/5 p-2 rounded transition-all duration-500">
+        <span class="material-symbols-outlined text-forge-orange text-[32px] group-hover:scale-105 transition-transform"
+            style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+        <h1
+            class="font-display-xl text-[24px] md:text-[32px] text-on-background tracking-tighter hover-chromatic uppercase">
+            {{ info.name }}</h1>
+    </a>
+    <div class="flex items-center gap-6">
+        <nav
+            class="flex overflow-x-auto no-scrollbar max-w-[45vw] md:max-w-none gap-6 md:gap-8 font-label-caps text-label-caps text-on-surface-variant opacity-70 whitespace-nowrap">
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/engine">THE ENGINE</a>
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/narrative">THE
+                NARRATIVE</a>
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/origin">THE ORIGIN</a>
+            <a class="text-forge-orange brightness-125 font-bold border-b border-forge-orange pb-1 hover-chromatic shrink-0"
+                href="/forge">THE FORGE</a>
+        </nav>
+        <button
+            class="font-label-caps text-label-caps text-forge-orange glass-button px-4 py-2 rounded pointer-events-none">
+            [ FORGE ]
+        </button>
+    </div>
+</header>
+
+<!-- Main Dashboard Canvas -->
+<main
+    class="flex-grow grid grid-cols-1 md:grid-cols-12 gap-gutter h-full min-h-0 pb-12 z-50 overflow-y-auto no-scrollbar">
+
+    <!-- Top Row: Core Services -->
+    <section class="md:col-span-12 flex flex-col gap-4 mb-8">
+        <h3 class="font-label-caps text-label-caps text-forge-orange flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-sm">construction</span> CORE_SERVICES
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {% for srv in core_services %}
+            <a href="mailto:{{ info.email }}?subject=Inquiry:%20{{ srv.title }}&body=Hello,%0A%0AI am interested in the {{ srv.title }} service."
+                class="glass-panel p-6 rounded-xl border border-forge-orange/10 hover:border-forge-orange/40 transition-colors group cursor-crosshair flex flex-col h-full block">
+                <h4
+                    class="font-headline-md text-lg text-on-surface mb-4 group-hover:text-forge-orange transition-colors">
+                    {{ srv.title }}</h4>
+                <div
+                    class="font-code-sm text-xs text-forge-orange/80 bg-forge-orange/10 border border-forge-orange/20 px-3 py-1 rounded w-fit mb-4">
+                    {{ srv.pricing_inr }} | {{ srv.pricing_usd }}
+                </div>
+                <p class="font-body-md text-sm text-on-surface-variant flex-grow">{{ srv.description | safe }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Bottom Row: 10x Bundles -->
+    <section class="md:col-span-12 flex flex-col gap-4">
+        <h3 class="font-label-caps text-label-caps text-forge-orange flex items-center gap-2 mb-2 mt-4">
+            <span class="material-symbols-outlined text-sm">rocket_launch</span> 10X_VALUE_BUNDLES
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for bundle in bundles %}
+            <a href="mailto:{{ info.email }}?subject=Inquiry:%20{{ bundle.title }}%20Bundle&body=Hello,%0A%0AI am interested in the {{ bundle.title }} bundle."
+                class="glass-panel p-8 rounded-xl border-t-[3px] border-forge-orange/80 relative overflow-hidden group hover:border-forge-orange transition-all hover:bg-white/5 cursor-crosshair block">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                    <span class="material-symbols-outlined text-6xl text-forge-orange">star</span>
+                </div>
+                <div class="font-code-sm text-[10px] text-forge-orange tracking-widest uppercase mb-4 opacity-80">> {{
+                    bundle.tag }}</div>
+                <h4 class="font-headline-md text-2xl text-on-surface mb-6 group-hover:text-white">{{ bundle.title }}
+                </h4>
+                <div class="flex gap-4 font-code-sm text-sm border-b border-outline-variant/30 pb-4 mb-4">
+                    <span class="text-forge-orange font-bold">{{ bundle.pricing_inr }}</span>
+                    <span class="text-forge-orange font-bold">{{ bundle.pricing_usd }}</span>
+                </div>
+                <p class="font-body-md text-sm text-on-surface-variant">{{ bundle.synergy | safe }}</p>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Legal Footer -->
+        <div class="mt-8 pt-8 pb-4 flex justify-center items-center border-t border-outline-variant/10">
+            <div class="flex gap-8">
+                <a href="/privacy" class="font-code-sm text-[10px] text-white/40 hover:text-forge-orange uppercase tracking-widest transition-colors">Privacy Policy</a>
+                <a href="/terms" class="font-code-sm text-[10px] text-white/40 hover:text-forge-orange uppercase tracking-widest transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">{{ meta.title if meta else (info.name ~ ' | ' ~ info.role) }}</title>
+    <meta id="page-desc" name="description" content="{{ meta.desc if meta else info.bio | striptags }}">
+    <meta name="author" content="{{ info.name }}">
+    <meta name="robots" content="{{ meta.robots if (meta and meta.robots) else 'index, follow' }}">
+
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-95FPDLN6QR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-95FPDLN6QR');
+</script>
+
+    {% if meta %}
+    {% if meta.keywords %}
+    <meta name="keywords" content="{{ meta.keywords }}">
+    {% endif %}
+    {% if meta.url %}
+    <link rel="canonical" href="https://arpitramesansportfolio.pythonanywhere.com{{ meta.url }}">
+    <meta property="og:url" content="https://arpitramesansportfolio.pythonanywhere.com{{ meta.url }}">
+    {% endif %}
+    <meta property="og:title" content="{{ meta.title }}">
+    <meta property="og:description" content="{{ meta.desc }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arpit Ramesan Portfolio">
+    <meta property="og:image" content="{{ url_for('static', filename='logo.png', _external=True) }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ meta.title }}">
+    <meta name="twitter:description" content="{{ meta.desc }}">
+    <meta name="twitter:image" content="{{ url_for('static', filename='logo.png', _external=True) }}">
+    {% endif %}
+
+    <!-- Schema.org JSON-LD Structured Data for Rich Results & Google Knowledge Graph -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://arpitramesansportfolio.pythonanywhere.com/#person",
+          "name": "{{ info.name }}",
+          "jobTitle": "AI Developer & Creative Technologist",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "AdGram"
+          },
+          "description": "Multidisciplinary AI Developer, Engineer, Tutor, and Creative Technologist specializing in Artificial Intelligence, Computer Vision, Generative AI, and scalable backend architectures.",
+          "url": "https://arpitramesansportfolio.pythonanywhere.com/",
+          "sameAs": [
+            "{{ info.linkedin }}",
+            "{{ info.github }}",
+            "{{ info.instagram }}"
+          ],
+          "knowsAbout": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Computer Vision",
+            "Generative AI & LLMs",
+            "Backend Engineering",
+            "Robotics & IoT",
+            "Digital Storytelling"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://arpitramesansportfolio.pythonanywhere.com/#website",
+          "url": "https://arpitramesansportfolio.pythonanywhere.com/",
+          "name": "{{ info.name }} - Portfolio",
+          "description": "{{ info.bio | striptags }}",
+          "publisher": {
+            "@id": "https://arpitramesansportfolio.pythonanywhere.com/#person"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
+    <!-- Styles & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#050505",
+                        "on-background": "#e2e2e2",
+                        "tech-cyan": "#06B6D4",
+                        "creative-magenta": "#A855F7",
+                        "research-amber": "#F97316",
+                        "origin-blue": "#3b82f6",
+                        "forge-orange": "#ea580c",
+                        "surface": "#121414",
+                        "on-surface": "#e2e2e2",
+                        "outline": "#8e9192",
+                    },
+                    fontFamily: {
+                        "display-xl": ["Sora", "sans-serif"],
+                        "headline-lg": ["Sora", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "code-sm": ["JetBrains Mono", "monospace"],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 15s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body, html {
+                width: 100%;
+                min-height: 100%;
+                margin: 0;
+                padding: 0;
+                background-color: #050505;
+                color: #e2e2e2;
+                overflow-x: hidden;
+                scroll-behavior: smooth;
+            }
+        }
+        @layer components {
+            .glass-panel {
+                background: rgba(18, 20, 20, 0.6);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+        @layer utilities {
+            ::-webkit-scrollbar { width: 8px; }
+            ::-webkit-scrollbar-track { background: #050505; }
+            ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+            ::-webkit-scrollbar-thumb:hover { background: #555; }
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+            #loader-wrapper {
+                position: fixed;
+                inset: 0;
+                background: #050505;
+                z-index: 99999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: opacity 0.8s ease;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400&display=swap" rel="stylesheet" />
+
+    <!-- Dynamic Page Sizing System -->
+    <script>
+        function calculateDynamicScale() {
+            const width = window.innerWidth;
+            let rootSize = 16;
+
+            if (width < 320) {
+                rootSize = 12; // Minimum floor for tiny screens
+            } else if (width < 768) {
+                // Mobile: scale between 13px to 15px
+                rootSize = 13 + ((width - 320) / (768 - 320)) * 2;
+            } else if (width >= 768 && width < 1440) {
+                // Tablet to standard Laptop
+                rootSize = 15 + ((width - 768) / (1440 - 768)) * 1;
+            } else {
+                // Ultrawide / 4k monitors
+                rootSize = 16 + ((width - 1440) / (2560 - 1440)) * 2;
+                if (rootSize > 20) rootSize = 20; // Cap
+            }
+
+            // Apply fluid font size to root, which controls all Tailwind REM classes globally
+            document.documentElement.style.fontSize = rootSize + 'px';
+
+            // Set dynamic VH/VW CSS variables to fix iOS Safari 100vh bugs
+            document.documentElement.style.setProperty('--dvh', `${window.innerHeight * 0.01}px`);
+        }
+
+        // Run on init and resize
+        calculateDynamicScale();
+        window.addEventListener('resize', calculateDynamicScale);
+        window.addEventListener('orientationchange', calculateDynamicScale);
+    </script>
+
+
+</head>
+
+<body class="font-body-md antialiased text-on-surface bg-background flex flex-col min-h-screen">
+
+    <!-- Global Loader: Quantum Dual-Core Gateway -->
+    {% block loader %}
+    <div id="loader-wrapper" class="fixed inset-0 z-[99999] bg-[#050505] flex flex-col items-center justify-center transition-opacity duration-300 overflow-hidden select-none">
+        <!-- Dual Ambient Background Orbs -->
+        <div class="absolute w-[360px] h-[360px] -top-12 -left-12 bg-creative-magenta/20 rounded-full blur-[90px] pointer-events-none animate-pulse"></div>
+        <div class="absolute w-[360px] h-[360px] -bottom-12 -right-12 bg-tech-cyan/15 rounded-full blur-[90px] pointer-events-none animate-pulse" style="animation-delay: 1s;"></div>
+        
+        <!-- Subtle Perspective Grid -->
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+        <!-- Central Quantum Dual-Core Gyroscope -->
+        <div class="relative w-36 h-36 flex items-center justify-center mb-8">
+            <!-- Orbital Ring A: Neural (Creative Magenta) -->
+            <div class="absolute inset-0 rounded-full border-[2.5px] border-transparent border-t-creative-magenta border-b-purple-600 animate-spin shadow-[0_0_25px_rgba(168,85,247,0.7)]" style="animation-duration: 1.8s; transform: rotateX(65deg) rotateY(15deg);"></div>
+            
+            <!-- Orbital Ring B: Symbolic (Tech Cyan) -->
+            <div class="absolute inset-1 rounded-full border-[2.5px] border-transparent border-t-tech-cyan border-b-sky-500 animate-spin shadow-[0_0_25px_rgba(6,182,212,0.7)]" style="animation-duration: 1.4s; animation-direction: reverse; transform: rotateX(65deg) rotateY(-35deg);"></div>
+
+            <!-- Fine Quantum Dotted Rim -->
+            <div class="absolute inset-3 rounded-full border border-dashed border-white/20 animate-spin" style="animation-duration: 12s;"></div>
+
+            <!-- Energizing Holographic Neural Core Diamond -->
+            <div class="relative z-10 w-14 h-14 rounded-xl bg-gradient-to-br from-creative-magenta/30 via-black to-tech-cyan/30 border border-white/30 backdrop-blur-md flex items-center justify-center transform rotate-45 animate-pulse shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                <span class="material-symbols-outlined text-white text-2xl transform -rotate-45 drop-shadow-[0_0_12px_rgba(255,255,255,0.9)]">token</span>
+            </div>
+        </div>
+
+        <!-- High-Tech Typography & Status -->
+        <div class="relative z-10 flex flex-col items-center text-center space-y-2">
+            <div class="flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03]">
+                <span class="w-1.5 h-1.5 rounded-full bg-creative-magenta animate-ping"></span>
+                <span class="font-code-sm text-[10px] tracking-[0.3em] uppercase text-white/50">NEURO-SYMBOLIC PROTOCOL</span>
+            </div>
+            <h2 class="font-display-xl text-lg md:text-xl font-bold tracking-widest text-white uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]">
+                CALIBRATING GATEWAY
+            </h2>
+            <div class="w-44 h-[2px] bg-white/10 rounded-full overflow-hidden mt-3">
+                <div class="h-full bg-gradient-to-r from-creative-magenta via-white to-tech-cyan animate-[pulse_1s_ease-in-out_infinite] w-full"></div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    <!-- Header (Global) -->
+    <header id="global-header" class="fixed top-0 w-full z-50 p-4 transition-all duration-500 {% if request.path == '/' %}opacity-0 -translate-y-full pointer-events-none{% endif %}">
+        <div class="max-w-7xl mx-auto glass-panel rounded-full px-6 py-3 flex justify-between items-center shadow-lg">
+            <div class="flex items-center gap-3">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="w-8 h-8 rounded-full border border-white/20">
+                <span class="font-display-xl text-sm font-bold uppercase tracking-wider">{{ info.name }}</span>
+            </div>
+            <nav class="hidden md:flex gap-6 font-code-sm text-xs tracking-widest uppercase">
+                <a href="/" class="hover:text-white transition-colors">Home</a>
+                <a href="/creative" class="text-creative-magenta/70 hover:text-creative-magenta transition-colors">Creative</a>
+                <a href="/technical" class="text-tech-cyan/70 hover:text-tech-cyan transition-colors">Technical</a>
+            </nav>
+            <div class="md:hidden">
+                <a href="/" class="material-symbols-outlined">home</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full flex-grow relative">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if request.path != '/' %}
+    <!-- Mega Footer -->
+    <footer id="mega-footer" class="w-full bg-[#0a0a0c] border-t border-white/10 pt-16 pb-8 relative z-50 mt-auto shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <!-- Brand / Contact -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="w-10 h-10 rounded-full border border-white/20">
+                    <span class="font-display-xl text-lg font-bold uppercase tracking-wider">{{ info.name }}</span>
+                </div>
+                <p class="font-code-sm text-xs text-white/50 tracking-widest uppercase mb-4">Contact Protocol</p>
+                <div class="flex flex-col gap-2 font-body-md text-sm text-white/70">
+                    <a href="mailto:{{ info.email }}" class="hover:text-creative-magenta transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-sm">mail</span> Email</a>
+                    <a href="{{ info.linkedin }}" target="_blank" class="hover:text-tech-cyan transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-sm">link</span> LinkedIn</a>
+                    <a href="{{ info.github }}" target="_blank" class="hover:text-forge-orange transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-sm">code</span> GitHub</a>
+                    <a href="https://wa.me/919072001357?text=Hey%20Arpit" target="_blank" class="hover:text-green-400 transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-sm">chat</span> WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Technical Tags -->
+            <div class="space-y-4">
+                <p class="font-code-sm text-xs text-tech-cyan tracking-widest uppercase mb-4">Technical Data</p>
+                <div class="flex flex-col gap-2 font-body-md text-sm text-white/70">
+                    <a href="/technical#terminal" class="hover:text-white transition-colors">Terminal Profile</a>
+                    <a href="/technical#timeline" class="hover:text-white transition-colors">Timeline</a>
+                    <a href="/technical#core_projects" class="hover:text-white transition-colors">Core Projects</a>
+                    <a href="/technical#deployed_apps" class="hover:text-white transition-colors">Deployed Apps</a>
+                    <a href="/technical#research" class="hover:text-white transition-colors">Research Papers</a>
+                    <a href="/technical#services" class="hover:text-white transition-colors">Core Services</a>
+                </div>
+            </div>
+
+            <!-- Creative Tags -->
+            <div class="space-y-4">
+                <p class="font-code-sm text-xs text-creative-magenta tracking-widest uppercase mb-4">Creative Narrative</p>
+                <div class="flex flex-col gap-2 font-body-md text-sm text-white/70">
+                    <a href="/creative#hero" class="hover:text-white transition-colors">The Narrative</a>
+                    <a href="/creative#books" class="hover:text-white transition-colors">Literary Works</a>
+                    <a href="/creative#blogs" class="hover:text-white transition-colors">Blogspots</a>
+                    <a href="/creative#links" class="hover:text-white transition-colors">Creative Outlets</a>
+                    <a href="/creative#visual" class="hover:text-white transition-colors">Visual Narratives</a>
+                </div>
+            </div>
+
+            <!-- Legal -->
+            <div class="space-y-4">
+                <p class="font-code-sm text-xs text-white/50 tracking-widest uppercase mb-4">Legal</p>
+                <div class="flex flex-col gap-2 font-body-md text-sm text-white/70">
+                    <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+                <div class="mt-6">
+                    <a href="/arminx" class="inline-flex items-center gap-2 font-code-sm text-[10px] text-[#0f0]/70 border border-[#0f0]/30 hover:border-[#0f0] hover:text-[#0f0] bg-[#0f0]/5 hover:bg-[#0f0]/10 px-3 py-2 rounded transition-all uppercase tracking-widest group">
+                        <span class="material-symbols-outlined text-[14px] animate-pulse group-hover:animate-none">terminal</span> System Access
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 border-t border-white/10 pt-8 flex justify-between items-center font-code-sm text-[10px] text-white/30 uppercase tracking-widest">
+            <p>&copy; 2026 {{ info.name }}. All rights reserved.</p>
+            <p>System Optimized</p>
+        </div>
+    </footer>
+    {% endif %}
+
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader-wrapper');
+            if (loader) {
+                const artificialDelay = Math.min(parseInt(loader.getAttribute('data-loader-delay') || '0'), 300);
+
+                setTimeout(() => {
+                    loader.style.transition = 'opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                    }, 300);
+                }, artificialDelay);
+            }
+
+            // Check for URL hash to open detailed view immediately
+            if (window.location.hash) {
+                const category = window.location.hash.replace('#', '');
+                if (typeof openCategory === 'function') {
+                    openCategory(category);
+                }
+            }
+        });
+
+        // Listen for hash changes if navigating within the same page
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash) {
+                const category = window.location.hash.replace('#', '');
+                if (typeof openCategory === 'function') {
+                    openCategory(category);
+                }
+            }
+        });
+
+        // Global Click Animation
+        document.addEventListener('click', function(e) {
+            let ripple = document.createElement('div');
+            ripple.className = 'fixed pointer-events-none rounded-full border-2 border-white/50 z-[999999]';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+            ripple.style.transition = 'transform 0.4s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 0.4s ease-out';
+            document.body.appendChild(ripple);
+
+            requestAnimationFrame(() => {
+                ripple.style.transform = 'translate(-50%, -50%) scale(3)';
+                ripple.style.opacity = '0';
+            });
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 400);
+        });
+
+        // Cross-Page Cinematic Transitions (Snappy 350ms for Web Core Vitals)
+        document.querySelectorAll('a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                // Ignore clicks that open in new tabs, downloads, or empty links
+                if (this.target === '_blank' || !this.href || this.hasAttribute('download')) return;
+
+                const currentPath = window.location.pathname;
+                let targetPath = null;
+                try {
+                    const url = new URL(this.href);
+                    if (url.origin === window.location.origin) {
+                        targetPath = url.pathname;
+                    }
+                } catch(err) {}
+
+                // Only animate if navigating to a different page, and it's one of our core pages
+                if (targetPath && targetPath !== currentPath && (targetPath === '/creative' || targetPath === '/technical' || targetPath === '/' || targetPath === '/arminx')) {
+                    e.preventDefault();
+
+                    const overlay = document.createElement('div');
+                    overlay.className = 'fixed inset-0 z-[999999] pointer-events-none flex items-center justify-center overflow-hidden';
+
+                    let wipeHtml = '';
+
+                    if (targetPath === '/') {
+                        // Home: Dual-Color Convergence (Magenta from left, Cyan from right meeting at center)
+                        wipeHtml = `
+                            <div class="absolute inset-0 bg-[#050505]/95 backdrop-blur-md transition-opacity duration-300 opacity-100 flex items-center justify-center overflow-hidden">
+                                <div id="beam-magenta" class="absolute top-0 bottom-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-creative-magenta/50 to-creative-magenta transform -translate-x-full transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-[0_0_80px_#A855F7]"></div>
+                                <div id="beam-cyan" class="absolute top-0 bottom-0 right-0 w-1/2 bg-gradient-to-l from-transparent via-tech-cyan/50 to-tech-cyan transform translate-x-full transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-[0_0_80px_#06B6D4]"></div>
+                                <div id="pulse-core" class="relative z-10 w-28 h-28 rounded-full bg-white opacity-0 transform scale-0 transition-all duration-350 ease-out shadow-[0_0_120px_#fff,0_0_160px_#A855F7,0_0_160px_#06B6D4]"></div>
+                                <div id="pulse-text" class="absolute bottom-16 text-center font-code-sm text-[11px] tracking-[0.35em] uppercase text-white/80 opacity-0 transition-opacity duration-200">
+                                    ✦ RETURNING TO GATEWAY ✦
+                                </div>
+                            </div>
+                        `;
+                    } else if (targetPath === '/creative') {
+                        // Creative: Magenta horizontal wipe
+                        wipeHtml = '<div class="absolute inset-0 bg-gradient-to-r from-creative-magenta via-pink-600 to-orange-500 origin-left scale-x-0 transition-transform duration-350 ease-[cubic-bezier(0.77,0,0.175,1)] shadow-[0_0_60px_#A855F7]" id="wipe"></div>';
+                    } else if (targetPath === '/technical') {
+                        // Technical: Cyan vertical shutter drop with grid
+                        wipeHtml = '<div class="absolute inset-0 bg-[#0a0a0c] border-b-8 border-tech-cyan origin-top scale-y-0 transition-transform duration-350 ease-[cubic-bezier(0.77,0,0.175,1)] shadow-[0_0_80px_#06B6D4]" id="wipe"><div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#06B6D4 1px, transparent 1px), linear-gradient(90deg, #06B6D4 1px, transparent 1px); background-size: 30px 30px;"></div></div>';
+                    } else {
+                        // Arminx: Hacker green grid glitch out
+                        wipeHtml = '<div class="absolute inset-0 bg-[#050505] border-y-8 border-[#0f0]/50 origin-center scale-y-0 transition-transform duration-350 ease-[cubic-bezier(0.77,0,0.175,1)] shadow-[0_0_80px_#0f0]" id="wipe"><div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #0f0 2px, #0f0 4px);"></div></div>';
+                    }
+
+                    overlay.innerHTML = wipeHtml;
+                    document.body.appendChild(overlay);
+
+                    // Force reflow
+                    overlay.offsetHeight;
+
+                    requestAnimationFrame(() => {
+                        if (targetPath === '/') {
+                            const bMag = overlay.querySelector('#beam-magenta');
+                            const bCyan = overlay.querySelector('#beam-cyan');
+                            const pCore = overlay.querySelector('#pulse-core');
+                            const pText = overlay.querySelector('#pulse-text');
+                            if (bMag) bMag.style.transform = 'translateX(0)';
+                            if (bCyan) bCyan.style.transform = 'translateX(0)';
+                            if (pCore) {
+                                pCore.style.transform = 'scale(2.2)';
+                                pCore.style.opacity = '1';
+                            }
+                            if (pText) pText.style.opacity = '1';
+                        } else {
+                            const wipe = overlay.querySelector('#wipe');
+                            if (wipe) {
+                                if (targetPath === '/technical' || targetPath === '/arminx') {
+                                    wipe.style.transform = 'scaleY(1)';
+                                } else {
+                                    wipe.style.transform = 'scaleX(1)';
+                                }
+                            }
+                        }
+                    });
+
+                    // Navigate after animation finishes (snappy 350ms)
+                    setTimeout(() => {
+                        window.location.href = this.href;
+                    }, 350);
+                }
+            });
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

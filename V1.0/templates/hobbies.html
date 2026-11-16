@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}{{ info.name }} | Hobbies & Creations{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Arcade Game Theme Overrides */
+    :root {
+        --accent: #f59e0b;
+        --font-head: 'Syne', sans-serif;
+    }
+
+    /* Brand Name Idle Animation */
+    #brand-name {
+        animation: pixelBlink 2s steps(2, start) infinite;
+    }
+    @keyframes pixelBlink {
+        0%, 100% { opacity: 1; text-shadow: 2px 2px 0px rgba(245, 158, 11, 0.5); }
+        50% { opacity: 0.8; text-shadow: -2px -2px 0px rgba(245, 158, 11, 0.5); }
+    }
+
+    /* Static Grid Background */
+    #arcade-bg {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 0; pointer-events: none;
+        background-image: 
+            linear-gradient(rgba(245, 158, 11, 0.05) 2px, transparent 2px),
+            linear-gradient(90deg, rgba(245, 158, 11, 0.05) 2px, transparent 2px);
+        background-size: 50px 50px;
+        background-color: var(--bg-base);
+    }
+
+    /* Content Styling */
+    .page-wrapper { position: relative; z-index: 10; padding: 0 var(--page-x); }
+
+    .page-header { text-align: center; margin-bottom: 60px; margin-top: 40px; }
+    .page-title {
+        font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--accent); margin: 0 0 20px; text-transform: uppercase;
+        text-shadow: 4px 4px 0px rgba(255,255,255,0.1); line-height: 1.4;
+    }
+    .page-desc { color: #fff; font-size: 1.2rem; font-family: var(--font-mono); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+    /* Arcade Buttons Layout */
+    .arcade-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px;
+        max-width: 1200px; margin: 0 auto 60px;
+    }
+
+    .arcade-btn {
+        background: #000; border: 4px solid var(--accent); border-radius: 8px;
+        padding: 30px 20px; display: flex; flex-direction: column; align-items: center; text-align: center;
+        text-decoration: none; position: relative;
+        box-shadow: 0 8px 0px var(--accent);
+        transition: transform 0.1s, box-shadow 0.1s, background 0.3s;
+    }
+    
+    .arcade-btn:active {
+        transform: translateY(8px);
+        box-shadow: 0 0px 0px var(--accent);
+    }
+
+    .arcade-btn:hover { background: rgba(245, 158, 11, 0.1); }
+
+    .btn-icon { font-size: 3rem; margin-bottom: 20px; color: #fff; }
+    .btn-title { font-family: var(--font-head); font-size: 1rem; color: #fff; margin: 0 0 15px; line-height: 1.4; }
+    .btn-desc { color: #d1d5db; font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.5; pointer-events: none; }
+    .btn-desc strong { color: var(--accent); }
+
+    /* specific colors for platforms */
+    .youtube-btn { border-color: #ff0000; box-shadow: 0 8px 0px #ff0000; }
+    .youtube-btn:active { box-shadow: 0 0px 0px #ff0000; }
+    .youtube-btn .btn-icon { color: #ff0000; }
+
+    .spotify-btn { border-color: #1DB954; box-shadow: 0 8px 0px #1DB954; }
+    .spotify-btn:active { box-shadow: 0 0px 0px #1DB954; }
+    .spotify-btn .btn-icon { color: #1DB954; }
+
+    .pinterest-btn { border-color: #E60023; box-shadow: 0 8px 0px #E60023; }
+    .pinterest-btn:active { box-shadow: 0 0px 0px #E60023; }
+    .pinterest-btn .btn-icon { color: #E60023; }
+
+    .telegram-btn { border-color: #0088cc; box-shadow: 0 8px 0px #0088cc; }
+    .telegram-btn:active { box-shadow: 0 0px 0px #0088cc; }
+    .telegram-btn .btn-icon { color: #0088cc; }
+
+    .github-btn { border-color: #ffffff; box-shadow: 0 8px 0px #ffffff; }
+    .github-btn:active { box-shadow: 0 0px 0px #ffffff; }
+    
+    .linkedin-btn { border-color: #0a66c2; box-shadow: 0 8px 0px #0a66c2; }
+    .linkedin-btn:active { box-shadow: 0 0px 0px #0a66c2; }
+    .linkedin-btn .btn-icon { color: #0a66c2; }
+
+    /* Arcade Footer Overrides */
+    footer {
+        background: #000 !important;
+        border-top: 4px solid var(--accent) !important;
+        position: relative;
+        z-index: 10;
+        box-shadow: 0 -8px 0px rgba(245, 158, 11, 0.15);
+    }
+    .footer-wordmark {
+        background: repeating-linear-gradient(45deg, #000, #000 10px, rgba(245, 158, 11, 0.05) 10px, rgba(245, 158, 11, 0.05) 20px) !important;
+        border-color: var(--accent) !important;
+    }
+    .footer-wordmark-text {
+        color: var(--accent);
+        text-shadow: 4px 4px 0px rgba(255,255,255,0.1);
+    }
+    .marquee-track:hover .footer-wordmark-text {
+        color: #fff;
+        text-shadow: 4px 4px 0px var(--accent);
+    }
+    .footer-cta-headline {
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="arcade-bg"></div>
+
+<div class="page-wrapper">
+    <div class="page-header">
+        <h1 class="page-title">PLAYER 1<br>SELECT STAGE</h1>
+        <p class="page-desc">INSERT COIN TO EXPLORE MY CREATIVE OUTLETS AND NETWORKS.</p>
+    </div>
+
+    <div class="arcade-grid">
+        {% for item in creative %}
+        <a href="{{ item.url }}" target="_blank" class="arcade-btn 
+            {% if 'youtube' in item.url %}youtube-btn
+            {% elif 'spotify' in item.url %}spotify-btn
+            {% elif 'pinterest' in item.url %}pinterest-btn
+            {% elif 't.me' in item.url %}telegram-btn
+            {% endif %}">
+            <div class="btn-icon"><i class="fab {{ item.icon }}"></i></div>
+            <h3 class="btn-title">{{ item.platform }}</h3>
+            <div class="btn-desc">{{ item.desc | safe }}</div>
+        </a>
+        {% endfor %}
+
+        <a href="{{ info.github }}" target="_blank" class="arcade-btn github-btn">
+            <div class="btn-icon"><i class="fab fa-github"></i></div>
+            <h3 class="btn-title">GitHub Repo</h3>
+            <div class="btn-desc">Source code and architecture drops.</div>
+        </a>
+
+        <a href="{{ info.linkedin }}" target="_blank" class="arcade-btn linkedin-btn">
+            <div class="btn-icon"><i class="fab fa-linkedin"></i></div>
+            <h3 class="btn-title">LinkedIn</h3>
+            <div class="btn-desc">Professional network and updates.</div>
+        </a>
+    </div>
+</div>
+
+<script>
+    // Parallax logic removed for readability
+</script>
+{% endblock %}

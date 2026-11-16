@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Dynamic SEO Titles & Descriptions -->
+    <title>{{ meta.title if meta else (info.name ~ ' | ' ~ info.role) }}</title>
+    <meta name="description" content="{{ meta.desc if meta else info.bio | striptags }}">
+    <meta name="keywords" content="Arpit Ramesan, AI Generalist, AI Orchestrator, Generative AI, Machine Learning Engineer, Custom ML Systems, Flask Developer, Deep Learning, Computer Vision, Kerala AI Developer">
+    <meta name="author" content="{{ info.name }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ request.url }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:title" content="{{ meta.title if meta else info.name }}">
+    <meta property="og:description" content="{{ meta.desc if meta else info.bio | striptags }}">
+    <meta property="og:image" content="{{ url_for('static', filename='logo.png', _external=True) }}">
+    <meta property="og:site_name" content="{{ info.name }} Portfolio">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ request.url }}">
+    <meta name="twitter:title" content="{{ meta.title if meta else info.name }}">
+    <meta name="twitter:description" content="{{ meta.desc if meta else info.bio | striptags }}">
+    <meta name="twitter:image" content="{{ url_for('static', filename='logo.png', _external=True) }}">
+
+    <!-- Schema.org JSON-LD Structured Data for Google Indexing -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "{{ info.name }}",
+      "jobTitle": "{{ info.role }}",
+      "url": "{{ request.url_root }}",
+      "image": "{{ url_for('static', filename='logo.png', _external=True) }}",
+      "sameAs": [
+        "{{ info.linkedin }}",
+        "{{ info.github }}",
+        "{{ info.instagram }}"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "{{ info.location.split(',')[0] }}",
+        "addressRegion": "{{ info.location.split(',')[1] | trim }}",
+        "addressCountry": "IN"
+      },
+      "description": "{{ info.bio | striptags }}"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "{{ info.name }}",
+      "url": "{{ request.url_root }}"
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #030303; color: #ededed; }
+        @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        .animate-marquee { display: flex; width: fit-content; animation: marquee 25s linear infinite; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1), transform 0.8s cubic-bezier(0.33, 1, 0.68, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+
+<body id="main-body" class="min-h-screen flex flex-col font-sans selection:bg-blue-600 selection:text-white relative overflow-hidden">
+
+    <div id="loader-wrapper" class="fixed inset-0 z-[99999] bg-[#030303] flex flex-col items-center justify-center transition-opacity duration-700 ease-in-out">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="System Loading" class="w-20 h-20 md:w-24 md:h-24 rounded-full border border-white/10 object-cover shadow-[0_0_40px_rgba(255,255,255,0.1)] animate-pulse mb-10">
+        <div class="w-64 max-w-[80vw] h-1 bg-white/10 rounded-full overflow-hidden mb-6 relative">
+            <div id="loader-progress" class="h-full bg-cyan-500 w-0 transition-all duration-75 shadow-[0_0_10px_#06b6d4]"></div>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+            <p class="text-cyan-500 font-mono text-[10px] md:text-xs tracking-[0.3em] uppercase font-bold">// System Initialization</p>
+            <p class="text-gray-500 font-mono text-[10px] tracking-widest uppercase">Rendering Nodes: <span id="loader-text" class="text-white font-black">0%</span></p>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 z-[-1] pointer-events-none flex items-center justify-center bg-black overflow-hidden">
+        <canvas id="hero-sequence" class="w-full h-full opacity-80 mix-blend-screen transition-all duration-700 ease-out"></canvas>
+    </div>
+
+    <a href="/services" id="service-tag" class="fixed top-0 left-0 w-full z-[60] bg-cyan-950/90 hover:bg-cyan-900 transition-colors backdrop-blur-md border-b border-cyan-500/30 py-1.5 duration-500 flex justify-center items-center pointer-events-auto group">
+        <p class="text-[9px] md:text-[10px] font-mono text-cyan-300 uppercase tracking-[0.2em] font-bold flex items-center gap-2">
+            <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse shadow-[0_0_8px_#22d3ee]"></span>
+            Available Services: 
+            <span class="text-white hidden md:inline group-hover:text-cyan-200 transition-colors">Gen AI Orchestration • Custom ML Vision • Full-Stack AI Backends • Mentorship</span>
+            <span class="text-white md:hidden group-hover:text-cyan-200 transition-colors">View 10x Value Bundles ↗</span>
+        </p>
+    </a>
+
+    <header id="main-header" class="fixed top-7 left-0 w-full p-6 z-50 flex justify-between items-center pointer-events-none mix-blend-difference bg-transparent backdrop-blur-none border-b border-transparent transition-all duration-500">
+        <a href="/" class="pointer-events-auto flex items-center gap-4 group">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="{{ info.name }} Logo" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 object-cover shadow-lg group-hover:scale-105 transition-transform">
+            <div class="flex flex-col">
+                <span class="font-black text-xs md:text-sm uppercase tracking-widest text-white leading-none">{{ info.name }}</span>
+                <span class="font-mono text-[8px] md:text-[9px] uppercase tracking-widest text-white/60 mt-1">{{ info.role }}</span>
+            </div>
+        </a>
+
+        <div class="pointer-events-auto flex items-center gap-6">
+            <div class="hidden md:flex gap-8 text-[11px] font-mono text-white/70 uppercase tracking-widest">
+                <a href="/#overview" class="hover:text-white transition-colors">Overview</a>
+                <a href="/#architectures" class="hover:text-white transition-colors">Architectures</a>
+                <a href="/services" class="text-cyan-400 hover:text-cyan-200 font-bold transition-colors">Services</a>
+            </div>
+
+            <button id="mobile-menu-trigger" class="md:hidden flex flex-col gap-1.5 p-2 group pointer-events-auto">
+                <span class="w-6 h-0.5 bg-white transition-all duration-300 group-hover:bg-cyan-400"></span>
+                <span class="w-4 h-0.5 bg-white/70 self-end transition-all duration-300 group-hover:w-6 group-hover:bg-cyan-400"></span>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center translate-x-full transition-transform duration-500 md:hidden">
+        <button id="mobile-menu-close" class="absolute top-8 right-8 text-white/50 hover:text-white font-mono text-xs tracking-widest uppercase flex items-center gap-2">
+            Close <span class="text-xl">×</span>
+        </button>
+
+        <nav class="flex flex-col items-center gap-10">
+            <p class="text-cyan-500 font-mono text-[10px] tracking-[0.4em] uppercase mb-4">// Access Granted</p>
+            <a href="/#overview" class="mobile-nav-link text-3xl font-black text-white uppercase tracking-tighter hover:text-cyan-400 transition-colors">Overview</a>
+            <a href="/#experience" class="mobile-nav-link text-3xl font-black text-white uppercase tracking-tighter hover:text-cyan-400 transition-colors">Experience</a>
+            <a href="/#architectures" class="mobile-nav-link text-3xl font-black text-white uppercase tracking-tighter hover:text-cyan-400 transition-colors">Architectures</a>
+            <a href="/services" class="mobile-nav-link text-3xl font-black text-cyan-400 uppercase tracking-tighter hover:text-cyan-200 transition-colors drop-shadow-md">Services & Bundles</a>
+        </nav>
+    </div>
+
+    <main class="flex-grow flex flex-col w-full">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-black/60 backdrop-blur-xl text-white pt-32 pb-12 px-8 border-t border-white/10 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
+                <div class="md:col-span-6">
+                    <h2 class="text-6xl md:text-8xl font-black mb-12 leading-[0.85] tracking-tighter">Let's build<br />something<br />great.</h2>
+                    <a href="https://wa.me/919072001357?text=Hey%20arpit!" target="_blank" class="inline-flex items-center gap-3 bg-white text-black px-10 py-5 rounded-full font-black text-lg hover:bg-gray-200 transition-transform hover:-translate-y-1 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                        Start a Conversation Now!
+                    </a>
+                </div>
+
+                <div class="md:col-span-3">
+                    <p class="text-gray-500 font-mono text-[10px] mb-8 uppercase tracking-widest opacity-80">Navigation</p>
+                    <ul class="space-y-4 text-gray-300 font-bold text-lg uppercase tracking-wider">
+                        <li><a href="/#overview" class="hover:text-white transition-colors">Overview</a></li>
+                   		<li><a href="/#experience" class="hover:text-white transition-colors">Experience</a></li>	
+						<li><a href="/#architectures" class="hover:text-white transition-colors">Architectures</a></li>						
+                        <li><a href="/services" class="text-cyan-400 hover:text-cyan-200 transition-colors">Services</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <p class="text-gray-500 font-mono text-[10px] mb-8 uppercase tracking-widest opacity-80">Connect</p>
+                    <ul class="space-y-4 text-gray-300 font-bold text-lg uppercase tracking-wider">
+                        <li><a href="https://wa.me/919072001357?text=Hey%20arpit!" target="_blank" class="hover:text-white transition-colors">WhatsApp</a></li>
+                        <li><a href="mailto:{{ info.email }}" class="hover:text-white transition-colors">Email</a></li>
+                        <li><a href="{{ info.linkedin }}" target="_blank" class="hover:text-white transition-colors">LinkedIn</a></li>
+                        <li><a href="{{ info.github }}" target="_blank" class="hover:text-white transition-colors">GitHub</a></li>
+                        <li><a href="{{ info.certificates }}" target="_blank" class="hover:text-white transition-colors">Certificates</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="w-full overflow-hidden mb-16 border-b border-white/10 pb-16">
+                <div class="animate-marquee">
+                    <h2 class="text-[15vw] md:text-[12vw] font-black leading-none tracking-tighter text-white select-none pr-20 opacity-90">{{ info.name | upper }}</h2>
+                    <h2 class="text-[15vw] md:text-[12vw] font-black leading-none tracking-tighter text-white select-none pr-20 opacity-90">{{ info.name | upper }}</h2>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 text-gray-400 text-xs font-mono uppercase tracking-[0.2em]">
+                <p>© 2026 {{ info.name }}. All rights reserved.</p>
+                <div class="flex gap-12">
+                    <a href="{{ info.certificates }}" target="_blank" class="hover:text-white underline underline-offset-8">Certificates</a>
+                    <a href="/privacy" class="hover:text-white underline underline-offset-8">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white underline underline-offset-8">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // --- SMOOTH SCROLLING (Fixed for cross-page links) ---
+            document.querySelectorAll('a[href^="/#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (window.location.pathname === '/') {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').replace('/', '');
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+
+            // --- SCROLL REVEAL INITIALIZATION ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('active'); } });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            document.querySelectorAll('.reveal').forEach((el) => { observer.observe(el); });
+
+            // --- CANVAS & LOADER LOGIC ---
+            const canvas = document.getElementById("hero-sequence");
+            const ctx = canvas.getContext("2d");
+            const html = document.documentElement;
+            const mainBody = document.getElementById("main-body");
+            const header = document.getElementById("main-header");
+            const serviceTag = document.getElementById("service-tag");
+
+            const loaderWrapper = document.getElementById("loader-wrapper");
+            const loaderProgress = document.getElementById("loader-progress");
+            const loaderText = document.getElementById("loader-text");
+
+            const startFrame = 1; const endFrame = 240; const totalFrames = (endFrame - startFrame) + 1;
+            const images = []; let loadedCount = 0; let isLoaderDismissed = false;
+
+            const renderFrame = (index) => {
+                const img = images[index];
+                if (!img || img.naturalWidth === 0) return;
+                const imageAspect = 16 / 9; const canvasAspect = canvas.width / canvas.height;
+                let renderWidth, renderHeight;
+                if (canvasAspect > imageAspect) { renderWidth = canvas.width; renderHeight = canvas.width / imageAspect; } 
+                else { renderHeight = canvas.height; renderWidth = canvas.height * imageAspect; }
+                const cropZoom = 1.1; renderWidth *= cropZoom; renderHeight *= cropZoom;
+                const offsetX = (canvas.width - renderWidth) / 2; const offsetY = (canvas.height - renderHeight) / 2;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, offsetX, offsetY, renderWidth, renderHeight);
+            };
+
+            const finishLoading = () => {
+                if (isLoaderDismissed) return;
+                isLoaderDismissed = true;
+                canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+                renderFrame(0);
+                if (loaderProgress) loaderProgress.style.width = "100%";
+                if (loaderText) loaderText.innerText = "100%";
+                setTimeout(() => {
+                    if (loaderWrapper) loaderWrapper.style.opacity = "0";
+                    setTimeout(() => {
+                        if (loaderWrapper) loaderWrapper.style.display = "none";
+                        if (mainBody) mainBody.classList.remove("overflow-hidden");
+                        document.querySelectorAll('.reveal').forEach(el => {
+                            if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('active');
+                        });
+                    }, 700);
+                }, 400);
+            };
+
+            const priorityFrames = 30; const githubUser = "ArkTrek"; const githubRepo = "portfolio";
+            for (let i = startFrame; i <= endFrame; i++) {
+                const img = new Image(); const paddedIndex = i.toString().padStart(4, '0');
+                img.onload = () => {
+                    loadedCount++;
+                    if (!isLoaderDismissed) {
+                        const percentage = Math.floor((loadedCount / totalFrames) * 100);
+                        if (loaderProgress) loaderProgress.style.width = percentage + "%";
+                        if (loaderText) loaderText.innerText = percentage + "%";
+                    }
+                    if (loadedCount >= priorityFrames && !isLoaderDismissed) finishLoading();
+                };
+                img.onerror = () => { loadedCount++; if (loadedCount >= priorityFrames && !isLoaderDismissed) finishLoading(); };
+                img.src = `https://cdn.jsdelivr.net/gh/${githubUser}/${githubRepo}/public/frames/${paddedIndex}.jpg`;
+                images.push(img);
+            }
+            setTimeout(() => { if (!isLoaderDismissed) finishLoading(); }, 2500);
+
+            // --- MOBILE MENU ---
+            const mobileMenuTrigger = document.getElementById('mobile-menu-trigger');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const toggleMenu = (show) => {
+                mobileMenu.style.transform = show ? 'translateX(0)' : 'translateX(100%)';
+                show ? mainBody.classList.add('overflow-hidden') : mainBody.classList.remove('overflow-hidden');
+            };
+            mobileMenuTrigger.addEventListener('click', () => toggleMenu(true));
+            mobileMenuClose.addEventListener('click', () => toggleMenu(false));
+            document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+            // --- SCROLL LOGIC (Header + Canvas) ---
+            window.addEventListener("scroll", () => {
+                const scrollTop = html.scrollTop;
+                
+                // Dynamic Header & Tag Logic
+                if (scrollTop > 50) {
+                    if (serviceTag) serviceTag.style.transform = "translateY(-100%)";
+                    header.classList.remove("top-7", "bg-transparent", "backdrop-blur-none", "border-transparent");
+                    header.classList.add("top-0", "bg-black/40", "backdrop-blur-md", "border-white/10");
+                    header.classList.replace("p-6", "p-4"); 
+                } else {
+                    if (serviceTag) serviceTag.style.transform = "translateY(0)";
+                    header.classList.remove("top-0", "bg-black/40", "backdrop-blur-md", "border-white/10");
+                    header.classList.add("top-7", "bg-transparent", "backdrop-blur-none", "border-transparent");
+                    header.classList.replace("p-4", "p-6");
+                }
+
+                const maxScrollTop = html.scrollHeight - window.innerHeight;
+                if (maxScrollTop <= 0) return;
+                const scrollFraction = scrollTop / maxScrollTop;
+                const frameIndex = Math.min(images.length - 1, Math.floor(scrollFraction * images.length));
+                requestAnimationFrame(() => renderFrame(frameIndex));
+            });
+
+            window.addEventListener("resize", () => {
+                canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+                const scrollTop = html.scrollTop; const maxScrollTop = html.scrollHeight - window.innerHeight;
+                const scrollFraction = maxScrollTop > 0 ? scrollTop / maxScrollTop : 0;
+                const frameIndex = Math.min(images.length - 1, Math.floor(scrollFraction * images.length));
+                requestAnimationFrame(() => renderFrame(frameIndex));
+            });
+        });
+    </script>
+</body>
+</html>

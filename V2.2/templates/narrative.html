@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- TopAppBar -->
+<header class="flex justify-between items-start w-full bg-transparent flex-shrink-0 mb-8 z-50">
+    <a href="/"
+        class="flex items-center gap-4 group cursor-pointer hover:bg-white/5 p-2 rounded transition-all duration-500">
+        <span
+            class="material-symbols-outlined text-creative-magenta text-[32px] group-hover:scale-105 transition-transform"
+            style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+        <h1
+            class="font-display-xl text-[24px] md:text-[32px] text-on-background tracking-tighter hover-chromatic uppercase">
+            {{ info.name }}</h1>
+    </a>
+    <div class="flex items-center gap-6">
+        <nav
+            class="flex overflow-x-auto no-scrollbar max-w-[45%] md:max-w-none gap-6 md:gap-8 font-label-caps text-label-caps text-on-surface-variant opacity-70 whitespace-nowrap">
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/engine">THE ENGINE</a>
+            <a class="text-creative-magenta brightness-125 font-bold border-b border-creative-magenta pb-1 hover-chromatic shrink-0"
+                href="/narrative">THE NARRATIVE</a>
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/origin">THE ORIGIN</a>
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/forge">THE FORGE</a>
+        </nav>
+        <button
+            class="font-label-caps text-label-caps text-creative-magenta glass-button px-4 py-2 rounded pointer-events-none">
+            [ NARRATIVE ]
+        </button>
+    </div>
+</header>
+
+<!-- Main Dashboard Canvas -->
+<main
+    class="flex-grow grid grid-cols-1 md:grid-cols-12 gap-gutter h-full min-h-0 pb-12 z-50 overflow-y-auto no-scrollbar backdrop-blur-sm p-4 rounded-xl border border-creative-magenta/10">
+
+    <!-- Left Column: Books & Blogs -->
+    <section
+        class="md:col-span-5 flex flex-col gap-6 h-auto md:h-full overflow-visible md:overflow-y-auto no-scrollbar">
+        <!-- Literature (Books) -->
+        <div class="glass-panel bg-black/80 p-6 rounded-xl flex flex-col border-creative-magenta/20">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-headline-md text-headline-md text-on-surface">Literature</h2>
+                <span
+                    class="font-code-sm text-code-sm text-creative-magenta hud-pulse-purple border border-creative-magenta/20 px-2 py-1 rounded">PUB_LOG</span>
+            </div>
+            <div class="flex flex-col gap-4">
+                {% for book in books %}
+                <a href="{{ book.url }}" target="_blank"
+                    class="group relative p-6 border border-outline-variant/30 rounded-lg hover:border-creative-magenta/50 transition-colors cursor-crosshair block overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-creative-magenta/0 to-creative-magenta/5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="flex items-start gap-5 relative z-10">
+                        <div
+                            class="shrink-0 flex items-center justify-center w-12 h-12 bg-creative-magenta/10 border border-creative-magenta/30 rounded-lg group-hover:bg-creative-magenta/20 transition-colors shadow-[0_0_15px_rgba(168,85,247,0.1)] group-hover:shadow-[0_0_25px_rgba(168,85,247,0.3)]">
+                            <span
+                                class="material-symbols-outlined text-creative-magenta text-2xl group-hover:scale-110 transition-transform">auto_stories</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3
+                                class="font-headline-md text-xl font-bold text-on-surface group-hover:text-creative-magenta transition-colors mb-2">
+                                {{ book.title }}</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant text-sm">{{ book.desc | safe }}
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Blogs -->
+        <div class="glass-panel bg-black/80 p-6 rounded-xl flex flex-col border-creative-magenta/20">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-headline-md text-headline-md text-on-surface">Blogspots</h2>
+                <span
+                    class="font-code-sm text-code-sm text-creative-magenta hud-pulse-purple border border-creative-magenta/20 px-2 py-1 rounded">SYS_LOGS</span>
+            </div>
+            <div class="flex flex-col gap-4">
+                {% for blog in blogs %}
+                <a href="{{ blog.url }}" target="_blank"
+                    class="group relative p-4 border border-outline-variant/30 rounded-lg hover:border-creative-magenta/50 transition-colors cursor-crosshair block">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-creative-magenta/0 to-creative-magenta/5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h3 class="font-code-sm text-code-sm font-bold text-on-surface mb-1">> {{ blog.title }}</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2">{{ blog.desc }}
+                    </p>
+                    <div class="flex gap-2 mt-3">
+                        <span
+                            class="text-[10px] font-label-caps text-creative-magenta border border-creative-magenta/30 bg-creative-magenta/5 px-2 py-1 rounded">{{
+                            blog.category }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Right Column: Creative Links & Reels -->
+    <section
+        class="md:col-span-7 flex flex-col gap-6 h-auto md:h-full overflow-visible md:overflow-y-auto no-scrollbar">
+        <!-- Creative Links -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for link in creative_links %}
+            <a href="{{ link.url }}" target="_blank"
+                class="glass-panel bg-black/80 rounded-xl p-6 group cursor-crosshair block hover:border-creative-magenta/40 transition-colors">
+                <div class="flex items-center gap-3 mb-4">
+                    <span
+                        class="material-symbols-outlined text-creative-magenta text-2xl group-hover:scale-110 transition-transform">all_inclusive</span>
+                    <h2 class="font-headline-md text-lg text-on-surface hover-chromatic transition-all uppercase">{{
+                        link.platform }}</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant text-sm">{{ link.desc | safe }}</p>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Media Reels -->
+        <div class="glass-panel bg-black/80 p-6 rounded-xl flex flex-col border-creative-magenta/20">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-creative-magenta">movie</span> Visual Narratives
+            </h2>
+
+            <div class="space-y-6">
+                <!-- YouTube Subsection -->
+                <div>
+                    <h3
+                        class="font-label-caps text-label-caps text-creative-magenta/80 mb-3 border-b border-creative-magenta/20 pb-2">
+                        YouTube Content</h3>
+                    <div class="flex overflow-x-auto gap-4 pb-4 no-scrollbar">
+                        {% for video in landscape_works %}
+                        <div
+                            class="min-w-[250px] w-[250px] aspect-video bg-black/50 border border-outline-variant/30 rounded-lg overflow-hidden group relative hover:border-creative-magenta/50 transition-colors">
+                            <iframe src="{{ video }}" class="absolute inset-0 w-full h-full pointer-events-none"
+                                frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Instagram Subsection -->
+                <div>
+                    <h3
+                        class="font-label-caps text-label-caps text-creative-magenta/80 mb-3 border-b border-creative-magenta/20 pb-2">
+                        Instagram Reels</h3>
+                    <div class="flex overflow-x-auto gap-4 pb-4 no-scrollbar">
+                        {% for portrait in portrait_works %}
+                        <div
+                            class="min-w-[150px] w-[150px] aspect-[9/16] bg-black/50 border border-outline-variant/30 rounded-lg overflow-hidden group relative hover:border-creative-magenta/50 transition-colors">
+                            <iframe src="{{ portrait.url }}" class="absolute inset-0 w-full h-full pointer-events-none"
+                                frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent z-10 flex items-end p-3">
+                                <span class="font-label-caps text-[10px] text-white">{{ portrait.title }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Footer -->
+        <div class="mt-auto pt-8 pb-4 hidden md:flex justify-center items-center border-t border-outline-variant/10">
+            <div class="flex gap-8">
+                <a href="/privacy"
+                    class="font-code-sm text-[10px] text-white/40 hover:text-creative-magenta uppercase tracking-widest transition-colors">Privacy
+                    Policy</a>
+                <a href="/terms"
+                    class="font-code-sm text-[10px] text-white/40 hover:text-creative-magenta uppercase tracking-widest transition-colors">Terms
+                    of Service</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile-only Legal Footer -->
+    <div
+        class="md:hidden col-span-1 md:col-span-12 mt-8 pt-4 pb-12 flex justify-center items-center border-t border-outline-variant/10">
+        <div class="flex gap-8">
+            <a href="/privacy"
+                class="font-code-sm text-[10px] text-white/40 hover:text-creative-magenta uppercase tracking-widest transition-colors">Privacy
+                Policy</a>
+            <a href="/terms"
+                class="font-code-sm text-[10px] text-white/40 hover:text-creative-magenta uppercase tracking-widest transition-colors">Terms
+                of Service</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,658 @@
+import os
+import time
+import threading
+import requests as req
+from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
+from flask import Flask, render_template, request, make_response, redirect, url_for, session, jsonify, send_from_directory
+from datetime import datetime
+from flask_caching import Cache
+from user_agents import parse
+import firebase_admin
+from firebase_admin import credentials, db
+
+app = Flask(__name__)
+app.secret_key = os.environ.get('SECRET_KEY', 'arminx-super-secret-key')
+
+UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uploads')
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['MAX_CONTENT_LENGTH'] = 4 * 1024 * 1024  # 4 MB max limit
+
+# Firebase Init
+if os.path.exists('thakol.json'):
+    cred = credentials.Certificate('thakol.json')
+    try:
+        firebase_admin.get_app()
+    except ValueError:
+        firebase_admin.initialize_app(cred, {
+            'databaseURL': 'https://saspoworld-default-rtdb.firebaseio.com'
+        })
+
+# Security
+BLOCKED_IPS = set()
+LOGIN_ATTEMPTS = {}
+
+@app.before_request
+def block_ips():
+    from flask import abort
+    if request.remote_addr in BLOCKED_IPS:
+        abort(403)
+
+# NOTE: /robots.txt and /sitemap.xml are served by the dynamic routes below —
+# no static copies exist at the project root to shadow them.
+
+
+
+def track_visitor():
+    if request.path.startswith('/arminx') or request.path.startswith('/static'):
+        return
+    def _track(ip, user_agent_str, path, timestamp):
+        try:
+            location, country = "Unknown", "Unknown"
+            if ip and ip != '127.0.0.1':
+                try:
+                    res = req.get(f'http://ip-api.com/json/{ip}', timeout=2).json()
+                    if res.get('status') == 'success':
+                        location = f"{res.get('city', 'Unknown')}, {res.get('regionName', 'Unknown')}"
+                        country = res.get('country', 'Unknown')
+                except:
+                    pass
+            ua = parse(user_agent_str)
+            device_type = 'Mobile' if ua.is_mobile else ('Tablet' if ua.is_tablet else 'Desktop')
+            
+            if db:
+                ref = db.reference('analytics/visits')
+                ref.push({
+                    'path': path,
+                    'device_type': device_type,
+                    'browser': ua.browser.family,
+                    'os': ua.os.family,
+                    'location': location,
+                    'country': country,
+                    'timestamp': timestamp,
+                    'date': time.strftime('%Y-%m-%d', time.localtime(timestamp))
+                })
+        except Exception as e:
+            pass
+    ip = request.headers.get('X-Forwarded-For', request.remote_addr)
+    if ip and ',' in ip:
+        ip = ip.split(',')[0].strip()
+    user_agent_str = request.headers.get('User-Agent', '')
+    threading.Thread(target=_track, args=(ip, user_agent_str, request.path, time.time())).start()
+
+@app.before_request
+def before_request():
+    track_visitor()
+
+# Configure caching
+cache = Cache(app, config={'CACHE_TYPE': 'SimpleCache', 'CACHE_DEFAULT_TIMEOUT': 86400})
+
+
+# --- DATA CONFIGURATION ---
+personal_info = {
+    "name": "Arpit Ramesan",
+    "role": "AI Generalist & Orchestrator",
+    "location": "Thalassery, Kerala",
+    "email": "arpitramesan777@gmail.com",
+    "whatsapp": "919072001357",
+    "linkedin": "https://www.linkedin.com/in/arpitramesan",
+    "github": "https://github.com/arktrek",
+    "instagram": "https://www.instagram.com/paradoxic.ar",
+    "resume": "https://drive.google.com/file/d/1QJWf5WUPrECffwI6ximhWk1xE2WSOhIH/view?usp=sharing",
+    "certificates": "https://drive.google.com/drive/folders/1uV9w0H8vgq4jbhNeO_Hj0R_D3BCQpLij?usp=sharing",
+    "services_pdf": "AR-Services.pdf", 
+    "bio": "I am a 25-year-old <strong>AI Generalist, Engineer, and Digital Storyteller</strong> operating out of Thalassery, Kerala. My foundational years were shaped by a geographical transition from the hyper-industrialized, fast-paced metropolis of Bombay to the heritage-rich, traditional landscapes of Northern Kerala. This Bombay-Kerala dichotomy deeply influences my professional ethos—bridging <strong>hyper-modern computational architecture</strong> with a profound appreciation for <strong>regional cultural preservation</strong>.<br><br>Operating under digital pseudonyms such as <em>ArkTrek</em> and <em>Paradoxic</em>, my philosophy revolves around <strong>Neuro-Symbolic AI</strong>: blending the intuitive, chaotic nature of human art (the Neural) with the rigid, deterministic structure of backend engineering (the Symbolic)."
+}
+
+skills_list = ["Machine & Deep Learning", "Computer Vision & Edge AI", "Generative AI & Agents", "Backend Architecture & APIs", "Data Engineering", "Game Design & Development", "Digital Storytelling"]
+
+timeline_data = [
+    {
+        "title": "Generative AI Intern - Team Lead",
+        "entity": "Saspo World Technologies, Kochi",
+        "url": "https://saspotech.com/",
+        "dates": "Sep 2025 - Mar 2026",
+        "details": "Spearheading <strong>Generative AI systems</strong> and creative content production workflows. Orchestrating multi-model architectures (Google Veo, Wan 2.2) and directing a 4-member team to standardize prompt engineering pipelines for high-fidelity video production."
+    },
+    {
+        "title": "Software Engineering Intern",
+        "entity": "Code Craft Infotech, Bengaluru",
+        "url": "",
+        "dates": "Feb 2025 - Mar 2025",
+        "details": "Completed an intensive internship focusing on discrete task management and general software engineering practices."
+    },
+    {
+        "title": "Freelance ML Engineer (HealthTech)",
+        "entity": "Bengaluru (Remote)",
+        "url": "",
+        "dates": "Dec 2024 - Feb 2025",
+        "details": "Developed medical-grade predictive machine learning models, specifically engineering a <strong>Brain Disease Detection System (BDDS)</strong> and a <strong>Blood Cancer Detection System (BCDS)</strong>, adhering to strict precision parameters."
+    },
+    {
+        "title": "Machine Learning Engineer",
+        "entity": "Incramania Pvt. Ltd., Mattanur",
+        "url": "https://incramania.com/",
+        "dates": "Nov 2023 - Sep 2025",
+        "details": "Architected a custom <strong>Theyyam Detection System</strong> using a hybrid CNN+RNN architecture (79% accuracy). Designed production-grade backend engines for ML applications utilizing Flask."
+    },
+    {
+        "title": "B.Tech in Computer Science",
+        "entity": "St. Thomas College of Engineering",
+        "url": "https://www.stthomaskannur.ac.in/stm2/home",
+        "dates": "May 2019 - Jun 2023",
+        "details": "Graduated with 80.08% under AICTE TFW scheme. Student CTO (IEDC) and Founder of GeekZone coding club. Developed the WhatsApp DDoS Defense system, published in IJNRD."
+    }
+]
+
+flask_apps_data = [
+    {"name": "Geo Maps (Armaps)", "category": "Safety-First Navigation", "url": "https://armaps.pythonanywhere.com/", "desc": "Prioritizing safe routes over short ones, I engineered this custom web-mapping frontend to address safety concerns during long-distance travel."},
+    {"name": "File Transfer", "category": "P2P Secure Sharing", "url": "https://pin3pin.pythonanywhere.com/", "desc": "A frictionless file-sharing platform built to solve transfer issues within groups. Implements secure transfer protocols."},
+    {"name": "Wedding Page", "category": "Digital Milestone", "url": "https://dreamtie.pythonanywhere.com/", "desc": "A deeply personal project built as a digital invitation and memory hub for a family wedding in 2025."},
+    {"name": "Script Gen AI (ScriptForge)", "category": "AI Workflow Optimization", "url": "https://saspoworld.pythonanywhere.com/", "desc": "A professional hub that structures and optimizes prompts for Generative AI video projects. Streamlines the creative pipeline."},
+    {"name": "AI Agency Agent (AtlasForge)", "category": "Autonomous Business Scaling", "url": "https://aisitegen.pythonanywhere.com/", "desc": "An agentic tool utilizing the Gemini API and map data to automatically generate custom webpages for local businesses."},
+    {"name": "Studio Beyond", "category": "Regional Anime Hub", "url": "https://studiobeyond.pythonanywhere.com/", "desc": "The official platform for Kerala's first studio dedicated to original anime and Malayalam dubbing."},
+    {"name": "Quotator", "category": "Quotes Publisher", "url": "https://quotator.pythonanywhere.com/", "desc": "It is a quote sharing platform. Built for quoters and inspirers around the World!"}
+]
+
+projects_data = [
+    {"title": "Aegis Auditor", "category": "Cybersecurity", "description": "Professional-grade cybersecurity and SEO hybrid tool utilizing Python ThreadPoolExecutor and Flask for concurrent, multi-threaded site auditing.", "tags": ["Python", "Flask", "Cybersecurity"], "link": "https://github.com/ArkTrek/Aegis-Auditor"},
+    {"title": "Online News Streamer", "category": "Web Platform", "description": "A dynamic web application designed to fetch, parse, and stream real-time news updates seamlessly to end-users.", "tags": ["Web Dev", "API Integration"], "link": "https://github.com/ArkTrek/Online-News-Streamer"},
+    {"title": "WhatsApp DDoS Defense", "category": "Cybersecurity", "description": "Designed a Node.js system to detect and block logical DDoS 'bomb' messages. Achieved a 75% blocking impact.", "tags": ["Node.js", "Real-time", "Security"], "link": "https://github.com/ArkTrek/WhatsBombDetector"},
+    {"title": "Brain Disease Detection (BDDS)", "category": "Healthcare AI", "description": "Developed this CNN model to predict diseases like Alzheimer's and Tumors with 98% accuracy using MRI images.", "tags": ["CNN", "Medical Imaging", "TensorFlow"], "link": "https://github.com/arktrek/BDDS"},
+    {"title": "Theyyam Detection System", "category": "Computer Vision", "description": "Classifies ritual dance forms using a hybrid CNN+RNN architecture, achieving 79% accuracy in real-time.", "tags": ["TensorFlow", "OpenCV", "Roboflow"], "link": "https://github.com/ArkTrek/Theyyam-Detection-System"}
+]
+
+publications_data = [
+    {
+        "title": "DDoS Detection and Prevention System For WhatsApp", 
+        "journal": "IJNRD", 
+        "citation_meta": "ISSN: 2456-4184 | Vol.8, Issue 6 | Jun 2023", 
+        "details": "Led a 4-member team to build a custom script interfacing directly with WhatsApp Web. It continuously monitors traffic and automatically blocks attackers sending rapid spam.", 
+        "link": "https://ijnrd.org/papers/IJNRD2306421.pdf"
+    },
+    {
+    "title": "A Neuro-Symbolic Retrieval Framework Using Asymmetric Key Association and Bidirectional N-Gram Alignment", 
+    "journal": "Currently Researching", 
+    "citation_meta": "In Progress (2026)", 
+    "details": "Presents Tron, a deterministic neuro-symbolic retrieval framework that combines asymmetric key association, bidirectional N-gram alignment, and knowledge graph reasoning to perform explainable, sub-millisecond retrieval without vector generation or similarity search.",
+    "link": "#"
+    }
+]
+
+books_data = [
+    {"title": "Worlds apart we are: Part-1", "url": "https://a.co/d/cFT21Rq", "desc": "A dark fantasy epic where divine and demonic legacies collide. Exploring themes of destiny and war."},
+    {"title": "Words untold, Worlds unkown", "url": "https://amzn.in/d/4bzH6h1", "desc": "A narrative on resilience and transformation, learning to find beauty in the mundane as cherished aspirations shift."},
+    {"title": "A Paradoxic Mind", "url": "https://a.co/d/jebvymD", "desc": "A visual and poetic journey capturing ecstatic paradoxes through my camera lens, paired with scribbled quotes."}
+]
+
+blogs_data = [
+    {"title": "Plexark", "category": "Technical Milestone Journal", "url": "https://plexark.blogspot.com/", "desc": "Chronicling my transition from a CS graduate to a proficient AI Engineer. Documents my journey with C/C++, product solutions, and AI agents."},
+    {"title": "CyberSyst", "category": "Digital Defense Insights", "url": "https://cybersyst.blogspot.com/", "desc": "Technical explorations into cybersecurity concepts, system vulnerabilities, and modern digital defense mechanisms."},
+    {"title": "Paradoxic Arc", "category": "Creative & Narrative Origin", "url": "https://paradoxicarc.blogspot.com/", "desc": "My foundational blog for storytelling, poetry, and the philosophical paradoxes of life that fuel my creative projects."}
+]
+
+landscape_works = [
+    "https://www.youtube.com/embed/DIe0gNzgtbU", 
+    "https://www.youtube.com/embed/TEJkFgQe14w", 
+    "https://www.youtube.com/embed/_lHGZMeKZME", 
+    "https://www.youtube.com/embed/RvS_FJYBMA4", 
+    "https://www.youtube.com/embed/iiI_qW14BUQ"
+]
+portrait_works = [
+    {"title": "Republic Day", "url": "https://www.instagram.com/p/DT8Zx0OgUtX/embed"}, 
+    {"title": "Sanju: Rain", "url": "https://www.instagram.com/reel/DSdCZSpkuzo/embed"},
+    {"title": "Umesh's Story", "url": "https://www.instagram.com/p/DVNUeJlEQr6/embed"}, 
+    {"title": "Noir Aesthetics", "url": "https://www.instagram.com/p/DVJdBcmkuM1/embed"},
+    {"title": "Hero Concept", "url": "https://www.instagram.com/p/DVLopjhkswW/embed"},
+    {"title": "Visual Reel 1", "url": "https://www.instagram.com/reel/DU44FWIEZwu/embed"},
+    {"title": "Visual Reel 2", "url": "https://www.instagram.com/reel/DUYNgeoEVWt/embed"},
+    {"title": "Visual Reel 3", "url": "https://www.instagram.com/reel/DRP5LcsEiP2/embed"},
+    {"title": "Visual Reel 4", "url": "https://www.instagram.com/reel/DVdtZ2wkRPK/embed"},
+    {"title": "Visual Reel 5", "url": "https://www.instagram.com/reel/DbAyCQnS5Pg/embed"},
+    {"title": "Visual Reel 6", "url": "https://www.instagram.com/reel/DVqX6F4CXYI/embed"},
+    {"title": "Visual Reel 7", "url": "https://www.instagram.com/reel/DTPJk50EWil/embed"}
+]
+
+creative_links = [
+    {"platform": "YouTube Content", "url": "https://www.youtube.com/@mrplexar", "desc": "The primary channel representing my content creation portfolio, featuring diverse video explorations and GenAI experiments."},
+    {"platform": "Gaming Channel", "url": "https://www.youtube.com/@theplexar2383", "desc": "A dedicated space for interactive entertainment, focusing on gaming playthroughs and immersive streaming experiences."},
+    {"platform": "Pinterest", "url": "https://in.pinterest.com/paradoxicar/", "desc": "Curated mood boards for design inspiration, visual aesthetics, and structural creative ideas for world-building."},
+    {"platform": "Spotify Podcast", "url": "https://open.spotify.com/show/4PbOAlPUa408gfy0WMT2Wo", "desc": "An emotional podcast focusing on resilience and improvement. I discuss teen-centric topics and motivational insights."},
+    {"platform": "Telegram Hub", "url": "https://t.me/theskis", "desc": "A dedicated channel showcasing my love for natural photography, specifically capturing the beauty of skies and cloud structures."}
+]
+
+# --- SERVICES & BUNDLES DATA ---
+core_services_data = [
+    {
+        "title": "Full-Stack Web Applications (AI-Ready Backends)",
+        "theme": "cyan",
+        "pricing_inr": "₹5,000 - ₹10,000+",
+        "pricing_usd": "$60 - $120+",
+        "description": "Scalable web platforms tailored for artificial intelligence integrations, utilizing robust frameworks like <strong class='text-cyan-300'>Flask and Node.js</strong>. Pricing scales based on infrastructure requirements, ranging from basic backend deployments to full production stacks with custom domain routing."
+    },
+    {
+        "title": "Generative AI Content Creation & Orchestration",
+        "theme": "pink",
+        "pricing_inr": "Starts at ₹2,500 / min",
+        "pricing_usd": "Starts at $30 / min",
+        "description": "Automated, high-fidelity media generation utilizing cutting-edge visual and text models. This includes promotional content processing and creative movie-grade productions backed by custom script options."
+    },
+    {
+        "title": "Custom ML / LLM Systems",
+        "theme": "orange",
+        "pricing_inr": "Starts at ₹10,000",
+        "pricing_usd": "Starts at $120",
+        "description": "Bespoke deep learning systems and large language model integrations. The initial cost accounts for primary GPU compute and foundational training time, scaling relative to additional feature requests and dataset complexity under strict non-disclosure."
+    },
+    {
+        "title": "Technical Tutoring & Mentorship",
+        "theme": "purple",
+        "pricing_inr": "₹1,000 - ₹2,000 / hr",
+        "pricing_usd": "$15 - $35 / hr",
+        "description": "Structured learning paths breaking down complex computer science fundamentals, deep learning implementations, and system deployments. Includes hands-on <strong class='text-purple-300'>code-along guidance</strong> in Python and serverless architectures."
+    }
+]
+
+value_bundles_data = [
+    {
+        "title": "The 10x Intelligent Enterprise Stack",
+        "tag": "Web + AI/ML",
+        "pricing_inr": "₹50,000",
+        "pricing_usd": "$600",
+        "synergy": "A comprehensive web application heavily integrated with either custom-trained LLMs or commercial foundation models. Includes the implementation of Retrieval-Augmented Generation (RAG) architectures for highly contextual querying, alongside custom API routing and scalable backend design for token management."
+    },
+    {
+        "title": "The 10x Autonomous Media Machine",
+        "tag": "Gen AI + Creative Multimedia",
+        "pricing_inr": "₹40,000",
+        "pricing_usd": "$480",
+        "synergy": "An entirely automated content creation pipeline utilizing n8n and advanced orchestration architectures to continuously generate and process media. Includes direct API integrations for automatic content publishing to target social media platforms."
+    },
+    {
+        "title": "The 10x \"Zero to Deployment\" Masterclass",
+        "tag": "Tutoring + Portfolio Build",
+        "pricing_inr": "₹45,000 - ₹60,000",
+        "pricing_usd": "$550 - $750",
+        "synergy": "A 3-week immersive apprenticeship focusing strictly on production-level, industry-standard machine learning and Python engineering. Architect hybrid models (CNN+RNN), implement defensive real-time protocols via Node.js, and execute a full serverless deployment via Vercel."
+    }
+]
+
+@app.context_processor
+def inject_global_data():
+    return dict(info=personal_info)
+
+
+# --- SEO ENDPOINTS ---
+@app.route('/robots.txt')
+def robots():
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        f"Sitemap: {request.url_root}sitemap.xml"
+    ]
+    response = make_response("\n".join(lines))
+    response.headers["Content-Type"] = "text/plain"
+    return response
+
+@app.route('/sitemap.xml')
+def sitemap():
+    pages = ['home', 'creative', 'technical', 'privacy', 'terms']
+    base_url = request.url_root.rstrip('/')
+    today = datetime.today().strftime('%Y-%m-%d')
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for page in pages:
+        url = base_url + ('' if page == 'home' else f'/{page}')
+        priority = "1.0" if page == "home" else "0.8"
+        xml.append('  <url>')
+        xml.append(f'    <loc>{url}</loc>')
+        xml.append(f'    <lastmod>{today}</lastmod>')
+        xml.append(f'    <changefreq>weekly</changefreq>')
+        xml.append(f'    <priority>{priority}</priority>')
+        xml.append('  </url>')
+    xml.append('</urlset>')
+    response = make_response("\n".join(xml))
+    response.headers["Content-Type"] = "application/xml"
+    return response
+
+# --- PAGE ROUTES ---
+@app.route('/')
+@cache.cached(timeout=86400)
+def home():
+    meta = {
+        "title": f"Access Protocol | {personal_info['name']}",
+        "desc": "Portfolio of Arpit Ramesan, an AI Generalist & Orchestrator specializing in Generative AI workflows, advanced computer vision, and secure scalable backend architectures.",
+        "url": "/",
+        "keywords": "AI Generalist, Generative AI, Computer Vision, Backend Architecture, Python, Machine Learning, Portfolio, Arpit Ramesan"
+    }
+    return render_template('index.html', meta=meta)
+
+@app.route('/technical')
+@cache.cached(timeout=86400)
+def technical():
+    meta = {
+        "title": f"Technical Architecture | {personal_info['name']}",
+        "desc": "Deep dive into the backend engineering, AI model orchestration, and server architectures built by Arpit Ramesan.",
+        "url": "/technical",
+        "keywords": "Backend Engineering, AI Orchestration, Flask, Python, API Development, System Architecture, Arpit Ramesan"
+    }
+    return render_template('technical.html', meta=meta,
+                           web_apps=flask_apps_data, 
+                           projects=projects_data, 
+                           publications=publications_data,
+                           skills=skills_list, 
+                           timeline=timeline_data,
+                           core_services=core_services_data, 
+                           bundles=value_bundles_data)
+
+@app.route('/creative')
+@cache.cached(timeout=86400)
+def creative():
+    meta = {
+        "title": f"The Narrative | {personal_info['name']}",
+        "desc": "Exploring the literary works, digital storytelling, and creative media portfolios of Arpit Ramesan.",
+        "url": "/creative",
+        "keywords": "Creative Media, Digital Storytelling, Generative Art, UI/UX Design, Literary Works, Arpit Ramesan"
+    }
+    return render_template('creative.html', meta=meta,
+                           books=books_data, 
+                           creative_links=creative_links, 
+                           blogs=blogs_data, 
+                           portrait_works=portrait_works, 
+                           landscape_works=landscape_works)
+
+@app.route('/privacy')
+@cache.cached(timeout=86400)
+def privacy(): 
+    meta = {
+        "title": f"Privacy Policy | {personal_info['name']}", 
+        "desc": "Privacy Policy and Data Governance protocols for Arpit Ramesan's portfolio and AI services.",
+        "url": "/privacy",
+        "keywords": "Privacy Policy, Data Governance, Terms, Compliance"
+    }
+    return render_template('privacy.html', meta=meta, theme="narrative")
+
+@app.route('/terms')
+@cache.cached(timeout=86400)
+def terms(): 
+    meta = {
+        "title": f"Terms of Use | {personal_info['name']}", 
+        "desc": "Operational protocols, API billing terms, and terms of engagement for services rendered by Arpit Ramesan.",
+        "url": "/terms",
+        "keywords": "Terms of Service, Operational Protocols, Terms of Use, Agreement"
+    }
+    return render_template('terms.html', meta=meta, theme="engine")
+
+# --- ERROR PAGES ---
+@app.errorhandler(404)
+def page_not_found(error):
+    meta = {
+        "title": f"404 — Route Not Found | {personal_info['name']}",
+        "desc": "The requested route does not exist on this system.",
+    }
+    return render_template('errors.html', meta=meta,
+                           code=404,
+                           title="Route Not Found",
+                           message="The path you requested does not map to any known protocol on this system. It may have been moved, decommissioned, or never existed.",
+                           accent="research-amber",
+                           primary_href="/", primary_label="Return to Access Protocol",
+                           secondary_href="/technical", secondary_label="Browse The Engine"), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    meta = {
+        "title": f"500 — System Fault | {personal_info['name']}",
+        "desc": "An internal system fault occurred.",
+    }
+    return render_template('errors.html', meta=meta,
+                           code=500,
+                           title="System Fault",
+                           message="An unexpected fault interrupted this request. The core systems remain operational — please retry your navigation.",
+                           accent="tech-cyan",
+                           primary_href="/", primary_label="Return to Access Protocol"), 500
+
+# --- ARMINX DASHBOARD ---
+@app.route('/arminx', methods=['GET', 'POST'])
+def arminx_login():
+    if session.get('arminx_logged_in'):
+        return redirect(url_for('arminx_dashboard'))
+    
+    error = None
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        
+        if username and password:
+            is_valid = False
+            try:
+                logs_ref = db.reference('Logs').get()
+                if logs_ref:
+                    db_un = str(logs_ref.get('un', ''))
+                    db_pd = str(logs_ref.get('pd', ''))
+                    
+                    # Encryption system support: check if DB uses hashed strings, else fallback
+                    if db_un.startswith('scrypt:') or db_un.startswith('pbkdf2:'):
+                        un_match = check_password_hash(db_un, username)
+                    else:
+                        un_match = (username == db_un)
+                        
+                    if db_pd.startswith('scrypt:') or db_pd.startswith('pbkdf2:'):
+                        pd_match = check_password_hash(db_pd, password)
+                    else:
+                        pd_match = (password == db_pd)
+                        
+                    if un_match and pd_match:
+                        is_valid = True
+            except Exception as e:
+                print(f"Auth error: {e}")
+            
+            if is_valid:
+                session['arminx_logged_in'] = True
+                if request.remote_addr in LOGIN_ATTEMPTS:
+                    del LOGIN_ATTEMPTS[request.remote_addr]
+                return redirect(url_for('arminx_dashboard'))
+            else:
+                ip = request.remote_addr
+                LOGIN_ATTEMPTS[ip] = LOGIN_ATTEMPTS.get(ip, 0) + 1
+                if LOGIN_ATTEMPTS[ip] >= 3:
+                    BLOCKED_IPS.add(ip)
+                error = "Invalid credentials. Access Denied."
+        else:
+            ip = request.remote_addr
+            LOGIN_ATTEMPTS[ip] = LOGIN_ATTEMPTS.get(ip, 0) + 1
+            if LOGIN_ATTEMPTS[ip] >= 3:
+                BLOCKED_IPS.add(ip)
+            error = "Please provide both identity and passkey."
+            
+    meta = {
+        "title": "ARMINX Terminal System",
+        "desc": "Secure backend terminal access point.",
+        "url": "/arminx",
+        "robots": "noindex, nofollow"
+    }
+    return render_template('arminx_login.html', error=error, meta=meta)
+
+@app.route('/arminx/logout')
+def arminx_logout():
+    session.pop('arminx_logged_in', None)
+    return redirect(url_for('arminx_login'))
+
+@app.route('/arminx/dashboard')
+def arminx_dashboard():
+    if not session.get('arminx_logged_in'):
+        return redirect(url_for('arminx_login'))
+    
+    analytics_data = []
+    if db:
+        try:
+            ref = db.reference('analytics/visits')
+            data = ref.get()
+            if data:
+                for k, v in data.items():
+                    analytics_data.append(v)
+        except Exception as e:
+            print(f"Error fetching analytics: {e}")
+            
+    files = []
+    for filename in os.listdir(app.config['UPLOAD_FOLDER']):
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        if os.path.isfile(filepath):
+            files.append({
+                'name': filename,
+                'size': os.path.getsize(filepath),
+                'date': datetime.fromtimestamp(os.path.getmtime(filepath)).strftime('%Y-%m-%d %H:%M:%S')
+            })
+            
+    meta = {
+        "title": "ARMINX Dashboard",
+        "desc": "Secure administrative dashboard matrix.",
+        "url": "/arminx/dashboard",
+        "robots": "noindex, nofollow"
+    }
+    return render_template('arminx_dashboard.html', analytics=analytics_data, files=files, meta=meta)
+
+@app.route('/arminx/upload', methods=['POST'])
+def arminx_upload():
+    if not session.get('arminx_logged_in'):
+        return jsonify({'error': 'Unauthorized'}), 401
+        
+    if 'file' not in request.files:
+        return redirect(url_for('arminx_dashboard'))
+        
+    file = request.files['file']
+    if file.filename == '':
+        return redirect(url_for('arminx_dashboard'))
+        
+    if file:
+        filename = secure_filename(file.filename)
+        file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+        with open('log.txt', 'a') as f:
+            f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] UPLOAD: {filename}\n")
+        
+    return redirect(url_for('arminx_dashboard'))
+
+@app.route('/arminx/delete/<filename>', methods=['POST'])
+def arminx_delete(filename):
+    if not session.get('arminx_logged_in'):
+        return jsonify({'error': 'Unauthorized'}), 401
+        
+    safe_filename = secure_filename(filename)
+    filepath = os.path.join(app.config['UPLOAD_FOLDER'], safe_filename)
+    try:
+        if os.path.exists(filepath):
+            os.remove(filepath)
+            with open('log.txt', 'a') as f:
+                f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] DELETE: {safe_filename}\n")
+    except Exception as e:
+        print(f"Delete Error: {e}")
+        return jsonify({'error': str(e)}), 500
+    
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest' or request.is_json or request.accept_mimetypes.accept_json:
+        return jsonify({'status': 'success'})
+    return redirect(url_for('arminx_dashboard'))
+
+@app.route('/arminx/api/whoami')
+def arminx_whoami_api():
+    try:
+        from whoami import get_my_ip, IPType
+        import os
+        
+        # Fetch the IPv4 address using the whoami library
+        ip = get_my_ip(IPType.IPv4)
+        
+        # Store the IP to a text file
+        log_path = os.path.join(app.root_path, 'whoami_ips.txt')
+        with open(log_path, 'a') as f:
+            f.write(f"Identity Logged: {ip}\n")
+            
+        return jsonify({'ip': ip, 'message': f"System Identity: {ip}"})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/arminx/api/ping')
+def arminx_ping_api():
+    import subprocess
+    import re
+    from flask import Response
+    
+    host = request.args.get('host', '127.0.0.1')
+    if not re.match(r'^[a-zA-Z0-9.\-]+$', host):
+        return "Invalid hostname.", 400
+
+    def generate():
+        try:
+            # -n 4 is Windows specific ping
+            process = subprocess.Popen(['ping', '-n', '4', host], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+            for line in iter(process.stdout.readline, ''):
+                if line:
+                    yield line
+            process.stdout.close()
+            process.wait()
+        except Exception as e:
+            yield str(e)
+            
+    return Response(generate(), mimetype='text/plain')
+
+@app.route('/arminx/download/<filename>')
+def arminx_download(filename):
+    if not session.get('arminx_logged_in'):
+        return redirect(url_for('arminx_login'))
+    return send_from_directory(app.config['UPLOAD_FOLDER'], secure_filename(filename), as_attachment=True)
+
+@app.route('/arminx/export/csv')
+def arminx_export_csv():
+    if not session.get('arminx_logged_in'):
+        return redirect(url_for('arminx_login'))
+    
+    import io, csv
+    si = io.StringIO()
+    cw = csv.writer(si)
+    cw.writerow(['Date', 'Path', 'Device Type', 'OS', 'Browser', 'Country', 'Region', 'City'])
+    
+    if db:
+        try:
+            data = db.reference('analytics/visits').get()
+            if data:
+                for k, v in data.items():
+                    cw.writerow([
+                        v.get('date', ''), v.get('path', ''),
+                        v.get('device_type', ''), v.get('os', ''), v.get('browser', ''),
+                        v.get('country', ''), v.get('region', ''), v.get('city', '')
+                    ])
+        except Exception as e:
+            print(f"Export error: {e}")
+            
+    output = make_response(si.getvalue())
+    output.headers["Content-Disposition"] = "attachment; filename=arminx_analytics.csv"
+    output.headers["Content-type"] = "text/csv"
+    return output
+
+
+@app.after_request
+def add_security_headers(response):
+    # Content-Security-Policy: all scripts load from /static (no inline handlers,
+    # no Tailwind runtime compiler), so 'unsafe-eval' and 'unsafe-inline' are gone.
+    csp = (
+        "default-src 'self'; "
+        "script-src 'self' https://cdnjs.cloudflare.com; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data: https: http:; "
+        "frame-src 'self' https://www.youtube.com https://www.instagram.com; "
+        "connect-src 'self';"
+    )
+    response.headers['Content-Security-Policy'] = csp
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    if request.path.startswith('/static/'):
+        response.headers['Cache-Control'] = 'public, max-age=604800, immutable'
+    else:
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    return response
+
+if __name__ == '__main__':
+    app.run(debug=False, host='0.0.0.0', port=5000)

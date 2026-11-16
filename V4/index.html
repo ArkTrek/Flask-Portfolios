@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Landing View: 3D Coin Navigation Gateway -->
+<div id="landing-view" class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-1000 z-40 bg-[#050505] overflow-hidden select-none">
+
+    <!-- Ambient Background Animations -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute top-[10%] -left-[10%] w-[50vw] h-[50vw] max-w-[800px] max-h-[800px] bg-creative-magenta/15 rounded-full blur-[120px] mix-blend-screen animate-float-slow"></div>
+        <div class="absolute bottom-[10%] -right-[10%] w-[50vw] h-[50vw] max-w-[800px] max-h-[800px] bg-tech-cyan/10 rounded-full blur-[120px] mix-blend-screen animate-float-slow-rev"></div>
+        <div class="absolute inset-[-100%] opacity-[0.03] animate-landing-grid" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px; transform: perspective(1000px) rotateX(60deg);"></div>
+    </div>
+
+    <!-- Style overrides for keyframe animations -->
+    <style>
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 10%) scale(1.1); }
+        }
+        @keyframes floatSlowRev {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-5%, -10%) scale(1.1); }
+        }
+        @keyframes landingGridMove {
+            0% { transform: perspective(1000px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(1000px) rotateX(60deg) translateY(60px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 12s ease-in-out infinite;
+        }
+        .animate-float-slow-rev {
+            animation: floatSlowRev 15s ease-in-out infinite;
+        }
+        .animate-landing-grid {
+            animation: landingGridMove 40s linear infinite;
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto w-full">
+        <!-- Title & Identity -->
+        <div class="mb-4 md:mb-6 text-center animate-fade-in-up">
+            <h1 class="font-display-xl text-3xl md:text-5xl text-white uppercase tracking-widest mb-2 font-bold">{{ info.name }}</h1>
+            <p class="font-code-sm tracking-[0.2em] uppercase text-xs md:text-sm text-white/80 mb-1.5 font-medium">
+                {{ info.role }}
+            </p>
+            <p class="font-code-sm tracking-[0.3em] uppercase text-[11px] text-white/50">
+                <span class="text-creative-magenta">NEURAL</span> &bull; <span class="text-tech-cyan">SYMBOLIC</span> AI
+            </p>
+        </div>
+
+        <!-- 3D Coin Canvas Gateway Container -->
+        <div id="coin-canvas-container" 
+             class="relative w-full max-w-[480px] h-[340px] md:h-[400px] mx-auto flex items-center justify-center transition-transform duration-300"
+             role="region"
+             aria-label="Interactive 3D Coin Gateway">
+            <!-- Three.js Canvas injected dynamically via coin-gateway.js -->
+        </div>
+
+        <!-- Dynamic Paradigm HUD Status Badge -->
+        <div class="mt-2 md:mt-4 flex flex-col items-center gap-2 pointer-events-none select-none z-10">
+            <div id="coin-facing-badge" 
+                 class="font-code-sm text-xs tracking-[0.25em] uppercase px-4 py-1.5 rounded-full border border-white/20 bg-white/5 text-white/80 transition-all duration-300">
+                <span id="badge-dot" class="inline-block w-2 h-2 rounded-full mr-2 bg-white/50 animate-pulse"></span>
+                <span id="badge-text">INITIALIZING GATEWAY...</span>
+            </div>
+            <p class="font-code-sm text-white/40 text-[11px] tracking-widest uppercase flex items-center gap-1.5">
+                <span class="inline-block text-creative-magenta animate-pulse">✦</span>
+                Hover to Inspect &bull; Click to Enter Paradigm
+                <span class="inline-block text-tech-cyan animate-pulse">✦</span>
+            </p>
+        </div>
+
+        <!-- Keyboard / Accessible Screen Reader Links (visually hidden, accessible on Tab focus) -->
+        <div class="relative z-20">
+            <a href="/creative" 
+               class="focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-creative-magenta focus:text-white focus:font-code-sm focus:text-xs focus:rounded-full focus:shadow-2xl"
+               style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                Enter Creative Paradigm
+            </a>
+            <a href="/technical" 
+               class="focus:fixed focus:top-4 focus:left-48 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-tech-cyan focus:text-black focus:font-code-sm focus:text-xs focus:rounded-full focus:shadow-2xl"
+               style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                Enter Technical Paradigm
+            </a>
+        </div>
+
+        <!-- Direct Fallback Links (Noscript / JS disabled) -->
+        <noscript>
+            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/creative" class="px-8 py-3 rounded-full bg-creative-magenta text-white font-code-sm text-xs tracking-widest uppercase hover:brightness-125 transition-all">
+                    Creative Paradigm &rarr;
+                </a>
+                <a href="/technical" class="px-8 py-3 rounded-full border border-tech-cyan text-tech-cyan font-code-sm text-xs tracking-widest uppercase hover:bg-tech-cyan hover:text-black transition-all">
+                    Technical Architecture &rarr;
+                </a>
+            </div>
+        </noscript>
+    </div>
+</div>
+
+<!-- Cinematic Neural-Symbolic Loading Screen Overlay -->
+<div id="coin-gateway-loader" 
+     class="fixed inset-0 flex flex-col items-center justify-center bg-[#050505]/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-opacity duration-500 ease-out" 
+     style="z-index: 9999;"
+     role="status" 
+     aria-live="polite" 
+     aria-hidden="true">
+    
+    <!-- Atmospheric Ambient Glow Orb -->
+    <div id="loader-glow-orb" class="absolute w-[380px] h-[380px] rounded-full blur-[110px] pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col items-center max-w-md px-6 text-center">
+        <!-- Dual Quantum / Cyber Spinner -->
+        <div class="relative w-24 h-24 mb-8">
+            <div id="loader-ring-outer" class="absolute inset-0 border-2 border-transparent border-t-white rounded-full animate-spin" style="animation-duration: 1.2s;"></div>
+            <div id="loader-ring-inner" class="absolute inset-3 border border-transparent border-b-white/60 rounded-full animate-spin" style="animation-duration: 2s; animation-direction: reverse;"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <span id="loader-icon" class="material-symbols-outlined text-3xl text-white animate-pulse">memory</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Status Typography -->
+        <div class="space-y-2">
+            <p id="loader-status-sub" class="font-code-sm text-[11px] tracking-[0.3em] uppercase text-white/50">
+                ESTABLISHING CONNECTION
+            </p>
+            <h2 id="loader-status-main" class="font-display-xl text-xl md:text-2xl font-bold tracking-widest text-white uppercase drop-shadow-lg">
+                INITIALIZING GATEWAY...
+            </h2>
+        </div>
+
+        <!-- High-tech Progress Indicator Bar -->
+        <div class="w-56 h-[3px] bg-white/10 rounded-full mt-7 overflow-hidden">
+            <div id="loader-progress-bar" class="h-full w-0 transition-all duration-700 ease-out"></div>
+        </div>
+
+        <p class="font-code-sm text-[10px] text-white/30 tracking-[0.35em] uppercase mt-5">
+            NEURO-SYMBOLIC ROUTING PROTOCOL
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Three.js CDN (whitelisted in CSP) with local fallback -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  if (typeof THREE === 'undefined') {
+    document.write('<script src="{{ url_for('static', filename='js/three.min.js') }}"><\/script>');
+  }
+</script>
+<!-- 3D Coin Gateway Navigation Controller -->
+<script src="{{ url_for('static', filename='js/coin-gateway.js') }}" defer></script>
+{% endblock %}

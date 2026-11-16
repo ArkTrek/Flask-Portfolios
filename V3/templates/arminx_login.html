@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block loader %}<div id="loader-wrapper" class="loader" role="status" aria-label="Loading secure terminal"><div class="loader-ring"></div><div class="loader-copy">Initialising secure access</div></div>{% endblock %}
+{% block content %}
+<section id="terminal-container" class="container terminal-page">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow" style="color:var(--color-mint)">Private Workspace</div>
+            <h1 class="section-title">ARMINX Access.</h1>
+        </div>
+        <p class="section-note">A secure administrative surface for visitor analytics, files, and system diagnostics. This interface is not indexed by search engines.</p>
+    </div>
+    <div class="terminal-box">
+        <div class="terminal-top">
+            <span>arminx_kernel_v2.0.4</span>
+            <span>SESSION LOCKED</span>
+        </div>
+        <div id="terminal-output" class="terminal-content">
+            <div>System initialized. Awaiting protocol override.</div>
+            {% if error %}<div style="color:var(--color-coral);margin-top:12px">ACCESS DENIED: {{ error }}</div>{% endif %}
+        </div>
+        <div class="terminal-content" style="padding-top:0;display:flex;align-items:center;gap:10px">
+            <label for="terminal-input">&gt;</label>
+            <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+        </div>
+    </div>
+    <p class="section-note" style="margin-top:15px;font-size:.72rem">Type <strong style="color:var(--color-mint)">help</strong> for commands or <strong style="color:var(--color-mint)">tron</strong> to begin authentication.</p>
+    <form id="login-form" method="POST" action="/arminx" class="hidden">
+        <input type="hidden" name="username" id="hidden-username">
+        <input type="hidden" name="password" id="hidden-password">
+    </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/arminx-login.js', v='2.4.2') }}" defer></script>{% endblock %}

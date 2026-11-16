@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- TopAppBar -->
+<header class="flex justify-between items-start w-full bg-transparent flex-shrink-0 mb-8 z-50">
+    <a href="/" class="flex items-center gap-4 group cursor-pointer hover:bg-white/5 p-2 rounded transition-all duration-500">
+        <span class="material-symbols-outlined text-tech-cyan text-[32px] group-hover:scale-105 transition-transform" style="font-variation-settings: 'FILL' 1;">terminal</span>
+        <h1 class="font-display-xl text-[24px] md:text-[32px] text-on-background tracking-tighter hover-chromatic uppercase">{{ info.name }}</h1>
+    </a>
+    <div class="flex items-center gap-6">
+        <nav class="flex overflow-x-auto no-scrollbar max-w-[45%] md:max-w-none gap-6 md:gap-8 font-label-caps text-label-caps text-on-surface-variant opacity-70 whitespace-nowrap">
+            <a class="text-tech-cyan brightness-125 font-bold border-b border-tech-cyan pb-1 hover-chromatic shrink-0" href="/engine">THE ENGINE</a>
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/narrative">THE NARRATIVE</a>
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/origin">THE ORIGIN</a>
+            <a class="hover:text-on-background transition-colors hover-chromatic shrink-0" href="/forge">THE FORGE</a>
+        </nav>
+        <button class="font-label-caps text-label-caps text-tech-cyan glass-button px-4 py-2 rounded pointer-events-none">
+            [ ENGINE ]
+        </button>
+    </div>
+</header>
+
+<!-- Main Dashboard Canvas -->
+<main class="flex-grow grid grid-cols-1 md:grid-cols-12 gap-gutter h-full min-h-0 pb-12 z-50 overflow-y-auto no-scrollbar">
+    
+    <!-- Left Column: Flask & Web Apps -->
+    <section class="md:col-span-4 flex flex-col gap-4 h-auto md:h-full overflow-visible no-scrollbar">
+        <!-- Connect / Socials -->
+        <div class="glass-panel p-4 rounded-xl flex flex-col border-tech-cyan/20">
+            <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-tech-cyan text-sm">hub</span> CONNECT_NODES
+            </h3>
+            <div class="flex gap-2">
+                <a href="{{ info.github }}" target="_blank" class="flex-1 flex flex-col items-center justify-center p-2 bg-tech-cyan/5 border border-tech-cyan/20 rounded hover:border-tech-cyan hover:bg-tech-cyan/20 transition-colors text-tech-cyan font-label-caps text-[10px] group">
+                    <span class="material-symbols-outlined text-xl mb-1 group-hover:scale-110 transition-transform">code</span> GITHUB
+                </a>
+                <a href="{{ info.linkedin }}" target="_blank" class="flex-1 flex flex-col items-center justify-center p-2 bg-tech-cyan/5 border border-tech-cyan/20 rounded hover:border-tech-cyan hover:bg-tech-cyan/20 transition-colors text-tech-cyan font-label-caps text-[10px] group">
+                    <span class="material-symbols-outlined text-xl mb-1 group-hover:scale-110 transition-transform">share</span> LINKEDIN
+                </a>
+                <a href="mailto:{{ info.email }}" class="flex-1 flex flex-col items-center justify-center p-2 bg-tech-cyan/5 border border-tech-cyan/20 rounded hover:border-tech-cyan hover:bg-tech-cyan/20 transition-colors text-tech-cyan font-label-caps text-[10px] group">
+                    <span class="material-symbols-outlined text-xl mb-1 group-hover:scale-110 transition-transform">mail</span> EMAIL
+                </a>
+            </div>
+        </div>
+        
+        <!-- Research / Publications -->
+        <div class="glass-panel p-6 rounded-xl flex flex-col border-tech-cyan/20 shrink-0">
+            <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-tech-cyan text-sm">science</span> RESEARCH_LOGS
+            </h3>
+            <div class="flex flex-col gap-3">
+                {% for pub in publications %}
+                <a href="{{ pub.link }}" target="_blank" class="group relative p-4 bg-tech-cyan/5 border border-tech-cyan/20 rounded-lg hover:border-tech-cyan hover:bg-tech-cyan/10 transition-colors cursor-crosshair">
+                    <h4 class="font-headline-md text-sm text-white group-hover:text-tech-cyan transition-colors mb-1">{{ pub.title }}</h4>
+                    <p class="font-code-sm text-[10px] text-tech-cyan/80 mb-2">{{ pub.journal }} {% if pub.citation_meta %}| {{ pub.citation_meta }}{% endif %}</p>
+                    <p class="font-body-md text-xs text-on-surface-variant line-clamp-2">{{ pub.details }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-xl flex flex-col flex-1 md:overflow-hidden min-h-0 md:min-h-[400px]">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                    <span class="material-symbols-outlined text-tech-cyan text-xl">account_tree</span> Core Projects
+                </h2>
+                <span class="font-code-sm text-code-sm text-tech-cyan hud-pulse-cyan border border-tech-cyan/20 px-2 py-1 rounded">SYS_ARCH</span>
+            </div>
+            
+            <div class="flex-grow overflow-visible md:overflow-y-auto no-scrollbar flex flex-col gap-5 pb-4">
+                {% for proj in projects %}
+                <a href="{{ proj.link }}" target="_blank" class="group relative p-5 bg-white/5 border border-outline-variant/30 rounded-xl hover:border-tech-cyan hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] transition-all cursor-crosshair block overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-r from-tech-cyan/0 via-tech-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:animate-[scanline_2s_linear_infinite]"></div>
+                    <div class="absolute left-0 top-0 w-1 h-full bg-tech-cyan/20 group-hover:bg-tech-cyan transition-colors"></div>
+                    
+                    <div class="flex justify-between items-start mb-2 pl-2">
+                        <h3 class="font-headline-md text-lg font-bold text-white group-hover:text-tech-cyan transition-colors">{{ proj.title }}</h3>
+                        <span class="font-code-sm text-[10px] text-tech-cyan/40 bg-tech-cyan/10 px-2 rounded group-hover:text-tech-cyan">ID:{{ "%03d" | format(loop.index0) }}</span>
+                    </div>
+                    
+                    <p class="font-body-md text-sm text-on-surface-variant line-clamp-2 pl-2 mb-4 group-hover:text-on-surface transition-colors">{{ proj.description }}</p>
+                    
+                    <div class="flex gap-2 pl-2 flex-wrap">
+                        {% for tag in proj.tags %}
+                        <span class="text-[9px] font-label-caps text-tech-cyan border border-tech-cyan/30 bg-tech-cyan/10 px-2 py-1 rounded-sm uppercase tracking-wider">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Center Column: Main ML Projects (Bento) -->
+    <section class="md:col-span-8 flex flex-col gap-4 h-auto md:h-full overflow-visible md:overflow-y-auto no-scrollbar">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for app in web_apps %}
+            <a href="{{ app.url }}" target="_blank" class="glass-panel rounded-xl relative overflow-hidden group min-h-[250px] cursor-crosshair block">
+                <div class="scanline-overlay"></div>
+                <div class="absolute inset-0 bg-background opacity-80 group-hover:opacity-60 transition-opacity duration-700"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+                
+                <div class="absolute inset-0 p-6 flex flex-col justify-end z-10">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-tech-cyan text-sm">terminal</span>
+                        <span class="font-label-caps text-[10px] text-tech-cyan tracking-widest uppercase">{{ app.category }}</span>
+                    </div>
+                    <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface mb-2 hover-chromatic transition-all">{{ app.name }}</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">{{ app.desc }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <!-- Legal Footer -->
+        <div class="mt-auto pt-8 pb-4 hidden md:flex justify-center items-center border-t border-outline-variant/10">
+            <div class="flex gap-8">
+                <a href="/privacy" class="font-code-sm text-[10px] text-white/40 hover:text-tech-cyan uppercase tracking-widest transition-colors">Privacy Policy</a>
+                <a href="/terms" class="font-code-sm text-[10px] text-white/40 hover:text-tech-cyan uppercase tracking-widest transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile-only Legal Footer -->
+    <div class="md:hidden col-span-1 md:col-span-12 mt-8 pt-4 pb-12 flex justify-center items-center border-t border-outline-variant/10">
+        <div class="flex gap-8">
+            <a href="/privacy" class="font-code-sm text-[10px] text-white/40 hover:text-tech-cyan uppercase tracking-widest transition-colors">Privacy Policy</a>
+            <a href="/terms" class="font-code-sm text-[10px] text-white/40 hover:text-tech-cyan uppercase tracking-widest transition-colors">Terms of Service</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

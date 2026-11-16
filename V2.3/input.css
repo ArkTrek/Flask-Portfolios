@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ============================================================
+   PORTFOLIO v3 — DESIGN SYSTEM (Tailwind CSS v4, CSS-first)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Safelist: classes composed dynamically inside templates/macros.html
+   ({{ accent }} interpolation is opaque to the Tailwind scanner).
+   Accents used by technical / creative / error pages.
+   ------------------------------------------------------------ */
+@source inline("text-tech-cyan text-origin-blue text-research-amber text-forge-orange text-creative-magenta text-orange-500 text-pink-500 text-purple-500");
+@source inline("border-tech-cyan border-origin-blue border-research-amber border-forge-orange border-creative-magenta border-orange-500 border-pink-500 border-purple-500");
+@source inline("border-tech-cyan/20 border-origin-blue/20 border-research-amber/20 border-forge-orange/20 border-creative-magenta/20 border-orange-500/20 border-pink-500/20 border-purple-500/20");
+@source inline("border-tech-cyan/50 border-origin-blue/50 border-research-amber/50 border-forge-orange/50 border-creative-magenta/50 border-orange-500/50 border-pink-500/50 border-purple-500/50");
+@source inline("hover:border-tech-cyan hover:border-origin-blue hover:border-research-amber hover:border-forge-orange hover:border-creative-magenta hover:border-orange-500 hover:border-pink-500 hover:border-purple-500");
+@source inline("hover:border-tech-cyan/50 hover:border-origin-blue/50 hover:border-research-amber/50 hover:border-forge-orange/50 hover:border-creative-magenta/50 hover:border-orange-500/50 hover:border-pink-500/50 hover:border-purple-500/50");
+@source inline("border-l-tech-cyan border-l-origin-blue border-l-research-amber border-l-forge-orange border-l-creative-magenta border-l-orange-500 border-l-pink-500 border-l-purple-500");
+@source inline("bg-tech-cyan/10 bg-origin-blue/10 bg-research-amber/10 bg-forge-orange/10 bg-creative-magenta/10 bg-orange-500/10 bg-pink-500/10 bg-purple-500/10");
+@source inline("bg-tech-cyan/20 bg-origin-blue/20 bg-research-amber/20 bg-forge-orange/20 bg-creative-magenta/20 bg-orange-500/20 bg-pink-500/20 bg-purple-500/20");
+@source inline("bg-tech-cyan/90 bg-origin-blue/90 bg-research-amber/90 bg-forge-orange/90 bg-creative-magenta/90 bg-orange-500/90 bg-pink-500/90 bg-purple-500/90");
+@source inline("hover:bg-tech-cyan hover:bg-origin-blue hover:bg-research-amber hover:bg-forge-orange hover:bg-creative-magenta hover:bg-orange-500 hover:bg-pink-500 hover:bg-purple-500");
+@source inline("group-hover:bg-tech-cyan group-hover:bg-origin-blue group-hover:bg-research-amber group-hover:bg-forge-orange group-hover:bg-creative-magenta group-hover:bg-orange-500 group-hover:bg-pink-500 group-hover:bg-purple-500");
+@source inline("focus-visible:border-tech-cyan focus-visible:border-origin-blue focus-visible:border-research-amber focus-visible:border-forge-orange focus-visible:border-creative-magenta focus-visible:border-orange-500 focus-visible:border-pink-500 focus-visible:border-purple-500");
+
+@theme {
+  /* ---- Color tokens (ported from tailwind.config in base.html) ---- */
+  --color-background: #050505;
+  --color-surface: #121414;
+  --color-on-surface: #e2e2e2;
+  --color-outline: #8e9192;
+
+  --color-tech-cyan: #06b6d4;
+  --color-creative-magenta: #a855f7;
+  --color-research-amber: #f97316;
+  --color-origin-blue: #3b82f6;
+  --color-forge-orange: #ea580c;
+  --color-terminal-green: #00ff41;
+
+  /* ---- Typography ---- */
+  --font-display-xl: "Sora", sans-serif;
+  --font-headline-lg: "Sora", sans-serif;
+  --font-body-md: "Inter", sans-serif;
+  --font-code-sm: "JetBrains Mono", monospace;
+
+  /* ---- Motion ---- */
+  --animate-spin-slow: spin 15s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in-up: fade-in-up 0.5s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: floatSlow 12s ease-in-out infinite;
+  --animate-float-slow-rev: floatSlowRev 15s ease-in-out infinite;
+  --animate-scanline: scanline 4s linear infinite;
+  --animate-expand: expand 3s ease-out forwards;
+  --animate-landing-grid: landingGridMove 40s linear infinite;
+  --animate-tech-grid: techGridMove 15s linear infinite;
+}
+
+/* ---- Keyframes (previously scattered across inline <style> blocks) ---- */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(5%, 10%) scale(1.1); }
+}
+@keyframes floatSlowRev {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-5%, -10%) scale(1.1); }
+}
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes expand {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+@keyframes landingGridMove {
+  0%   { transform: perspective(1000px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(1000px) rotateX(60deg) translateY(60px); }
+}
+@keyframes techGridMove {
+  0%   { transform: perspective(1000px) rotateX(45deg) translateY(0); }
+  100% { transform: perspective(1000px) rotateX(45deg) translateY(50px); }
+}
+
+/* ============================================================
+   BASE LAYER
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Readable minimum size for small text used in dense card layouts */
+  .text-micro {
+    font-size: 0.75rem;   /* 12px — replaces the old 8–10px text */
+    line-height: 1.4;
+  }
+  .text-micro-2 {
+    font-size: 0.6875rem; /* 11px — labels/chips only */
+    line-height: 1.35;
+  }
+
+  /* Visible focus for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--color-tech-cyan);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100000;
+    padding: 0.5rem 1rem;
+    background: var(--color-surface);
+    color: #fff;
+    border: 1px solid var(--color-tech-cyan);
+    border-radius: 0.5rem;
+    font-family: var(--font-code-sm);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Form controls render dark natively */
+  color-scheme: dark;
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+@layer components {
+  .glass-panel {
+    background: rgba(18, 20, 20, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .card {
+    background-color: #111214;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    font-family: var(--font-code-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(90deg, var(--color-creative-magenta), #ec4899);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    font-family: var(--font-code-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.375rem;
+    font-family: var(--font-code-sm);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-heading {
+    font-family: var(--font-code-sm);
+    font-size: 0.8125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@utility scrollbar-dark {
+  &::-webkit-scrollbar { width: 6px; height: 6px; }
+  &::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 8px; }
+  &::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 8px; }
+  &::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.32); }
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Loader shell (kept in CSS so the loader renders before JS runs) */
+#loader-wrapper {
+  position: fixed;
+  inset: 0;
+  background: var(--color-background);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease;
+}
+
+/* ============================================================
+   REDUCED MOTION — global kill-switch for ambient/decorative motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #loader-wrapper { display: none !important; }
+}

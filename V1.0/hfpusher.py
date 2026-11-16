@@ -199,7 +199,8 @@ def main():
         console.print(f"\n❌ [error]Transmission interrupted: {e}[/error]")
         sys.exit(1)
 
-    console.print("\n" + Panel(
+    console.print("")
+    console.print(Panel(
         f"[bold success]✨ SYNCHRONIZATION COMPLETE ✨[/bold success]\n\n"
         f"[info]Your neural agent is now live and synchronized at:[/info]\n"
         f"[link=https://huggingface.co/{REPO_ID}]https://huggingface.co/{REPO_ID}[/link]\n\n"

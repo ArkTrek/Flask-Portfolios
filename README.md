@@ -9,8 +9,9 @@ This repository specifically documents the **Flask ecosystem** progression. Othe
 ## Table of Contents
 1. [Overview](#overview)
 2. [Ecosystem Context & Other Stacks](#ecosystem-context--other-stacks)
-3. [Freelance & Production Web Implementations](#freelance--production-web-implementations)
-4. [Flask Portfolio Versions Detailed](#flask-portfolio-versions-detailed)
+3. [Agentic Web Applications & Programmatic SEO Ecosystem](#agentic-web-applications--programmatic-seo-ecosystem)
+4. [Freelance & Production Web Implementations](#freelance--production-web-implementations)
+5. [Flask Portfolio Versions Detailed](#flask-portfolio-versions-detailed)
    - [Version 0.1 — Genesis Prototype](#version-01--genesis-prototype)
    - [Version 1.0 — LLM Integration & GAPPU AI](#version-10--llm-integration--gappu-ai)
    - [Version 2.0 to 2.3 — Caching, CMS, Dynamic Uploads & Tailwind](#version-20-to-23--caching-cms-dynamic-uploads--tailwind)
@@ -18,8 +19,8 @@ This repository specifically documents the **Flask ecosystem** progression. Othe
    - [Version 4.0 — Modular Partials, Interactive Timeline & Dynamic Content](#version-40--modular-partials-interactive-timeline--dynamic-content)
    - [Version 5.0 — Unified Glassmorphic Architecture & Production CMS](#version-50--unified-glassmorphic-architecture--production-cms)
    - [Version 6.0 (Current / Latest) — Full-Stack AI Ecosystem, Telemetry & Multi-Model Orchestration](#version-60-current--latest--full-stack-ai-ecosystem-telemetry--multi-model-orchestration)
-5. [Machine Learning Model Reference](#machine-learning-model-reference)
-6. [Running Any Version Locally](#running-any-version-locally)
+6. [Machine Learning Model Reference](#machine-learning-model-reference)
+7. [Running Any Version Locally](#running-any-version-locally)
 
 ---
 
@@ -47,6 +48,18 @@ While this repository is dedicated solely to the **Flask** iteration lineage, th
 - **Flask Stack (This Repository):** Serves as the primary Python-based full-stack evolution (V0.1 through V6.0), blending server-side rendering, CMS management, custom AI agents, and telemetry.
 - **Next.js Stack:** Modern React/TypeScript implementations optimized for edge routing, static generation, and SSR.
 - **Gappus & Local Inference Engines:** Dedicated micro-frameworks and local AI deployments leveraging quantization engines (including llama.cpp/GGUF) for on-device and edge conversational agents.
+
+---
+
+## Agentic Web Applications & Programmatic SEO Ecosystem
+
+A suite of intelligent agentic web applications and programmatic growth platforms built under the **AdGram** ecosystem:
+
+| Platform | Live Website | Focus & Core Architecture |
+| :--- | :--- | :--- |
+| **AdGram AI Agent Suite** | [ai.adgram.in](https://ai.adgram.in/) | Autonomous agentic web application orchestrating multi-agent reasoning, interactive dialogue pipelines, and AI-driven automated workflows. |
+| **AdGram Intelligent CMS** | [cms.adgram.in](https://cms.adgram.in/) | AI-augmented Content Management System providing automated metadata generation, dynamic schema management, and asset administration. |
+| **AdGram Programmatic Engine** | [adgram.in](https://adgram.in/) | High-scale Programmatic SEO platform leveraging data-driven template generation, indexing automation, dynamic routing, and search discovery optimization. |
 
 ---
 
